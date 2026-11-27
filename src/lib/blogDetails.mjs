@@ -38,5 +38,125 @@ export const details={
     "For 180 sq ft, 2 inches requires 1.11 cubic yards, 3 inches requires 1.67 and 4 inches requires 2.22. These are geometric volumes before ordering allowance, not recommended installation depths.",
     "Discuss delivery units",
     "If the supplier sells by weight, multiply cubic yards by the supplier's bulk density in tons per cubic yard. Moisture and grading affect density. Ask how loose material volume relates to finished compacted volume."
+  ],
+  "drywall-mud": [
+    "Estimate by finish scope",
+    "Separate taping, filling and finishing coats. Read the coverage guidance for the actual compound and intended application; a skim coat changes the estimate.",
+    "Compare purchase sizes",
+    "If the estimated requirement is 3.2 containers, purchase four identical containers or compare equivalent package weights. Do not assume different compounds have identical coverage.",
+    "Avoid unnecessary waste",
+    "Keep tools clean and follow storage instructions. Record unused material after the first room to refine estimates for subsequent rooms."
+  ],
+  "drywall-tape": [
+    "Create a seam schedule",
+    "List horizontal joints, vertical joints and inside corners separately. Count shared seams once rather than counting every board edge.",
+    "Round to rolls",
+    "For 176 linear feet, a 250-foot roll covers the estimate. Two 100-foot rolls would also cover it, with 24 feet remaining.",
+    "Check product compatibility",
+    "Paper tape, mesh and specialty corner products may require different compounds or installation methods. Follow the assembly specifications."
+  ],
+  "drywall-cost": [
+    "Define the quote scope",
+    "Separate hanging, taping, finishing and preparation. Specify whether ceilings, demolition and disposal are included.",
+    "Compare two bids",
+    "For 400 square feet, illustrative rates of $2 and $2.50 produce $800 and $1,000 respectively. The cheaper quote is not necessarily equivalent if finishing is excluded.",
+    "Allow for fixed charges",
+    "Small jobs may have minimum charges. Record access constraints, protection of occupied rooms and cleanup separately."
+  ],
+  "concrete-bags": [
+    "Calculate volume first",
+    "A 6 by 4 ft area at 3 inches deep has a geometric volume of 6 cubic feet. Thickness must come from the project specification.",
+    "Compare yields",
+    "At 0.6 cubic feet per bag, six cubic feet requires ten bags. At 0.45 cubic feet per bag, it requires fourteen. Add the selected allowance before rounding.",
+    "Plan handling",
+    "Check bag weight, storage, mixing equipment and placement logistics. For larger jobs compare a ready-mix quote."
+  ],
+  "concrete-delivery": [
+    "Request itemized quotes",
+    "Ask each supplier for the same volume, mix specification and delivery location. Record minimum charges, taxes and any waiting fees.",
+    "Compare total costs",
+    "A quote of $150 per yard plus $100 delivery totals $550 for three yards. A $165 rate plus $40 delivery totals $535. Compare the complete scope.",
+    "Confirm site access",
+    "Discuss truck access and placement method with the supplier. Pumping or other placement equipment may require a separate quote."
+  ],
+  "concrete-blocks": [
+    "Distinguish nominal and actual dimensions",
+    "A nominal module may already include the mortar joint. Adding a joint to nominal dimensions again understates the block count.",
+    "Round the order",
+    "For 100 square feet and a 128-square-inch module, the unrounded count is 112.5. With 10% allowance the count is 124 blocks.",
+    "Identify special units",
+    "Corners, bond beams and openings can require different units. Obtain a project-specific masonry schedule rather than relying on total face area."
+  ],
+  "flooring-budget": [
+    "Separate installed and purchased area",
+    "Measure each room and add the selected waste allowance only to purchased material unless the installer quotes otherwise.",
+    "Compare package rounding",
+    "A 220-square-foot purchase requirement with 23-square-foot cartons needs ten cartons, or 230 square feet. At $5 per square foot that is $1,150 in material.",
+    "Check excluded costs",
+    "List removal, disposal, preparation, transitions and furniture moving separately. Ask whether tax and delivery are included."
+  ],
+  "flooring-waste": [
+    "Sketch irregular rooms",
+    "Divide rooms into rectangles and record closets separately. Identify direction changes and cuts at doorways.",
+    "Compare scenarios",
+    "For 250 square feet, 5%, 8% and 12% allowances give 262.5, 270 and 280 square feet. Round each to actual carton coverage.",
+    "Keep replacement stock",
+    "Decide whether spare material is included in the allowance or added separately. Check return policies and production lot availability."
+  ],
+  "thinset-coverage": [
+    "Read the product coverage chart",
+    "Select the coverage corresponding to the intended trowel and tile application. Substrate conditions and back-buttering can change consumption.",
+    "Compare coverage assumptions",
+    "For 198 adjusted square feet, coverage of 50 square feet per bag requires four bags; coverage of 35 requires six.",
+    "Check compatibility",
+    "Confirm the mortar is suitable for the substrate, tile and installation conditions. Follow mixing and working-time instructions."
+  ],
+  "deck-fasteners": [
+    "Count intersections",
+    "Draw the approved support layout and count each board crossing. Identify butt joints and perimeter details separately.",
+    "Round to packages",
+    "A requirement of 400 fasteners plus 10% allowance gives 440. With packages of 100, purchase five packages.",
+    "Use approved hardware",
+    "Check corrosion resistance, board compatibility and manufacturer fastening instructions. Do not infer structural connection requirements from this estimate."
+  ],
+  "deck-material-budget": [
+    "Build a line-item budget",
+    "Separate surface boards, approved framing materials, fasteners, trim and finishing. Record units and quantities for each quote.",
+    "Compare stock lengths",
+    "A surface requirement of 264 linear feet at $4 per linear foot costs $1,056 before stock rounding. Price the actual cut list before ordering.",
+    "Account for exclusions",
+    "Delivery, demolition, permits and labor may be separate. Confirm structural specifications with a qualified designer."
+  ],
+  "deck-comparison": [
+    "Use comparable quantities",
+    "Compare actual board coverage, stock lengths and required fastening systems. Different board widths may change purchased quantities.",
+    "Consider maintenance scenarios",
+    "An illustrative $880 initial price difference spread over ten years equals $88 per year before discounting. This is a comparison threshold, not a prediction of maintenance cost.",
+    "Review product details",
+    "Check warranties, installation requirements, finish maintenance and local availability. Compare written quotes for equivalent project scope."
+  ],
+  "paver-quantity": [
+    "Plan the pattern",
+    "Draw the patio perimeter and identify border courses. Use the installed module coverage for the selected pattern.",
+    "Round to purchase units",
+    "A 220-unit requirement with 48 units per pallet requires five full pallets if partial pallets are unavailable. Ask whether individual units can be purchased.",
+    "Check cuts and color",
+    "Curves and diagonal borders may increase offcuts. Confirm color batches and reserve matching replacement units."
+  ],
+  "paver-base": [
+    "Separate base layers",
+    "Calculate each specified layer independently. Do not combine bedding sand and aggregate into one volume estimate.",
+    "Compare volume scenarios",
+    "For 150 square feet, a 4-inch layer is 1.85 cubic yards and a 6-inch layer is 2.78 cubic yards. These are examples, not design recommendations.",
+    "Confirm compaction conversion",
+    "Ask the supplier for loose-to-compacted volume guidance for the selected aggregate. Site drainage and base design require separate assessment."
+  ],
+  "polymeric-sand": [
+    "Measure the joint system",
+    "Record paver dimensions, joint width and depth. Use the coverage chart for the selected product rather than a generic area rate.",
+    "Compare bag counts",
+    "At 200 square feet, coverage of 50 square feet per bag requires four bags; coverage of 35 requires six before any allowance.",
+    "Follow application instructions",
+    "Check weather, surface preparation, joint depth and activation requirements on the product label. Avoid assuming all polymeric sands behave alike."
   ]
 };
