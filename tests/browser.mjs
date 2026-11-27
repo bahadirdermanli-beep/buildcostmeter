@@ -1,0 +1,24 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const base=process.env.SITE_URL||'http://localhost:4321';
+const browser=await chromium.launch({headless:true});
+try{
+const response=await fetch(base+'/sitemap.xml');assert.ok(response.ok);
+const xml=await response.text();const paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.equal(paths.length,34);
+for(const width of [390,1440]){
+const page=await browser.newPage({viewport:{width,height:900}});
+for(const path of paths){
+const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
+const res=await page.goto(base+path);assert.ok(res?.ok(),path);assert.ok(await page.locator('h1').count(),path);
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+path+' '+width);
+if(path.includes('calculator')){
+const out=page.locator('output');await out.waitFor();assert.ok((await out.innerText()).trim(),path);
+const svg=page.locator('#live-preview');assert.ok((await svg.innerHTML()).length>100,path);
+const before=await out.innerText();const input=page.locator('form input').first();const old=Number(await input.inputValue());await input.fill(String(old*2+1));await page.waitForTimeout(100);assert.notEqual(await out.innerText(),before,path);
+}
+assert.deepEqual(errors,[],path);page.off('pageerror',listener);
+}
+await page.close();
+}
+}finally{await browser.close()}
+console.log('Browser checks passed for 34 pages at two viewport widths');
