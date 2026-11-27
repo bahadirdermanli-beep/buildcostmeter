@@ -1,0 +1,30 @@
+name: BuildCostMeter Pinterest
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish test Pin
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pinterest-pins
+  cancel-in-progress: false
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - run: python scripts/pinterest_pins.py
+        env:
+          PINTEREST_ACCESS_TOKEN: ${{ secrets.PINTEREST_ACCESS_TOKEN }}
+          PUBLISH: ${{ inputs.publish }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pinterest-preview
+          path: pinterest-pin.png
