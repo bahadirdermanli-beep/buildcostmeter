@@ -5,7 +5,21 @@ export const details={
     "Compare sheet sizes",
     "A 4 × 8 ft board covers 32 sq ft; a 4 × 12 ft board covers 48 sq ft. For the example room, the area-based estimates are 13 and 9 boards respectively, including 10% allowance. Longer sheets may reduce seams but can be harder to transport and handle.",
     "Check the layout",
-    "Draw each board on the wall elevation before buying. A narrow strip left over from one wall may be useful elsewhere, but only if the assembly permits the resulting joint location. Confirm board type and fastening requirements independently."
+    "Draw each board on the wall elevation before buying. A narrow strip left over from one wall may be useful elsewhere, but only if the assembly permits the resulting joint location. Confirm board type and fastening requirements independently.",
+    "Measure walls and ceilings separately",
+    "Start with a room sketch. A rectangular room measuring 12 by 14 feet with 8-foot walls has a perimeter of 52 feet and gross wall area of 416 square feet. The ceiling adds 168 square feet. If you plan to cover both, the gross total is 584 square feet. Record openings separately and decide whether subtracting them makes sense for your actual cutting plan. Small openings may not reduce the number of full sheets purchased.",
+    "Compare sheet sizes before ordering",
+    "A 4 by 8 foot sheet covers 32 square feet; a 4 by 12 foot sheet covers 48 square feet. For 584 square feet with a hypothetical 10 percent allowance, the area-based estimates are 21 and 14 sheets respectively. Larger sheets may reduce seams, but access, handling, layout and the specified board type matter. Check the actual cut list before ordering.",
+    "Understand what the waste percentage covers",
+    "Waste is an allowance for cuts, damage and unusable offcuts. It is not a guarantee that every layout will fit. For 400 square feet with 4 by 8 sheets, zero waste gives 13 sheets, 5 percent gives 14, and 10 percent gives 14. At 15 percent the result becomes 15 sheets. The rounding step explains why different percentages can produce the same purchase quantity.",
+    "Estimate the material budget",
+    "Multiply the rounded sheet count by the actual supplier price. For example, 21 sheets at an illustrative $16 each cost $336 before taxes and delivery. If the supplier charges $45 for delivery, the subtotal is $381. These numbers are examples, not current US market prices. Joint compound, tape, fasteners and labor are separate budget items.",
+    "Check the installation specification",
+    "Do not select board thickness, fire rating or moisture resistance from an area calculator. Use the specified assembly and applicable requirements. If different rooms require different board types, calculate each group separately rather than combining their area into one order.",
+    "Frequently asked questions",
+    "Should I subtract windows and doors? You can subtract large openings for a net-area estimate, but verify the cut layout. Can I use the same calculation for ceilings? Yes, for material area, provided you use the correct ceiling dimensions and specified board. Does the result include labor? No; use the drywall installation cost calculator for a separate budget estimate.",
+    "Before placing your order",
+    "Record the room dimensions, board type, sheet size, waste allowance, rounded count and supplier quote. Verify access for the chosen sheet lengths and confirm delivery arrangements. Save the estimate so you can compare it against actual material usage after the project."
   ],
   "concrete-slab": [
     "Measure the footprint",
