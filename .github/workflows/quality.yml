@@ -16,3 +16,18 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run build
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Test built website
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://localhost:4321/ >/dev/null && break; sleep 1; done
+          node tests/browser.mjs
+      - name: Test public website
+        run: SITE_URL=https://buildcostmeter.com node tests/browser.mjs
+      - name: Lighthouse mobile report
+        run: npx --yes lighthouse https://buildcostmeter.com/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: lighthouse.json
