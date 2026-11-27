@@ -16,7 +16,7 @@ export const calculators = [
       ],
       [
         "p",
-        "Material unit price ($; per sq ft or cu yd as applicable)",
+        "Material price ($/sq ft)",
         5
       ],
       [
@@ -181,8 +181,8 @@ export const calculators = [
       ],
       [
         "p",
-        "Material unit price ($; per sq ft or cu yd as applicable)",
-        5
+        "Ready-mix price ($/cu yd)",
+        150
       ],
       [
         "l",
@@ -257,7 +257,7 @@ export const calculators = [
     ],
     "expr": "Math.ceil(a*144*(1+w/100)/((x+g)*(y+g)))",
     "unit": "blocks",
-    "method": "Divide wall area by nominal block face including mortar joint."
+    "method": "Divide wall area by actual block face dimensions plus mortar joints."
   },
   {
     "category": "Concrete",
@@ -271,8 +271,8 @@ export const calculators = [
       ],
       [
         "p",
-        "Material unit price ($; per sq ft or cu yd as applicable)",
-        5
+        "Ready-mix price ($/cu yd)",
+        150
       ],
       [
         "f",
@@ -316,8 +316,8 @@ export const calculators = [
       ],
       [
         "p",
-        "Material unit price ($; per sq ft or cu yd as applicable)",
-        5
+        "Ready-mix price ($/cu yd)",
+        150
       ],
       [
         "f",
@@ -331,7 +331,7 @@ export const calculators = [
       ],
       [
         "b",
-        "Alternative unit price ($; per bag or sq ft as applicable)",
+        "Bag price ($/bag)",
         8
       ]
     ],
@@ -356,8 +356,8 @@ export const calculators = [
       ],
       [
         "x",
-        "Unit width (in)",
-        12
+        "Actual board width (in)",
+        5.5
       ],
       [
         "g",
@@ -391,7 +391,7 @@ export const calculators = [
       ],
       [
         "p",
-        "Material unit price ($; per sq ft or cu yd as applicable)",
+        "Material price ($/sq ft)",
         5
       ],
       [
@@ -416,8 +416,8 @@ export const calculators = [
       ],
       [
         "x",
-        "Unit width (in)",
-        12
+        "Actual board width (in)",
+        5.5
       ],
       [
         "g",
@@ -476,7 +476,7 @@ export const calculators = [
       ],
       [
         "p",
-        "Material unit price ($; per sq ft or cu yd as applicable)",
+        "Material price ($/sq ft)",
         5
       ],
       [
@@ -501,12 +501,12 @@ export const calculators = [
       ],
       [
         "p",
-        "Material unit price ($; per sq ft or cu yd as applicable)",
+        "Wood price ($/sq ft)",
         5
       ],
       [
         "b",
-        "Alternative unit price ($; per bag or sq ft as applicable)",
+        "Composite price ($/sq ft)",
         8
       ]
     ],
