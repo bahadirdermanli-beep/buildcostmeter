@@ -1,3 +1,5 @@
+const ceil = n => Math.ceil(n - Number.EPSILON * Math.max(1,Math.abs(n))*4);
+const floor = n => Math.floor(n + Number.EPSILON * Math.max(1,Math.abs(n))*4);
 export const calculators = [
   {
     "category": "Flooring",
@@ -75,7 +77,7 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(a*(1+w/100)*144/(x*y))",
+    "expr": "ceil(a*(1+w/100)*144/(x*y))",
     "unit": "tiles",
     "method": "Divide area in square inches by tile face area and round up."
   },
@@ -110,7 +112,7 @@ export const calculators = [
         0.125
       ]
     ],
-    "expr": "Math.ceil((r*12+g)/(x+g))*Math.ceil((s*12+g)/(y+g))",
+    "expr": "ceil((r*12+g)/(x+g))*ceil((s*12+g)/(y+g))",
     "unit": "tile positions",
     "method": "Count rows and columns in a straight grid; cuts and reuse are not optimized."
   },
@@ -155,7 +157,7 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(a*(1+w/100)/c)",
+    "expr": "ceil(a*(1+w/100)/c)",
     "unit": "bags",
     "method": "Divide adjusted area by manufacturer coverage per bag."
   },
@@ -220,7 +222,7 @@ export const calculators = [
         0.6
       ]
     ],
-    "expr": "Math.ceil(a*d/12*(1+w/100)/v)",
+    "expr": "ceil(a*d/12*(1+w/100)/v)",
     "unit": "bags",
     "method": "Divide volume in cubic feet by bag yield."
   },
@@ -255,7 +257,7 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(a*144*(1+w/100)/((x+g)*(y+g)))",
+    "expr": "ceil(a*144*(1+w/100)/((x+g)*(y+g)))",
     "unit": "blocks",
     "method": "Divide wall area by actual block face dimensions plus mortar joints."
   },
@@ -335,7 +337,7 @@ export const calculators = [
         8
       ]
     ],
-    "expr": "Math.ceil(q*27/v)*b-(q*p+f)",
+    "expr": "ceil(q*27/v)*b-(q*p+f)",
     "unit": "USD difference",
     "method": "Bagged material cost minus ready-mix material and delivery cost; positive means ready mix is cheaper."
   },
@@ -370,7 +372,7 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(Math.ceil((s*12+g)/(x+g))*r*(1+w/100)/12)",
+    "expr": "ceil(ceil((s*12+g)/(x+g))*r*(1+w/100)/12)",
     "unit": "12-ft boards",
     "method": "Estimate linear board footage divided by 12-ft stock length; assumes reusable offcuts."
   },
@@ -425,7 +427,7 @@ export const calculators = [
         0.125
       ]
     ],
-    "expr": "Math.floor((s*12+g)/(x+g))",
+    "expr": "floor((s*12+g)/(x+g))",
     "unit": "full rows",
     "method": "Count full board rows across deck width at the selected gap."
   },
@@ -455,7 +457,7 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(n*j*k*(1+w/100))",
+    "expr": "ceil(n*j*k*(1+w/100))",
     "unit": "screws",
     "method": "Multiply board rows by supports per row and fasteners per intersection."
   },
@@ -540,7 +542,7 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(a*144*(1+w/100)/(x*y))",
+    "expr": "ceil(a*144*(1+w/100)/(x*y))",
     "unit": "pavers",
     "method": "Divide adjusted area by nominal paver face area."
   },
@@ -565,7 +567,7 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(a*(1+w/100)/c)",
+    "expr": "ceil(a*(1+w/100)/c)",
     "unit": "bags",
     "method": "Use manufacturer coverage for your joint dimensions."
   },
@@ -645,7 +647,7 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(a*d/12*(1+w/100)/v)",
+    "expr": "ceil(a*d/12*(1+w/100)/v)",
     "unit": "bags",
     "method": "Divide required cubic feet by bag volume."
   },
@@ -675,32 +677,32 @@ export const calculators = [
         10
       ]
     ],
-    "expr": "Math.ceil(a*144*(1+w/100)/(x*y))",
+    "expr": "ceil(a*144*(1+w/100)/(x*y))",
     "unit": "blocks",
     "method": "Estimate facing blocks only, not structural design, drainage or reinforcement."
   }
 ];
 export const calculate = (slug, values) => {const {a,w,p,l,x,y,g,r,s,c,d,v,q,f,t,b,n,j,k}=values; switch(slug){case "flooring-cost-calculator": return a*(1+w/100)*p+a*l;
 case "flooring-labor-cost-calculator": return a*l;
-case "tile-calculator": return Math.ceil(a*(1+w/100)*144/(x*y));
-case "tile-layout-calculator": return Math.ceil((r*12+g)/(x+g))*Math.ceil((s*12+g)/(y+g));
+case "tile-calculator": return ceil(a*(1+w/100)*144/(x*y));
+case "tile-layout-calculator": return ceil((r*12+g)/(x+g))*ceil((s*12+g)/(y+g));
 case "flooring-waste-calculator": return a*(1+w/100);
-case "tile-thinset-calculator": return Math.ceil(a*(1+w/100)/c);
+case "tile-thinset-calculator": return ceil(a*(1+w/100)/c);
 case "concrete-slab-cost-calculator": return a*d/324*(1+w/100)*p+a*l;
-case "concrete-bag-calculator": return Math.ceil(a*d/12*(1+w/100)/v);
-case "concrete-block-calculator": return Math.ceil(a*144*(1+w/100)/((x+g)*(y+g)));
+case "concrete-bag-calculator": return ceil(a*d/12*(1+w/100)/v);
+case "concrete-block-calculator": return ceil(a*144*(1+w/100)/((x+g)*(y+g)));
 case "concrete-delivery-cost-calculator": return q*p+f;
 case "concrete-cost-per-square-foot-calculator": return t/a;
-case "ready-mix-vs-bagged-concrete-calculator": return Math.ceil(q*27/v)*b-(q*p+f);
-case "deck-board-calculator": return Math.ceil(Math.ceil((s*12+g)/(x+g))*r*(1+w/100)/12);
+case "ready-mix-vs-bagged-concrete-calculator": return ceil(q*27/v)*b-(q*p+f);
+case "deck-board-calculator": return ceil(ceil((s*12+g)/(x+g))*r*(1+w/100)/12);
 case "composite-decking-cost-calculator": return a*(1+w/100)*p+a*l;
-case "deck-board-spacing-calculator": return Math.floor((s*12+g)/(x+g));
-case "deck-screw-calculator": return Math.ceil(n*j*k*(1+w/100));
+case "deck-board-spacing-calculator": return floor((s*12+g)/(x+g));
+case "deck-screw-calculator": return ceil(n*j*k*(1+w/100));
 case "deck-material-cost-calculator": return a*(1+w/100)*p+f;
 case "wood-vs-composite-deck-calculator": return a*(b-p);
-case "paver-calculator": return Math.ceil(a*144*(1+w/100)/(x*y));
-case "polymeric-sand-calculator": return Math.ceil(a*(1+w/100)/c);
+case "paver-calculator": return ceil(a*144*(1+w/100)/(x*y));
+case "polymeric-sand-calculator": return ceil(a*(1+w/100)/c);
 case "paver-base-calculator": return a*d/324*(1+w/100);
 case "gravel-calculator": return a*d/324*(1+w/100);
-case "gravel-bag-calculator": return Math.ceil(a*d/12*(1+w/100)/v);
-case "retaining-wall-calculator": return Math.ceil(a*144*(1+w/100)/(x*y));default: throw new Error("Unknown calculator");}};
+case "gravel-bag-calculator": return ceil(a*d/12*(1+w/100)/v);
+case "retaining-wall-calculator": return ceil(a*144*(1+w/100)/(x*y));default: throw new Error("Unknown calculator");}};
