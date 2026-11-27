@@ -7,7 +7,7 @@ from googleapiclient.http import MediaFileUpload
 raw=subprocess.check_output(["node","--input-type=module","-e","import {articles} from './src/lib/blogArticles.mjs'; console.log(JSON.stringify(articles))"])
 articles=json.loads(raw)
 day=datetime.date.today().toordinal()
-slug,title,category,href,method,example,check=articles[day%len(articles)]
+slug,title,category,href,method,example,check=articles[(day+1)%len(articles)]
 fontpath="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 boldpath="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 def slide(i,heading,body):
@@ -36,5 +36,5 @@ subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i","concat.txt","-c","
 if os.getenv("UPLOAD")=="true":
     creds=Credentials(None,refresh_token=os.environ["YOUTUBE_REFRESH_TOKEN"],token_uri="https://oauth2.googleapis.com/token",client_id=os.environ["YOUTUBE_CLIENT_ID"],client_secret=os.environ["YOUTUBE_CLIENT_SECRET"],scopes=["https://www.googleapis.com/auth/youtube.upload"])
     api=build("youtube","v3",credentials=creds)
-    result=api.videos().insert(part="snippet,status",body={"snippet":{"title":title[:85]+" #Shorts","description":method+"\n\n"+example+"\n\nhttps://buildcostmeter.com"+href+"\n\n#Shorts #HomeImprovement","categoryId":"26"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":False}},media_body=MediaFileUpload("short.mp4",resumable=True)).execute()
-    print("Uploaded private video:",result["id"])
+    result=api.videos().insert(part="snippet,status",body={"snippet":{"title":title[:85]+" #Shorts","description":method+"\n\n"+example+"\n\nhttps://buildcostmeter.com"+href+"\n\n#Shorts #HomeImprovement","categoryId":"26"},"status":{"privacyStatus":"public","selfDeclaredMadeForKids":False}},media_body=MediaFileUpload("short.mp4",resumable=True)).execute()
+    print("Uploaded video:",result["id"],"Visibility:",result.get("status",{}).get("privacyStatus","unknown"))
