@@ -3,11 +3,21 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 api = "https://api.pinterest.com/v5"
-token = os.environ["PINTEREST_ACCESS_TOKEN"]
+token = os.environ.get("PINTEREST_ACCESS_TOKEN", "").strip()
+if not token:
+    raise SystemExit("PINTEREST_ACCESS_TOKEN missing or empty")
+if any(c.isspace() for c in token) or token.startswith(("Bearer ", "\"", "\'")):
+    raise SystemExit("Token format invalid: use raw access token only")
+print("Access token present; checking Pinterest boards API.")
 headers = {"Authorization": "Bearer " + token}
 def check(r):
     if not r.ok:
-        raise SystemExit(f"Pinterest API HTTP {r.status_code}")
+        try:
+            code = r.json().get("code")
+        except ValueError:
+            code = None
+        safe_code = code if isinstance(code, int) else "unavailable"
+        raise SystemExit(f"Pinterest API HTTP {r.status_code}; Pinterest error code: {safe_code}")
     return r.json()
 
 boards = []
