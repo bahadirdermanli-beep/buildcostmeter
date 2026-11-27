@@ -1,1 +1,182 @@
-export const articles=[["drywall-sheets","Estimating Drywall Sheets for a Room","Drywall","/drywall-calculator/","Measure each wall separately and add ceilings only if included. Subtract large openings cautiously: small cutouts may not save a full sheet.","A 12 by 10 ft room with 8 ft walls has 352 sq ft of wall area. Add 10% and divide by 32 sq ft per sheet: 13 sheets rounded up.","Sketch seams and board orientation before ordering."],["concrete-slab","Estimating Concrete for a Slab","Concrete","/tools/concrete-slab-cost-calculator/","Multiply area by depth in feet and divide by 27 to get cubic yards. Use a local supplier quote.","200 sq ft at 4 inches requires 2.47 cubic yards; with 10% extra, 2.72 cubic yards.","Confirm design thickness and reinforcement separately; ask about delivery minimums."],["floor-tiles","How Many Floor Tiles to Order","Flooring","/tools/tile-calculator/","Divide net floor area by actual tile face area. Add an allowance for cuts and round up to full cartons.","120 sq ft with 12-inch square tiles and 10% extra requires 132 tiles.","Check pattern direction, dye lots and spare tiles."],["deck-boards","Planning Deck Board Quantities","Decking","/tools/deck-board-calculator/","Choose board direction and measure actual board width. Include the manufacturer specified gap when planning rows.","A 120-inch width with 5.5-inch boards and 0.125-inch gaps requires 22 rows, potentially trimming the last row.","A row count is not a cut list; confirm stock lengths and joint placement."],["gravel-volume","Calculating Gravel Volume","Outdoor","/tools/gravel-calculator/","Convert depth from inches to feet, multiply by area and divide by 27 for cubic yards.","180 sq ft at 3 inches needs 45 cubic feet, or 1.67 cubic yards before allowance.","Ask about compaction and bulk density; volume is not weight."]];
+export const articles=[
+  [
+    "drywall-sheets",
+    "Estimating Drywall Sheets for a Room",
+    "Drywall",
+    "/drywall-calculator/",
+    "Measure each wall separately and add ceilings only if included. Subtract large openings cautiously: small cutouts may not save a full sheet.",
+    "A 12 by 10 ft room with 8 ft walls has 352 sq ft of wall area. Add 10% and divide by 32 sq ft per sheet: 13 sheets rounded up.",
+    "Sketch seams and board orientation before ordering."
+  ],
+  [
+    "concrete-slab",
+    "Estimating Concrete for a Slab",
+    "Concrete",
+    "/tools/concrete-slab-cost-calculator/",
+    "Multiply area by depth in feet and divide by 27 to get cubic yards. Use a local supplier quote.",
+    "200 sq ft at 4 inches requires 2.47 cubic yards; with 10% extra, 2.72 cubic yards.",
+    "Confirm design thickness and reinforcement separately; ask about delivery minimums."
+  ],
+  [
+    "floor-tiles",
+    "How Many Floor Tiles to Order",
+    "Flooring",
+    "/tools/tile-calculator/",
+    "Divide net floor area by actual tile face area. Add an allowance for cuts and round up to full cartons.",
+    "120 sq ft with 12-inch square tiles and 10% extra requires 132 tiles.",
+    "Check pattern direction, dye lots and spare tiles."
+  ],
+  [
+    "deck-boards",
+    "Planning Deck Board Quantities",
+    "Decking",
+    "/tools/deck-board-calculator/",
+    "Choose board direction and measure actual board width. Include the manufacturer specified gap when planning rows.",
+    "A 120-inch width with 5.5-inch boards and 0.125-inch gaps requires 22 rows, potentially trimming the last row.",
+    "A row count is not a cut list; confirm stock lengths and joint placement."
+  ],
+  [
+    "gravel-volume",
+    "Calculating Gravel Volume",
+    "Outdoor",
+    "/tools/gravel-calculator/",
+    "Convert depth from inches to feet, multiply by area and divide by 27 for cubic yards.",
+    "180 sq ft at 3 inches needs 45 cubic feet, or 1.67 cubic yards before allowance.",
+    "Ask about compaction and bulk density; volume is not weight."
+  ],
+  [
+    "drywall-mud",
+    "Estimating Joint Compound",
+    "Drywall",
+    "/drywall-mud-calculator/",
+    "Use the compound manufacturer's coverage for the intended finish and number of coats.",
+    "400 sq ft at 200 sq ft per container requires two containers before allowance.",
+    "Coverage varies with joint length, finish and product."
+  ],
+  [
+    "drywall-tape",
+    "Estimating Drywall Tape",
+    "Drywall",
+    "/drywall-tape-calculator/",
+    "Measure seams and inside corners on the board layout rather than relying solely on wall area.",
+    "A layout with 160 linear ft of joints and 10% extra needs 176 ft of tape.",
+    "Check compatibility with compound and corner products."
+  ],
+  [
+    "drywall-cost",
+    "Building a Drywall Installation Budget",
+    "Drywall",
+    "/drywall-installation-cost-calculator/",
+    "Separate board purchases, finishing supplies and quoted labor. Compare quotes for the same finish level.",
+    "400 sq ft at an illustrative $2 per sq ft labor rate is $800 in labor.",
+    "Confirm disposal, access and ceiling work separately."
+  ],
+  [
+    "concrete-bags",
+    "Estimating Bagged Concrete",
+    "Concrete",
+    "/tools/concrete-bag-calculator/",
+    "Divide required cubic feet by the yield printed on the bag, then round up.",
+    "12 cubic feet at 0.6 cubic feet per bag needs 20 bags before allowance.",
+    "Check mixing capacity and working time."
+  ],
+  [
+    "concrete-delivery",
+    "Understanding Concrete Delivery Quotes",
+    "Concrete",
+    "/tools/concrete-delivery-cost-calculator/",
+    "Multiply ordered yards by the quoted rate and add supplier fees.",
+    "3 cubic yards at $150 plus $100 fees totals $550.",
+    "Ask about short loads, waiting time and access."
+  ],
+  [
+    "concrete-blocks",
+    "Estimating Concrete Blocks",
+    "Concrete",
+    "/tools/concrete-block-calculator/",
+    "Use actual face dimensions plus planned mortar joints to estimate coverage.",
+    "An 8 by 16 inch nominal module covers 128 square inches; 100 sq ft needs about 113 modules before allowance.",
+    "Structural wall design and special blocks require separate planning."
+  ],
+  [
+    "flooring-budget",
+    "Planning a Flooring Budget",
+    "Flooring",
+    "/tools/flooring-cost-calculator/",
+    "Price material on purchase area and labor on installed area when quotes use those bases.",
+    "200 sq ft with 10% waste at $5 plus $2 labor per net sq ft totals $1,500.",
+    "Include underlayment, transitions and removal if needed."
+  ],
+  [
+    "flooring-waste",
+    "Planning Flooring Waste",
+    "Flooring",
+    "/tools/flooring-waste-calculator/",
+    "Apply a chosen allowance to net area and round to the package coverage.",
+    "250 sq ft with 8% extra needs 270 sq ft before package rounding.",
+    "Complex layouts may require a larger allowance."
+  ],
+  [
+    "thinset-coverage",
+    "Estimating Tile Mortar Bags",
+    "Flooring",
+    "/tools/tile-thinset-calculator/",
+    "Use the product coverage for the selected trowel and installation method.",
+    "180 sq ft with 10% extra and 50 sq ft coverage needs four bags.",
+    "Substrate and tile size affect coverage."
+  ],
+  [
+    "deck-fasteners",
+    "Estimating Deck Fasteners",
+    "Decking",
+    "/tools/deck-screw-calculator/",
+    "Count board-to-support intersections and use the approved fastening schedule.",
+    "20 rows crossing 10 supports with two fasteners per intersection gives 400 fasteners.",
+    "Hidden fasteners and butt joints may change quantities."
+  ],
+  [
+    "deck-material-budget",
+    "Planning a Deck Material Budget",
+    "Decking",
+    "/tools/deck-material-cost-calculator/",
+    "Separate decking surface purchases from framing, connectors and finishing materials.",
+    "220 sq ft of purchased decking at $6 per sq ft costs $1,320 for that material alone.",
+    "Do not treat a surface estimate as a complete structural material list."
+  ],
+  [
+    "deck-comparison",
+    "Comparing Wood and Composite Decking",
+    "Decking",
+    "/tools/wood-vs-composite-deck-calculator/",
+    "Compare equivalent purchased areas and separately consider maintenance and installation.",
+    "220 sq ft at $4 versus $8 per sq ft gives $880 versus $1,760 in surface materials.",
+    "Use actual product quotes and maintenance requirements."
+  ],
+  [
+    "paver-quantity",
+    "Estimating Patio Pavers",
+    "Outdoor",
+    "/tools/paver-calculator/",
+    "Divide patio area by the installed coverage of a paver or pattern module.",
+    "100 sq ft at 0.5 sq ft per module with 10% extra requires 220 modules.",
+    "Check border units and pattern-specific cuts."
+  ],
+  [
+    "paver-base",
+    "Estimating Paver Base Volume",
+    "Outdoor",
+    "/tools/paver-base-calculator/",
+    "Multiply area by the specified compacted depth and convert to cubic yards.",
+    "150 sq ft at 4 inches gives 50 cubic feet or 1.85 cubic yards of compacted volume.",
+    "Ask suppliers how loose delivery volume relates to compacted volume."
+  ],
+  [
+    "polymeric-sand",
+    "Estimating Polymeric Sand",
+    "Outdoor",
+    "/tools/polymeric-sand-calculator/",
+    "Use product coverage for the actual paver dimensions, joint width and joint depth.",
+    "200 sq ft at 50 sq ft per bag requires four bags before allowance.",
+    "Follow the product instructions for joint preparation and application."
+  ]
+];
