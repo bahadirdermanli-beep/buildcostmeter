@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: Upload private test video
+        description: Upload public test video
         type: boolean
         default: false
 permissions:
