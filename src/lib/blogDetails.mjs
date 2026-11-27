@@ -99,7 +99,15 @@ export const details={
     "Compare purchase sizes",
     "If the estimated requirement is 3.2 containers, purchase four identical containers or compare equivalent package weights. Do not assume different compounds have identical coverage.",
     "Avoid unnecessary waste",
-    "Keep tools clean and follow storage instructions. Record unused material after the first room to refine estimates for subsequent rooms."
+    "Keep tools clean and follow storage instructions. Record unused material after the first room to refine estimates for subsequent rooms.",
+    "Worked project example",
+    "A 600 sq ft job at a label coverage of 250 sq ft per container needs three containers before allowance. At 180 sq ft per container it needs four.",
+    "Compare purchasing costs",
+    "Compare the same compound type and finish scope. At illustrative prices of $20 and $17 per container, the respective totals are $60 and $68.",
+    "Common estimating mistakes",
+    "Do not use a single coverage rate for every coat. Check whether the label describes finished area or a single application.",
+    "Frequently asked question",
+    "Can leftover compound be reused? Follow the manufacturer's storage and shelf-life instructions."
   ],
   "drywall-tape": [
     "Create a seam schedule",
@@ -107,7 +115,15 @@ export const details={
     "Round to rolls",
     "For 176 linear feet, a 250-foot roll covers the estimate. Two 100-foot rolls would also cover it, with 24 feet remaining.",
     "Check product compatibility",
-    "Paper tape, mesh and specialty corner products may require different compounds or installation methods. Follow the assembly specifications."
+    "Paper tape, mesh and specialty corner products may require different compounds or installation methods. Follow the assembly specifications.",
+    "Worked project example",
+    "Measure six 8-foot vertical joints and three 12-foot horizontal joints: 84 linear feet. Add 24 feet of inside corners for 108 feet.",
+    "Compare purchasing costs",
+    "With 10% extra, 118.8 feet requires two 75-foot rolls or one 150-foot roll. Compare package prices and compatibility.",
+    "Common estimating mistakes",
+    "Avoid counting both edges of a shared seam. Record specialty corners separately.",
+    "Frequently asked question",
+    "Does tape width affect roll length? No, but it affects product compatibility and intended application."
   ],
   "drywall-cost": [
     "Define the quote scope",
@@ -115,7 +131,15 @@ export const details={
     "Compare two bids",
     "For 400 square feet, illustrative rates of $2 and $2.50 produce $800 and $1,000 respectively. The cheaper quote is not necessarily equivalent if finishing is excluded.",
     "Allow for fixed charges",
-    "Small jobs may have minimum charges. Record access constraints, protection of occupied rooms and cleanup separately."
+    "Small jobs may have minimum charges. Record access constraints, protection of occupied rooms and cleanup separately.",
+    "Worked project example",
+    "For 640 sq ft with 32 sq ft sheets and 10% allowance, estimate 22 sheets. At $15 each and $2 per installed sq ft, illustrative material and labor total $1,610.",
+    "Compare purchasing costs",
+    "Compare itemized bids with the same finish level, ceiling scope and disposal requirements. Include fixed charges separately.",
+    "Common estimating mistakes",
+    "Do not multiply labor by purchased sheet area unless the contractor quotes on that basis.",
+    "Frequently asked question",
+    "Does this estimate include painting? Only if explicitly added to the quote."
   ],
   "concrete-bags": [
     "Calculate volume first",
@@ -123,7 +147,15 @@ export const details={
     "Compare yields",
     "At 0.6 cubic feet per bag, six cubic feet requires ten bags. At 0.45 cubic feet per bag, it requires fourteen. Add the selected allowance before rounding.",
     "Plan handling",
-    "Check bag weight, storage, mixing equipment and placement logistics. For larger jobs compare a ready-mix quote."
+    "Check bag weight, storage, mixing equipment and placement logistics. For larger jobs compare a ready-mix quote.",
+    "Worked project example",
+    "A 5 by 8 ft area at a specified 4-inch depth requires 13.33 cubic feet. At 0.6 cubic feet per bag and 10% allowance, round up to 25 bags.",
+    "Compare purchasing costs",
+    "At $6 per bag the illustrative material subtotal is $150. Compare with a delivered quote including minimum charges.",
+    "Common estimating mistakes",
+    "Do not confuse bag weight with mixed yield. Use the yield printed on the selected product.",
+    "Frequently asked question",
+    "Can different bag sizes be combined? Calculate their individual yields and verify mix compatibility."
   ],
   "concrete-delivery": [
     "Request itemized quotes",
@@ -131,7 +163,15 @@ export const details={
     "Compare total costs",
     "A quote of $150 per yard plus $100 delivery totals $550 for three yards. A $165 rate plus $40 delivery totals $535. Compare the complete scope.",
     "Confirm site access",
-    "Discuss truck access and placement method with the supplier. Pumping or other placement equipment may require a separate quote."
+    "Discuss truck access and placement method with the supplier. Pumping or other placement equipment may require a separate quote.",
+    "Worked project example",
+    "For 4.5 cubic yards, an illustrative $155 per yard plus $125 delivery totals $822.50 before taxes.",
+    "Compare purchasing costs",
+    "If another supplier requires five yards at $145 plus $150 delivery, its subtotal is $875. Compare actual order increments.",
+    "Common estimating mistakes",
+    "Ask about waiting, short-load and cancellation charges rather than assuming delivery is included.",
+    "Frequently asked question",
+    "Does delivery include pumping? Not necessarily; confirm placement arrangements separately."
   ],
   "concrete-blocks": [
     "Distinguish nominal and actual dimensions",
@@ -139,7 +179,15 @@ export const details={
     "Round the order",
     "For 100 square feet and a 128-square-inch module, the unrounded count is 112.5. With 10% allowance the count is 124 blocks.",
     "Identify special units",
-    "Corners, bond beams and openings can require different units. Obtain a project-specific masonry schedule rather than relying on total face area."
+    "Corners, bond beams and openings can require different units. Obtain a project-specific masonry schedule rather than relying on total face area.",
+    "Worked project example",
+    "A 20 by 6 ft wall face covers 120 sq ft. With a nominal 8 by 16 inch module, the area estimate is 135 units before allowance.",
+    "Compare purchasing costs",
+    "At 5% extra, round up to 142 units. At an illustrative $2.50 per unit the subtotal is $355.",
+    "Common estimating mistakes",
+    "Area counts do not establish reinforcement, footing, bond or structural requirements. Obtain an approved layout.",
+    "Frequently asked question",
+    "Are corner units included? Not automatically; count special units separately."
   ],
   "flooring-budget": [
     "Separate installed and purchased area",
@@ -147,7 +195,15 @@ export const details={
     "Compare package rounding",
     "A 220-square-foot purchase requirement with 23-square-foot cartons needs ten cartons, or 230 square feet. At $5 per square foot that is $1,150 in material.",
     "Check excluded costs",
-    "List removal, disposal, preparation, transitions and furniture moving separately. Ask whether tax and delivery are included."
+    "List removal, disposal, preparation, transitions and furniture moving separately. Ask whether tax and delivery are included.",
+    "Worked project example",
+    "A 360 sq ft floor with 8% extra needs 388.8 sq ft of material. At 20 sq ft per carton, purchase 20 cartons.",
+    "Compare purchasing costs",
+    "At $80 per carton and $2 per installed sq ft for labor, the illustrative subtotal is $2,320 before preparation and fees.",
+    "Common estimating mistakes",
+    "Avoid double-counting waste in both carton quantity and material pricing. Ask about subfloor repairs.",
+    "Frequently asked question",
+    "Should closets be included? Yes, if they are part of the installation scope."
   ],
   "flooring-waste": [
     "Sketch irregular rooms",
@@ -155,7 +211,15 @@ export const details={
     "Compare scenarios",
     "For 250 square feet, 5%, 8% and 12% allowances give 262.5, 270 and 280 square feet. Round each to actual carton coverage.",
     "Keep replacement stock",
-    "Decide whether spare material is included in the allowance or added separately. Check return policies and production lot availability."
+    "Decide whether spare material is included in the allowance or added separately. Check return policies and production lot availability.",
+    "Worked project example",
+    "For 180 sq ft and cartons covering 22 sq ft, 5% allowance requires nine cartons while 15% requires ten.",
+    "Compare purchasing costs",
+    "At $66 per carton, those scenarios cost $594 and $660 respectively. Compare the extra carton with the cost of a later shortage.",
+    "Common estimating mistakes",
+    "Do not assume offcuts can always be reused; locking profiles and pattern direction may limit reuse.",
+    "Frequently asked question",
+    "Is a universal waste percentage appropriate? No; base it on the actual layout and product guidance."
   ],
   "thinset-coverage": [
     "Read the product coverage chart",
@@ -163,7 +227,15 @@ export const details={
     "Compare coverage assumptions",
     "For 198 adjusted square feet, coverage of 50 square feet per bag requires four bags; coverage of 35 requires six.",
     "Check compatibility",
-    "Confirm the mortar is suitable for the substrate, tile and installation conditions. Follow mixing and working-time instructions."
+    "Confirm the mortar is suitable for the substrate, tile and installation conditions. Follow mixing and working-time instructions.",
+    "Worked project example",
+    "A 240 sq ft installation with 10% extra gives 264 sq ft. At label coverage of 45 sq ft per bag, purchase six bags.",
+    "Compare purchasing costs",
+    "If another approved product covers 33 sq ft per bag, purchase eight. Compare total cost rather than bag price.",
+    "Common estimating mistakes",
+    "Coverage varies with trowel, tile and substrate. Do not substitute an incompatible mortar solely to reduce cost.",
+    "Frequently asked question",
+    "Can I use the same coverage for walls and floors? Only when the product instructions support the same application."
   ],
   "deck-fasteners": [
     "Count intersections",
@@ -171,7 +243,15 @@ export const details={
     "Round to packages",
     "A requirement of 400 fasteners plus 10% allowance gives 440. With packages of 100, purchase five packages.",
     "Use approved hardware",
-    "Check corrosion resistance, board compatibility and manufacturer fastening instructions. Do not infer structural connection requirements from this estimate."
+    "Check corrosion resistance, board compatibility and manufacturer fastening instructions. Do not infer structural connection requirements from this estimate.",
+    "Worked project example",
+    "An approved layout with 24 board rows crossing 12 supports creates 288 intersections. At two fasteners per intersection, the illustrative count is 576.",
+    "Compare purchasing costs",
+    "With 10% allowance, round to 634 fasteners or seven packages of 100. Price the actual package count.",
+    "Common estimating mistakes",
+    "Hidden fasteners, butt joints and edge details can require separate counts. Follow the specified fastening system.",
+    "Frequently asked question",
+    "Does this calculation determine structural connections? No; it estimates surface fasteners from supplied inputs."
   ],
   "deck-material-budget": [
     "Build a line-item budget",
@@ -179,7 +259,15 @@ export const details={
     "Compare stock lengths",
     "A surface requirement of 264 linear feet at $4 per linear foot costs $1,056 before stock rounding. Price the actual cut list before ordering.",
     "Account for exclusions",
-    "Delivery, demolition, permits and labor may be separate. Confirm structural specifications with a qualified designer."
+    "Delivery, demolition, permits and labor may be separate. Confirm structural specifications with a qualified designer.",
+    "Worked project example",
+    "For an illustrative cut list of 30 boards at $28, surface boards cost $840. Add $120 for compatible fasteners and $90 for trim: $1,050.",
+    "Compare purchasing costs",
+    "Compare a second supplier using the same stock lengths, board coverage and delivery terms.",
+    "Common estimating mistakes",
+    "Do not treat surface material cost as a complete deck construction quote. Framing, permits and labor may be separate.",
+    "Frequently asked question",
+    "Should I price by linear foot or board? Either works if the actual purchased lengths are included."
   ],
   "deck-comparison": [
     "Use comparable quantities",
@@ -187,7 +275,15 @@ export const details={
     "Consider maintenance scenarios",
     "An illustrative $880 initial price difference spread over ten years equals $88 per year before discounting. This is a comparison threshold, not a prediction of maintenance cost.",
     "Review product details",
-    "Check warranties, installation requirements, finish maintenance and local availability. Compare written quotes for equivalent project scope."
+    "Check warranties, installation requirements, finish maintenance and local availability. Compare written quotes for equivalent project scope.",
+    "Worked project example",
+    "For the same approved cut list, illustrative wood boards costing $900 and composite boards costing $1,650 differ by $750.",
+    "Compare purchasing costs",
+    "If wood maintenance is estimated at $150 per event, five such events equal the initial difference before discounting and other costs.",
+    "Common estimating mistakes",
+    "Do not assume identical warranties, lifespan or maintenance intervals. Use product-specific information.",
+    "Frequently asked question",
+    "Is composite always cheaper over time? No; compare actual purchase and maintenance scenarios."
   ],
   "paver-quantity": [
     "Plan the pattern",
@@ -195,7 +291,15 @@ export const details={
     "Round to purchase units",
     "A 220-unit requirement with 48 units per pallet requires five full pallets if partial pallets are unavailable. Ask whether individual units can be purchased.",
     "Check cuts and color",
-    "Curves and diagonal borders may increase offcuts. Confirm color batches and reserve matching replacement units."
+    "Curves and diagonal borders may increase offcuts. Confirm color batches and reserve matching replacement units.",
+    "Worked project example",
+    "A 180 sq ft patio with pavers covering 0.5 sq ft each requires 360 units before allowance. At 8% extra, round up to 389.",
+    "Compare purchasing costs",
+    "With 100 units per pallet, four full pallets supply 400 units. At $180 per pallet the illustrative subtotal is $720.",
+    "Common estimating mistakes",
+    "Check installed module coverage and border patterns. Do not count overlapping areas twice.",
+    "Frequently asked question",
+    "Can partial pallets reduce waste? Ask the supplier about individual units and return terms."
   ],
   "paver-base": [
     "Separate base layers",
@@ -203,7 +307,15 @@ export const details={
     "Compare volume scenarios",
     "For 150 square feet, a 4-inch layer is 1.85 cubic yards and a 6-inch layer is 2.78 cubic yards. These are examples, not design recommendations.",
     "Confirm compaction conversion",
-    "Ask the supplier for loose-to-compacted volume guidance for the selected aggregate. Site drainage and base design require separate assessment."
+    "Ask the supplier for loose-to-compacted volume guidance for the selected aggregate. Site drainage and base design require separate assessment.",
+    "Worked project example",
+    "For 216 sq ft and a specified 4-inch layer, geometric volume is 72 cubic feet or 2.67 cubic yards.",
+    "Compare purchasing costs",
+    "If the supplier specifies an illustrative loose-volume factor of 1.2, the purchase estimate is 3.2 cubic yards before order rounding.",
+    "Common estimating mistakes",
+    "Do not assume a universal compaction factor or use this calculator to select structural base thickness.",
+    "Frequently asked question",
+    "Should bedding material be included? Calculate it as a separate specified layer."
   ],
   "polymeric-sand": [
     "Measure the joint system",
@@ -211,6 +323,14 @@ export const details={
     "Compare bag counts",
     "At 200 square feet, coverage of 50 square feet per bag requires four bags; coverage of 35 requires six before any allowance.",
     "Follow application instructions",
-    "Check weather, surface preparation, joint depth and activation requirements on the product label. Avoid assuming all polymeric sands behave alike."
+    "Check weather, surface preparation, joint depth and activation requirements on the product label. Avoid assuming all polymeric sands behave alike.",
+    "Worked project example",
+    "For 300 sq ft, a product coverage of 60 sq ft per bag requires five bags. At 40 sq ft per bag it requires eight.",
+    "Compare purchasing costs",
+    "At illustrative prices of $35 and $28, the totals are $175 and $224. Compare compatible products using their actual joint coverage.",
+    "Common estimating mistakes",
+    "Do not estimate solely from patio area when joint dimensions differ. Follow surface cleaning and activation instructions.",
+    "Frequently asked question",
+    "Can unused material be stored? Follow the manufacturer's packaging and storage guidance."
   ]
 };
