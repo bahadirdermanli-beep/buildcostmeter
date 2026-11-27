@@ -15,7 +15,7 @@ for(const [href,label] of [['/#calculators','Calculators'],['/blog/','Guides'],[
 assert.equal(await page.locator('header.bcm-header nav a[href="'+href+'"]').innerText(),label,path);
 }
 for(const href of ['/about/','/privacy/','/contact/'])assert.equal(await page.locator('footer.bcm-footer a[href="'+href+'"]').count(),1,path);
-assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+path+' '+width);
+const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+2&&r.width>0}).slice(0,12).map(e=>({tag:e.tagName,cls:e.getAttribute('class'),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))}));assert.ok(overflow.scroll<=width+2,'Overflow '+path+' '+width+' '+JSON.stringify(overflow));
 if(!path.startsWith('/blog/')&&path.includes('calculator')){
 const out=page.locator('output');await out.waitFor();assert.ok((await out.innerText()).trim(),path);
 const svg=page.locator('#live-preview');assert.ok((await svg.innerHTML()).length>100,path);
