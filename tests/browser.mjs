@@ -10,6 +10,11 @@ const page=await browser.newPage({viewport:{width,height:900}});
 for(const path of paths){
 const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
 const res=await page.goto(base+path);assert.ok(res?.ok(),path);assert.ok(await page.locator('h1').count(),path);
+assert.equal(await page.locator('header.bcm-header .bcm-brand svg').count(),1,'Missing shared logo '+path);
+for(const [href,label] of [['/#calculators','Calculators'],['/blog/','Guides'],['/about/','About'],['/contact/','Contact']]){
+assert.equal(await page.locator('header.bcm-header nav a[href="'+href+'"]').innerText(),label,path);
+}
+for(const href of ['/about/','/privacy/','/contact/'])assert.equal(await page.locator('footer.bcm-footer a[href="'+href+'"]').count(),1,path);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow '+path+' '+width);
 if(!path.startsWith('/blog/')&&path.includes('calculator')){
 const out=page.locator('output');await out.waitFor();assert.ok((await out.innerText()).trim(),path);
