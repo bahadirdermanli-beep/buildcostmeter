@@ -1,0 +1,57 @@
+---
+---
+<div class="gravel-grid">
+<form id="gravel-form">
+<h2>1. Project dimensions</h2>
+<label>Area shape<select name="shape"><option value="area">Known total area</option><option value="rectangle">Rectangle</option><option value="circle">Circle</option><option value="triangle">Triangle</option></select></label>
+<div class="pair"><label><span id="gravel-a-label">Total area</span><input name="a" type="number" min="0.0001" step="any" value="200" required/></label><label>Unit<select name="areaUnit"><option value="ft2">sq ft</option><option value="yd2">sq yd</option><option value="m2">m²</option></select><select name="lengthUnit" hidden disabled><option>ft</option><option>in</option><option>yd</option><option>m</option><option>cm</option></select></label></div>
+<label id="gravel-b-wrap" hidden><span id="gravel-b-label">Width</span><input name="b" type="number" min="0.0001" step="any" value="10" disabled required/></label>
+<div class="pair"><label>Gravel depth<input name="d" type="number" min="0.0001" step="any" value="4" required/></label><label>Depth unit<select name="depthUnit"><option>in</option><option>ft</option><option>cm</option><option>m</option></select></label></div>
+<label>Extra material allowance (%)<input name="w" type="number" min="0" max="100" step="any" value="10" required/></label>
+<h2>2. Material & packaging</h2>
+<label>Material density preset (illustrative)<select name="preset"><option value="1600">General gravel — 1,600 kg/m³</option><option value="1500">Pea gravel — 1,500 kg/m³</option><option value="1700">Crushed stone — 1,700 kg/m³</option><option value="1400">River rock — 1,400 kg/m³</option><option value="custom">Custom supplier density</option></select></label>
+<div class="pair"><label>Bulk density<input name="density" type="number" min="0.0001" step="any" value="1600" required/></label><label>Density unit<select name="densityUnit"><option value="kgm3">kg/m³</option><option value="lbft3">lb/ft³</option></select></label></div>
+<p class="hint">Presets are planning assumptions, not measured product densities. Replace with your supplier's loose bulk density.</p>
+<div class="pair"><label>Bag weight<input name="bagWeight" type="number" min="0.0001" step="any" value="50" required/></label><label>Weight unit<select name="bagUnit"><option>lb</option><option>kg</option></select></label></div>
+<h2>3. Optional cost estimate</h2>
+<div class="pair"><label>Unit price ($)<input name="price" type="number" min="0" step="any" placeholder="Enter quote"/></label><label>Price per<select name="priceUnit"><option value="ton">US short ton</option><option value="yd3">Cubic yard</option><option value="m3">Cubic meter</option><option value="tonne">Metric tonne</option><option value="lb">Pound</option><option value="kg">Kilogram</option><option value="bag">Bag</option></select></label></div>
+<div class="pair"><label>Delivery ($)<input name="delivery" type="number" min="0" step="any" value="0" required/></label><label>Tax (%)<input name="tax" type="number" min="0" max="100" step="any" value="0" required/></label></div>
+<button>Calculate</button><button type="reset">Reset</button><button type="button" id="gravel-print">Print / Save PDF</button>
+</form>
+<section class="gravel-results"><h2>Live project estimate</h2><svg id="live-preview" viewBox="0 0 340 220" role="img" aria-label="Gravel area and depth diagram"></svg><output aria-live="polite"></output><div id="gravel-metrics" class="metrics"></div><p class="hint">Volume assumes uniform depth. Allowance is not a measured compaction factor. Confirm loose volume, density and ordering increments with your supplier. Tax is applied to material plus delivery in this estimate.</p></section>
+</div>
+<section><h2>How much gravel do I need?</h2><p>Area × depth = net volume. Multiply by (1 + allowance / 100) for estimated order volume. Multiply cubic meters by bulk density in kg/m³ to estimate mass. One US short ton equals 2,000 pounds; a metric tonne equals 1,000 kg. Bag quantities round up to whole bags.</p><h3>Example: 200 square feet at 4 inches</h3><p>Net volume is 66.67 cubic feet or 2.47 cubic yards. With 10% allowance, order volume is approximately 2.72 cubic yards. At an assumed density of 1,600 kg/m³, this is about 3.66 US short tons.</p><h3>Why does gravel weight vary?</h3><p>Particle size, moisture, voids and compaction affect bulk density. Ask your supplier for the density and volume basis of the actual product.</p></section>
+<script>
+import {gravelEstimate} from '../lib/gravel.mjs';
+const f=document.querySelector<HTMLFormElement>('#gravel-form')!;
+const field=(n:string)=>f.elements.namedItem(n) as HTMLInputElement|HTMLSelectElement;
+const out=document.querySelector<HTMLOutputElement>('.gravel-results output')!;
+const svg=document.querySelector('#live-preview')!;
+const metrics=document.querySelector('#gravel-metrics')!;
+const fmt=(n:number)=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const money=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+function run(){
+ const shape=field('shape').value;
+ field('areaUnit').hidden=field('areaUnit').disabled=shape!=='area';
+ field('lengthUnit').hidden=field('lengthUnit').disabled=shape==='area';
+ const two=shape==='rectangle'||shape==='triangle';
+ document.querySelector<HTMLElement>('#gravel-b-wrap')!.hidden=!two;field('b').disabled=!two;
+ document.querySelector('#gravel-a-label')!.textContent=shape==='area'?'Total area':shape==='circle'?'Diameter':shape==='triangle'?'Base':'Length';
+ document.querySelector('#gravel-b-label')!.textContent=shape==='triangle'?'Perpendicular height':'Width';
+ if(!f.checkValidity()){out.textContent='Enter valid project values.';metrics.replaceChildren();svg.replaceChildren();return;}
+ const v:any={};for(const n of ['shape','areaUnit','lengthUnit','depthUnit','densityUnit','bagUnit','priceUnit','price'])v[n]=field(n).value;
+ for(const n of ['a','b','d','w','density','bagWeight','delivery','tax'])v[n]=Number(field(n).value);
+ const r=gravelEstimate(v);if(!Object.values(r).every(x=>x===null||Number.isFinite(x))){out.textContent='Values are too large.';metrics.replaceChildren();svg.replaceChildren();return;}
+ out.textContent=fmt(r.yd)+' cu yd · '+fmt(r.tons)+' US tons';
+ const rows=[['Area',fmt(r.a/0.09290304)+' sq ft'],['Net volume',fmt(r.net/0.764554857984)+' cu yd'],['Order volume',fmt(r.volume)+' m³'],['Weight',fmt(r.lb)+' lb'],['Metric weight',fmt(r.kg/1000)+' tonnes'],['Whole bags',fmt(r.bags)],['Material cost',r.material===null?'Enter unit price':money(r.material)],['Total incl. delivery & tax',r.total===null?'—':money(r.total)]];
+ metrics.replaceChildren(...rows.map(([k,val])=>{const el=document.createElement('div');const a=document.createElement('span');a.textContent=k;const b=document.createElement('strong');b.textContent=val;el.append(a,b);return el;}));
+ const top=shape==='circle'?'<ellipse cx="170" cy="85" rx="115" ry="48"/>':shape==='triangle'?'<path d="M45 120L170 35L295 120Z"/>':'<path d="M35 80L190 35L305 80L150 125Z"/>';
+ const side=shape==='circle'?'<path d="M55 85V110C55 175 285 175 285 110V85"/>':shape==='triangle'?'<path d="M45 120V145H295V120"/>':'<path d="M35 80V110L150 155L305 110V80M150 125V155"/>';
+ svg.innerHTML='<rect width="340" height="220" rx="12" fill="#142d43"/><g fill="#708697" stroke="#d5e4eb" stroke-width="2">'+side+top+'</g><g fill="#f4a43a">'+Array.from({length:20},(_,i)=>{const x=120+(i%5)*20,y=76+Math.floor(i/5)*9;return '<circle cx="'+x+'" cy="'+y+'" r="2.5"/>'}).join('')+'</g><path d="M315 80V130M309 80H321M309 130H321" stroke="#f4a43a" stroke-width="2"/><g fill="white" font-size="12" text-anchor="middle"><text x="170" y="20">'+fmt(r.a/0.09290304)+' sq ft</text><text x="170" y="185">Depth: '+fmt(v.d)+' '+v.depthUnit+'</text><text x="170" y="204" fill="#f4a43a">Illustrative diagram · not to scale</text></g>';
+}
+f.addEventListener('input',e=>{const t=e.target as HTMLInputElement;if(t.name==='preset'&&t.value!=='custom'){field('density').value=t.value;field('densityUnit').value='kgm3';}else if(t.name==='density'||t.name==='densityUnit'){field('preset').value='custom';}run();});
+f.addEventListener('submit',e=>{e.preventDefault();run()});f.addEventListener('reset',()=>setTimeout(run,0));document.querySelector('#gravel-print')?.addEventListener('click',()=>window.print());run();
+</script>
+<style>
+.gravel-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair>*{min-width:0}select{width:100%;min-width:0;min-height:46px;border:1px solid #aab9c6;border-radius:7px;background:white;color:#142d43;padding:8px;font:inherit} [hidden]{display:none!important}.hint{font-size:13px;color:#526579}.gravel-grid h2:not(:first-child){margin-top:24px;padding-top:18px;border-top:1px solid #dbe3e9}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.metrics div{background:#eef3f7;border-radius:8px;padding:12px;min-width:0}.metrics span,.metrics strong{display:block}.metrics span{font-size:12px;color:#526579}.metrics strong{font-size:18px;color:#142d43;overflow-wrap:anywhere}.gravel-results{position:sticky;top:12px}@media(max-width:700px){.gravel-grid{grid-template-columns:minmax(0,1fr);gap:0}.gravel-results{position:static}}@media print{.gravel-results{position:static}}
+</style>
