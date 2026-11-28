@@ -1,4 +1,5 @@
 ---
+import GravelGuide from './GravelGuide.astro';
 ---
 <div class="gravel-grid">
 <form id="gravel-form">
@@ -20,7 +21,7 @@
 </form>
 <section class="gravel-results"><h2>Live project estimate</h2><svg id="live-preview" viewBox="0 0 340 220" role="img" aria-label="Gravel area and depth diagram"></svg><output aria-live="polite"></output><div id="gravel-metrics" class="metrics"></div><p class="hint">Volume assumes uniform depth. Allowances are user-entered extra volume percentages; truck loads are based on the entered usable payload, not vehicle capacity recommendations. Confirm loose volume, density and ordering increments with your supplier. Tax is applied to material plus delivery in this estimate.</p></section>
 </div>
-<section><h2>How much gravel do I need?</h2><p>Area × depth = net volume. Multiply by (1 + compaction allowance / 100), then by (1 + extra material allowance / 100) for estimated order volume. Multiply cubic meters by bulk density in kg/m³ to estimate mass. One US short ton equals 2,000 pounds; a metric tonne equals 1,000 kg. Bag quantities round up to whole bags.</p><h3>Example: 200 square feet at 4 inches</h3><p>Net volume is 66.67 cubic feet or 2.47 cubic yards. With 10% allowance, order volume is approximately 2.72 cubic yards. At an assumed density of 1,600 kg/m³, this is about 3.66 US short tons.</p><h3>Why does gravel weight vary?</h3><p>Particle size, moisture, voids and compaction affect bulk density. Ask your supplier for the density and volume basis of the actual product.</p></section>
+<GravelGuide />
 <script>
 import {gravelEstimate} from '../lib/gravel.mjs';
 const f=document.querySelector<HTMLFormElement>('#gravel-form')!;
