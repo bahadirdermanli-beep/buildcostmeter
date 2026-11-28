@@ -17,3 +17,11 @@ assert.equal(drywall('mud',{...v,coverage:300}).quantity,2);
 assert.equal(drywall('screws',v).screws,448);
 assert.equal(drywall('tape',{...v,area:120,coverage:250}).quantity,1);
 for(const kind of ['ceiling','installation']){const r=drywall('cost',v);assert.equal(r.materials+r.labor,1024,kind);}
+
+import {gravelEstimate} from '../src/lib/gravel.mjs';
+const gv={shape:'area',a:81,b:9,areaUnit:'ft2',lengthUnit:'ft',d:4,depthUnit:'in',w:0,density:1600,densityUnit:'kgm3',bagWeight:50,bagUnit:'lb',price:'100',priceUnit:'yd3',delivery:20,tax:10};
+const gr=gravelEstimate(gv);assert.ok(Math.abs(gr.yd-1)<1e-9);assert.ok(Math.abs(gr.total-132)<1e-8);assert.equal(gr.bags,54);
+assert.ok(Math.abs(gravelEstimate({...gv,shape:'rectangle',a:9,b:9}).yd-1)<1e-9);
+assert.ok(Math.abs(gravelEstimate({...gv,shape:'triangle',a:18,b:9}).yd-1)<1e-9);
+assert.ok(Math.abs(gravelEstimate({...gv,shape:'circle',a:Math.sqrt(324/Math.PI)}).yd-1)<1e-9);
+assert.equal(gravelEstimate({...gv,price:''}).total,null);
