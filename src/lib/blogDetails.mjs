@@ -332,5 +332,33 @@ export const details={
     "Do not estimate solely from patio area when joint dimensions differ. Follow surface cleaning and activation instructions.",
     "Frequently asked question",
     "Can unused material be stored? Follow the manufacturer's packaging and storage guidance."
+  ],
+  "ready-mix-vs-bagged-concrete": [
+    "Start with a common volume",
+    "Measure the project in feet and convert the specified thickness from inches to feet. Multiply length by width by thickness to obtain cubic feet. Divide by 27 for cubic yards. For irregular shapes, split the footprint into rectangles and add their volumes. Keep any thickened sections separate and use the dimensions specified for the project. This is a quantity calculation, not a recommendation for slab thickness or structural design.",
+    "Allow for uncertainty before comparing prices",
+    "A volume estimate is only as reliable as the measurements. Uneven excavation, form dimensions and material losses can change the actual requirement. Use a project-specific allowance and apply it to both purchasing options. In the example, 40 cubic feet multiplied by 1.10 gives 44 cubic feet. Do not apply another allowance after converting to bags unless you deliberately want additional stock.",
+    "Calculate the bag count from the label",
+    "Bag weight alone does not tell you how much mixed concrete it produces. Find the mixed yield printed on the specific product. At an illustrative yield of 0.6 cubic feet per bag, 44 divided by 0.6 equals 73.33, so buy 74 bags. A product yielding 0.45 cubic feet would require 98 bags for the same volume. Compare actual yields and equivalent mix specifications rather than assuming every bag of a given weight is interchangeable.",
+    "Build a bagged concrete budget",
+    "Suppose each of the 74 bags costs $6.50. The material subtotal is $481. Add an illustrative $80 mixer rental and $35 transport cost for a total of $596 before tax and labor. Include any rental delivery, cleaning charges and additional equipment that applies to your project. If you already own suitable equipment, use the actual incremental cost rather than charging yourself a hypothetical rental.",
+    "Build a ready-mix budget",
+    "Ask a local supplier for a quote for the specified concrete mix and required delivery location. Suppose the supplier accepts orders in quarter-yard increments, so 1.63 cubic yards becomes 1.75 yards. At an illustrative $165 per cubic yard, material costs $288.75. Add a hypothetical $150 short-load fee and $85 delivery fee: the total is $523.75 before tax and labor. These figures are examples, not current national market prices. A supplier with a larger minimum order could produce a very different result.",
+    "Find the break-even bag price",
+    "With the example ready-mix total of $523.75 and bagged fixed expenses of $115, the break-even bag price is ($523.75 minus $115) divided by 74, or approximately $5.52. Above that price, the example ready-mix option has a lower direct purchasing cost. Below it, the bagged option has a lower direct cost. This comparison assumes the same labor cost; include differences in paid labor if relevant. If fixed bagged expenses already exceed the ready-mix quote, there is no positive break-even bag price under those assumptions.",
+    "Compare handling and labor separately",
+    "Seventy-four bags weighing 80 pounds each represent 5,920 pounds of dry material to transport and handle if that is the chosen product weight. Do not confuse dry bag weight with mixed volume or truck payload capacity. Check vehicle ratings and arrange suitable handling equipment. Ready-mix reduces on-site batching but may require additional workers, access arrangements or pumping. Obtain actual quotes for those services and include them in the comparison.",
+    "Ask about delivery restrictions",
+    "A ready-mix quote should identify the minimum order, delivery area, included unloading time, waiting charges, cancellation terms and any access limitations. Ask whether pumping or another placement service is needed and whether it is included. Confirm the supplier can provide the specified mix and quantity on the required date. Do not assume that a truck can reach a project simply because a passenger vehicle can.",
+    "Consider small and staged projects",
+    "Bagged material may be practical when the work consists of separate small batches and the project specification allows that approach. Ready-mix may be attractive for a larger continuous placement when access and staffing are suitable. Do not divide a continuous placement into separate sessions merely to save money without checking the project requirements. Follow the product instructions and obtain qualified guidance where placement timing matters.",
+    "Create a comparable quote sheet",
+    "Record the project volume, allowance, bag yield, bag price, order quantity, delivery fee, equipment costs, paid labor and applicable taxes in separate rows. Record the date of each quote and whether prices include delivery. Keep refundable deposits separate from final costs. Compare the final totals and note which items are still unknown. A low advertised unit price is not necessarily the cheapest completed purchase.",
+    "FAQ: Is ready-mix always cheaper?",
+    "No. Minimum orders and delivery charges can dominate a small project, while bag handling and mixing costs can dominate a larger one. Use the same required volume and comparable product specifications for both options.",
+    "FAQ: Can I convert cubic yards directly into bags?",
+    "Yes. Multiply cubic yards by 27 and divide by the labeled mixed yield in cubic feet per bag, then round up. For example, one cubic yard at 0.6 cubic feet per bag requires 45 bags before any allowance.",
+    "FAQ: Should I use the cheapest mix?",
+    "Compare only products that meet the specified project requirements. Price and yield alone cannot establish suitability. Confirm the required mix and placement conditions independently."
   ]
 };
