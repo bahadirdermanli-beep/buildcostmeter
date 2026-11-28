@@ -19,7 +19,7 @@ const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.docume
 if(!path.startsWith('/blog/')&&path.includes('calculator')){
 const out=page.locator('output');await out.waitFor();assert.ok((await out.innerText()).trim(),path);
 const svg=page.locator('#live-preview');assert.ok((await svg.innerHTML()).length>100,path);
-const before=await out.innerText();const input=page.locator('form input').first();const old=Number(await input.inputValue());await input.fill(String(old*2+1));await page.waitForTimeout(100);assert.notEqual(await out.innerText(),before,path);
+const before=await out.innerText();const input=page.locator('form input:visible:enabled').first();const old=Number(await input.inputValue());await input.fill(String(old*2+1));await page.waitForTimeout(100);assert.notEqual(await out.innerText(),before,path);
 }
 assert.deepEqual(errors,[],path);page.off('pageerror',listener);
 }
