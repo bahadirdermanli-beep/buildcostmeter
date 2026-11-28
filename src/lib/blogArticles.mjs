@@ -178,5 +178,14 @@ export const articles=[
     "Use product coverage for the actual paver dimensions, joint width and joint depth.",
     "200 sq ft at 50 sq ft per bag requires four bags before allowance.",
     "Follow the product instructions for joint preparation and application."
+  ],
+  [
+    "ready-mix-vs-bagged-concrete",
+    "Ready-Mix vs Bagged Concrete: How to Compare Total Costs",
+    "Concrete",
+    "/tools/ready-mix-vs-bagged-concrete-calculator/",
+    "Compare ready-mix delivery and bagged concrete using the same required volume, actual bag yield, supplier fees and mixing costs.",
+    "A 120 sq ft slab at 4 inches needs 40 cubic feet. With 10% allowance, compare 44 cubic feet (1.63 cubic yards) or 74 bags yielding 0.6 cubic feet each.",
+    "Confirm the specified mix, supplier order increments, access and placement plan before purchasing."
   ]
 ];
