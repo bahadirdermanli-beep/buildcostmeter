@@ -2,7 +2,7 @@ import {calculate} from './calculators.mjs';
 const up=n=>Math.ceil(n-Number.EPSILON*Math.max(1,Math.abs(n))*4);
 export function projectEstimate(slug,input){
  const v={...input};const rows=[];const add=(label,value,unit='')=>rows.push({label,value,unit});
- if(v.a!==undefined){if(v.mode===1)v.a=v.projectLength*v.projectWidth-v.excluded;if(v.mode===2)v.a=Math.PI*(v.diameter/2)**2-v.excluded;if(!(v.a>0))return null;add('Net project area',v.a,'sq ft');if(v.w!==undefined)add('Area including allowance',v.a*(1+v.w/100),'sq ft');}
+ if(v.a!==undefined||v.mode===1||v.mode===2){if(v.mode===1)v.a=v.projectLength*v.projectWidth-v.excluded;if(v.mode===2)v.a=Math.PI*(v.diameter/2)**2-v.excluded;if(!(v.a>0))return null;add('Net project area',v.a,'sq ft');if(v.w!==undefined)add('Area including allowance',v.a*(1+v.w/100),'sq ft');}
  if(v.d!==undefined&&v.a!==undefined){const net=v.a*v.d/324;add('Net volume',net,'cu yd');add('Order volume',net*(1+(v.w||0)/100),'cu yd');add('Order volume',net*(1+(v.w||0)/100)*27,'cu ft');}
  let result=calculate(slug,v);
  if(slug==='deck-board-calculator'){const rows=up((v.s*12+v.g)/(v.x+v.g));const feet=rows*v.r*(1+v.w/100);result=up(feet/v.stockLength);add('Board rows',rows);add('Linear footage including allowance',feet,'ft');add('Stock length',v.stockLength,'ft');}
