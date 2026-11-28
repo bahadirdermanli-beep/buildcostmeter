@@ -1,0 +1,7 @@
+---
+import {extendedGuides} from '../lib/extendedGuides.mjs';
+const {slug}=Astro.props;
+const g=extendedGuides[slug];
+---
+{g&&<section class="extended-guide"><h2>{g[0]}</h2><h3>Measuring and calculating your project</h3><p>{g[1]}</p><h3>Worked project example</h3><p>{g[2]}</p><h3>Purchasing and planning considerations</h3><p>{g[3]}</p><p>All example prices are illustrative. Use current supplier quotes and project specifications.</p></section>}
+<style>.extended-guide h3{font-size:18px;margin:24px 0 8px}.extended-guide p{line-height:1.8}</style>
