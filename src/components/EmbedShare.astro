@@ -1,7 +1,7 @@
 ---
 const {path,title}=Astro.props;
 const url='https://buildcostmeter.com'+path;
-const snippet='<iframe src="'+url+'?embed=1" title="'+title+'" width="100%" height="850" data-bcm-widget loading="lazy" style="border:1px solid #dbe3e9;border-radius:12px;" referrerpolicy="strict-origin-when-cross-origin"></iframe>\n<p>Powered by <a href="'+url+'" rel="nofollow">BuildCostMeter</a></p>';
+const snippet='<iframe src="'+url+'?embed=1" title="'+title+'" width="100%" height="850" data-bcm-widget loading="lazy" style="border:1px solid #dbe3e9;border-radius:12px;" referrerpolicy="strict-origin-when-cross-origin"></iframe>\n<p>Powered by <a href="'+url+'" rel="nofollow">BuildCostMeter</a></p>\n<script src="https://buildcostmeter.com/embed.js" defer></script>';
 ---
 <section class="embed-share"><h2>Embed this free calculator on your website</h2><p>Copy the HTML below into your website's custom HTML block. The compact calculator runs on BuildCostMeter without advertising and stays up to date. Adjust the iframe height if needed. The credit link is optional and may be removed.</p><textarea readonly rows="5" aria-label="Calculator embed HTML">{snippet}</textarea><button type="button" data-copy>Copy embed code</button><span role="status" data-status></span><p><a href="/embed-calculators/">Browse all embeddable calculators</a></p></section>
 <script>document.querySelectorAll<HTMLElement>('.embed-share').forEach(el=>{el.querySelector('button')?.addEventListener('click',async()=>{const area=el.querySelector('textarea')!;const status=el.querySelector('[data-status]')!;try{await navigator.clipboard.writeText(area.value);status.textContent='Copied!'}catch{area.select();status.textContent='Select and copy the code manually.'}})});</script>
