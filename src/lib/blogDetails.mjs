@@ -361,4 +361,31 @@ export const details={
     "FAQ: Should I use the cheapest mix?",
     "Compare only products that meet the specified project requirements. Price and yield alone cannot establish suitability. Confirm the required mix and placement conditions independently."
   ]
+,
+"home-renovation-budget-checklist":[
+  "Start with a room-by-room scope",
+  "Walk through each room and record what stays, what is repaired and what is replaced. A kitchen may need new cabinet doors but not new cabinet boxes; a bedroom may need paint but not flooring. Record these decisions before requesting quotes. A clear scope makes competing bids easier to compare and prevents the same work from appearing in several trade allowances.",
+  "Measure quantities in the correct units",
+  "Flooring is measured in square feet, baseboards in linear feet, doors by count and concrete by volume. Wall area is not the same as floor area. For a rectangular 12 by 14 foot room with 8 foot walls, gross wall area is 416 square feet and ceiling area is 168 square feet. Deduct openings where appropriate for the particular material and quote. Keep the measurement sheet alongside your budget.",
+  "Separate purchase quantities from installed quantities",
+  "A 300 square foot flooring area with an illustrative 8% cutting allowance requires 324 square feet before carton rounding. If each carton covers 20 square feet, order 17 cartons, or 340 square feet. Labor may still be quoted on the 300 square feet installed. Applying the material allowance to labor automatically can overstate the estimate. Ask the installer how preparation, transitions and difficult cuts are priced.",
+  "Compare contractor quotes on identical scope",
+  "Ask each contractor to identify demolition, disposal, protection, preparation, installation and cleanup. One flooring quote may include underlayment and removal while another covers installation only. List exclusions in a separate column and obtain prices for missing items before choosing a bid. Do not add material costs again if an installed price already includes them.",
+  "Plan for kitchen and bathroom work separately",
+  "Cabinet runs, countertops, backsplashes and fixtures require different units. Record appliance models and whether installation is included. For bathrooms, distinguish tile finishes from waterproofing, drainage and ventilation. Moving plumbing or electrical equipment can introduce work beyond the visible finish area. Obtain trade-specific quotes rather than treating every room as a uniform cost per square foot.",
+  "Allow for fees and temporary arrangements",
+  "Depending on the project, permits, design services, delivery, disposal, storage and temporary accommodation may be relevant. Ask local authorities and professionals which approvals apply. Record whether sales tax is included in each quote. Keep financing costs and ongoing living expenses separate from the construction subtotal if you want a clear comparison of construction bids.",
+  "Choose a contingency based on uncertainty",
+  "A reserve is a planning allowance, not a prediction of the final bill. For the illustrative $44,000 subtotal, 5% produces $46,200, 10% produces $48,400, and 15% produces $50,600. Older buildings and incomplete scopes can involve greater uncertainty. Investigate known problems and obtain quotes rather than relying on contingency to cover a clearly identified repair.",
+  "Prioritize work when the estimate exceeds the budget",
+  "Separate required safety and repair work from discretionary finishes. Compare alternatives that preserve the required performance and specification. Retaining sound cabinets or postponing a decorative feature may reduce cost without changing the underlying scope of essential work. Never assume that omitting a required waterproofing or electrical safety measure is an acceptable saving.",
+  "Track changes after work begins",
+  "Keep a dated baseline estimate and record each approved change with its material cost, labor cost, schedule effect and remaining reserve. If a $50,600 budget includes a $6,600 reserve and an approved additional repair costs $2,000, the remaining reserve is $4,600 assuming no other changes. Update the forecast rather than comparing only invoices already paid.",
+  "FAQ: Is cost per square foot enough to estimate a renovation?",
+  "It is useful for comparing projects with similar scope, but kitchens, bathrooms and utility changes can dominate costs independently of floor area. Use an itemized estimate first and calculate the cost per square foot afterward.",
+  "FAQ: Should I include my own labor?",
+  "For a cash budget, distinguish unpaid personal labor from purchased services. For comparing DIY with contractor work, also record your time, equipment rental, disposal and any professional work required.",
+  "FAQ: Are these example prices current US averages?",
+  "No. They illustrate the arithmetic. Use current local supplier and contractor quotes, and verify that each quote covers the same specification and scope."
+]
 };
