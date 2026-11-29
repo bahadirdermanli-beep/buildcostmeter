@@ -52,7 +52,7 @@ jobs:
         run: |
           node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("lighthouse.json","utf8")); if(r.runtimeError) throw Error(JSON.stringify(r.runtimeError)); for(const [k,v] of Object.entries(r.categories)) console.log(k+": "+Math.round(v.score*100)); for(const k of ["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index"]){const a=r.audits[k]; if(!a||!Number.isFinite(a.numericValue)||a.errorMessage) throw Error("Invalid metric: "+k); console.log(k+": "+a.displayValue);}'
       - name: Diagnose Lighthouse opportunities
-        if: always()
+        if: always() && hashFiles('lighthouse.json') != ''
         run: |
           node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("lighthouse.json","utf8")); for(const c of ["best-practices","performance"]){for(const ref of r.categories[c].auditRefs){const a=r.audits[ref.id]; if(a && a.score!==null && a.score<1) console.log(JSON.stringify({id:a.id,score:a.score,title:a.title,display:a.displayValue,details:a.details?.items?.slice(0,8)}));}}'
       - name: Upload security audit
