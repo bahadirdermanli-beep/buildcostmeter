@@ -53,3 +53,18 @@ reference(interiorEstimate,'baseboard-calculator',{length:80,stock:8,waste:0},10
 reference(plumbingEstimate,'pipe-length-calculator',{length:80,stock:8,waste:0},10);
 reference(measurementEstimate,'board-foot-calculator',{length:12,width:1,depth:1,count:1},1);
 console.log('30 independent reference cases and 6 boundary/loss cases passed');
+
+for(const [fn,specs,answers] of [
+ [roofEstimate,roofTools,[660*Math.sqrt(5),10720,26.56505117707799,600*Math.sqrt(5),47,4,11,7900,11,8.8]],
+ [insulationEstimate,insulationTools,[7,1325,17,1650,18,21]],
+ [gardenEstimate,gardenTools,[55/18,550/81,32,105,5,13,3000,72000/231]]
+]){assert.equal(specs.length,answers.length);specs.forEach((t,i)=>reference(fn,t.slug,Object.fromEntries(t.fields.map(([k,l,v])=>[k,v])),answers[i]));}
+reference(roofEstimate,'roof-area-calculator',{area:100,pitch:0},100);
+reference(roofEstimate,'roof-pitch-calculator',{rise:12,run:12},45);
+reference(insulationEstimate,'spray-foam-calculator',{area:100,depth:1,waste:0},100);
+reference(gardenEstimate,'mulch-calculator',{area:81,depth:4,waste:0},1);
+import {projects,estimateProject} from '../src/lib/projects.mjs';
+assert.equal(projects.length,8);
+for(const p of projects){const rows=p.lines.map((l,i)=>({qty:i===0?2:0,material:100,labor:50}));const r=estimateProject(rows,10,500,100);assert.deepEqual(r,{materials:200,labor:100,subtotal:300,contingency:30,total:330,perArea:3.3,balance:170},p.slug);}
+assert.equal(estimateProject([],10,100,0).total,0);
+console.log('24 roof/insulation/garden reference cases, 8 project cases and 5 boundary cases passed');
