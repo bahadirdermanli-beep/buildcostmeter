@@ -4,7 +4,7 @@ const base=process.env.SITE_URL||'http://localhost:4321';
 const browser=await chromium.launch({headless:true});
 try{
 const response=await fetch(base+'/sitemap.xml');assert.ok(response.ok);
-const xml=await response.text();const paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.ok(paths.length>=34);assert.equal(new Set(paths).size,paths.length);assert.equal(paths.filter(p=>/^(?:\/tools\/|\/projects\/|\/finish\/|\/exterior\/|\/insulation\/|\/drywall).*calculator\/$/.test(p)).length,62);
+const xml=await response.text();const paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.ok(paths.length>=34);assert.equal(new Set(paths).size,paths.length);assert.equal(paths.filter(p=>/^(?:\/tools\/|\/projects\/|\/finish\/|\/exterior\/|\/insulation\/|\/garden\/|\/drywall).*calculator\/$/.test(p)).length,70);
 for(const width of [390,1440]){
 const page=await browser.newPage({viewport:{width,height:900}});
 for(const path of paths){
@@ -16,7 +16,7 @@ assert.equal(await page.locator('header.bcm-header nav a[href="'+href+'"]').inne
 }
 for(const href of ['/about/','/privacy/','/contact/'])assert.equal(await page.locator('footer.bcm-footer a[href="'+href+'"]').count(),1,path);
 const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+2&&r.width>0}).slice(0,12).map(e=>({tag:e.tagName,cls:e.getAttribute('class'),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))}));assert.ok(overflow.scroll<=width+2,'Overflow '+path+' '+width+' '+JSON.stringify(overflow));
-if(path.startsWith('/projects/')){await page.locator('[data-material]').first().fill('10');assert.notEqual(await page.locator('output').innerText(),'$0.00',path);}else if(/^(?:\/tools\/|\/finish\/|\/exterior\/|\/insulation\/|\/drywall).*calculator\/$/.test(path)){
+if(path.startsWith('/projects/')){await page.locator('[data-material]').first().fill('10');assert.notEqual(await page.locator('output').innerText(),'$0.00',path);}else if(/^(?:\/tools\/|\/finish\/|\/exterior\/|\/insulation\/|\/garden\/|\/drywall).*calculator\/$/.test(path)){
 const out=page.locator('output');await out.waitFor();assert.ok((await out.innerText()).trim(),path);
 const svg=page.locator('#live-preview');assert.ok((await svg.innerHTML()).length>100,path);
 const before=await out.innerText();const input=page.locator('form input:visible:enabled').first();const old=Number(await input.inputValue());await input.fill(String(old*2+1));await page.waitForTimeout(100);if(!path.startsWith('/finish/'))assert.notEqual(await out.innerText(),before,path);
