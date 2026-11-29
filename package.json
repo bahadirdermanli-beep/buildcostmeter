@@ -5,11 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm audit --audit-level=low && astro build",
     "preview": "astro preview",
     "test": "node tests/calculators.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"
+  },
+  "engines": {
+    "node": ">=24 <25"
   }
 }
