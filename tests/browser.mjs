@@ -20,6 +20,22 @@ if(path.startsWith('/projects/')){await page.locator('[data-material]').first().
 const out=page.locator('output');await out.waitFor();assert.ok((await out.innerText()).trim(),path);
 const svg=page.locator('#live-preview');assert.ok((await svg.innerHTML()).length>100,path);
 const before=await out.innerText();const input=page.locator('form input:visible:enabled').first();const old=Number(await input.inputValue());await input.fill(String(old*2+1));await page.waitForTimeout(100);if(!path.startsWith('/finish/'))assert.notEqual(await out.innerText(),before,path);
+if(path.startsWith('/finish/')){
+const expected={'paint-calculator':2.51,'paint-cost-calculator':920,'primer-calculator':1.47,'wallpaper-calculator':10,'wallpaper-cost-calculator':1650,'wall-panel-calculator':28,'ceiling-paint-calculator':1.26,'paint-coverage-calculator':350};
+const slug=path.split('/')[2];const read=async()=>Number((await out.innerText()).replace(/,/g,'').match(/^-?[0-9.]+/)?.[0]);
+await page.locator('form button[type=reset]').click();await page.waitForTimeout(100);
+assert.equal(await read(),expected[slug],path+' default reference');
+await page.locator('form select[name=system]').selectOption('metric');
+await page.waitForTimeout(100);
+const factor=slug==='paint-coverage-calculator'?0.09290304:['paint-calculator','primer-calculator','ceiling-paint-calculator'].includes(slug)?3.785411784:1;
+const exact={'paint-calculator':88/35,'primer-calculator':22/15,'ceiling-paint-calculator':44/35}[slug]??expected[slug];
+assert.ok(Math.abs(await read()-exact*factor)<=0.011,path+' metric reference');
+await page.locator('form select[name=system]').selectOption('us');await page.waitForTimeout(100);
+assert.equal(await read(),expected[slug],path+' round trip');
+const field=page.locator('form input[type=number]').first();await field.fill('-1');assert.equal(await out.innerText(),'Enter valid values',path+' invalid input');
+await page.locator('form button[type=reset]').click();await page.waitForTimeout(100);assert.equal(await read(),expected[slug],path+' reset');
+}
+
 }
 assert.deepEqual(errors,[],path);page.off('pageerror',listener);
 }
