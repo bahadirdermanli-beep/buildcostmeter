@@ -188,4 +188,6 @@ export const articles=[
     "A 120 sq ft slab at 4 inches needs 40 cubic feet. With 10% allowance, compare 44 cubic feet (1.63 cubic yards) or 74 bags yielding 0.6 cubic feet each.",
     "Confirm the specified mix, supplier order increments, access and placement plan before purchasing."
   ]
+,
+["home-renovation-budget-checklist","Home Renovation Budget Checklist: How to Plan Every Cost","Project Estimators","/projects/whole-house-renovation-calculator/","Build a room-by-room scope, measure each trade independently, and compare itemized material and labor quotes before setting a contingency.","An illustrative $24,000 materials budget plus $16,000 labor and $4,000 fees totals $44,000. A 15% reserve adds $6,600, for a $50,600 planning budget.","Confirm exclusions, taxes, permits and concealed-condition allowances before signing a contract."]
 ];
