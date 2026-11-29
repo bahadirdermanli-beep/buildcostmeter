@@ -16,15 +16,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - run: npm install
-      - name: Resolve compatible dependency security patches
-        run: npm audit fix --ignore-scripts
-        continue-on-error: true
       - name: Dependency security audit
         run: npm audit --json | tee audit.json
         continue-on-error: true
       - run: npm test
+      - run: npm audit --audit-level=low
       - run: npm run build
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
