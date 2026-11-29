@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm install
+      - run: npm ci
       - name: Dependency security audit
         run: npm audit --json | tee audit.json
         continue-on-error: true
@@ -33,6 +33,13 @@ jobs:
           node tests/browser.mjs
       - name: Test public website
         run: SITE_URL=https://buildcostmeter.com node tests/browser.mjs
+      - name: Verify live HTTPS security headers
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --dump-header /tmp/bcm-headers.txt --output /dev/null https://buildcostmeter.com/
+          grep -i '^strict-transport-security:' /tmp/bcm-headers.txt
+          grep -i '^x-content-type-options: *nosniff' /tmp/bcm-headers.txt
+          grep -i '^referrer-policy:' /tmp/bcm-headers.txt
+          grep -i '^permissions-policy:' /tmp/bcm-headers.txt
       - name: Lighthouse mobile report
         run: npx --yes lighthouse https://buildcostmeter.com/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse.json
       - name: Upload security audit
