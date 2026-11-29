@@ -38,3 +38,18 @@ for(const [specs,estimate] of [[roofTools,roofEstimate],[insulationTools,insulat
 if(Math.abs(fieldUnit('Material per sq ft ($)')[0]*0.09290304-1)>1e-12)throw Error('Area rate conversion');
 if(Math.abs(resultUnit('US gallons')[0]-3.785411784)>1e-12)throw Error('Gallon conversion');
 console.log('54 new calculator default and metric round-trip checks passed');
+
+function reference(fn,slug,inputs,expected){const actual=fn(slug,inputs);assert.ok(Number.isFinite(actual)&&Math.abs(actual-expected)<1e-8*Math.max(1,Math.abs(expected)),slug+': '+actual+' != '+expected);}
+for(const [fn,specs,answers] of [
+ [interiorEstimate,interior,[960,2750,14,12,25,3400,4000,13.75]],
+ [plumbingEstimate,plumbing,[6,600*Math.PI/924,2.5,80,1100,500,900,1600]],
+ [measurementEstimate,measurement,[200,200/81,80,9.290304,96,3.82277428992]],
+ [contractorEstimate,contractor,[2000,20,25,10000,42,960,30,50000/3]]
+]){assert.equal(specs.length,answers.length);specs.forEach((t,i)=>reference(fn,t.slug,Object.fromEntries(t.fields.map(([k,l,v])=>[k,v])),answers[i]));}
+reference(contractorEstimate,'contractor-profit-calculator',{revenue:500,cost:700},-200);
+reference(contractorEstimate,'profit-margin-calculator',{revenue:500,cost:700},-40);
+reference(contractorEstimate,'markup-calculator',{revenue:500,cost:1000},-50);
+reference(interiorEstimate,'baseboard-calculator',{length:80,stock:8,waste:0},10);
+reference(plumbingEstimate,'pipe-length-calculator',{length:80,stock:8,waste:0},10);
+reference(measurementEstimate,'board-foot-calculator',{length:12,width:1,depth:1,count:1},1);
+console.log('30 independent reference cases and 6 boundary/loss cases passed');
