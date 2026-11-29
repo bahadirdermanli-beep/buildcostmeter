@@ -25,3 +25,16 @@ assert.ok(Math.abs(gravelEstimate({...gv,shape:'rectangle',a:9,b:9}).yd-1)<1e-9)
 assert.ok(Math.abs(gravelEstimate({...gv,shape:'triangle',a:18,b:9}).yd-1)<1e-9);
 assert.ok(Math.abs(gravelEstimate({...gv,shape:'circle',a:Math.sqrt(324/Math.PI)}).yd-1)<1e-9);
 assert.equal(gravelEstimate({...gv,price:''}).total,null);
+
+import {fieldUnit,resultUnit} from '../src/lib/metricUnits.mjs';
+import {roofTools,roofEstimate} from '../src/lib/roofTools.mjs';
+import {insulationTools,insulationEstimate} from '../src/lib/insulationTools.mjs';
+import {gardenTools,gardenEstimate} from '../src/lib/gardenTools.mjs';
+import {groupTools as interior,groupEstimate as interiorEstimate} from '../src/lib/interiorTools.mjs';
+import {groupTools as plumbing,groupEstimate as plumbingEstimate} from '../src/lib/plumbingTools.mjs';
+import {groupTools as measurement,groupEstimate as measurementEstimate} from '../src/lib/measurementTools.mjs';
+import {groupTools as contractor,groupEstimate as contractorEstimate} from '../src/lib/contractorTools.mjs';
+for(const [specs,estimate] of [[roofTools,roofEstimate],[insulationTools,insulationEstimate],[gardenTools,gardenEstimate],[interior,interiorEstimate],[plumbing,plumbingEstimate],[measurement,measurementEstimate],[contractor,contractorEstimate]])for(const t of specs){const us=Object.fromEntries(t.fields.map(([k,l,v])=>[k,v]));const metric=Object.fromEntries(t.fields.map(([k,l,v])=>[k,v*fieldUnit(l)[0]]));const back=Object.fromEntries(t.fields.map(([k,l])=>[k,metric[k]/fieldUnit(l)[0]]));const expected=estimate(t.slug,us),actual=estimate(t.slug,back);if(!Number.isFinite(expected)||Math.abs(expected-actual)>1e-7*Math.max(1,Math.abs(expected)))throw Error('Metric round trip '+t.slug);}
+if(Math.abs(fieldUnit('Material per sq ft ($)')[0]*0.09290304-1)>1e-12)throw Error('Area rate conversion');
+if(Math.abs(resultUnit('US gallons')[0]-3.785411784)>1e-12)throw Error('Gallon conversion');
+console.log('54 new calculator default and metric round-trip checks passed');
