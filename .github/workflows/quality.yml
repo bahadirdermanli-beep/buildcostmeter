@@ -43,6 +43,9 @@ jobs:
           grep -i '^permissions-policy:' /tmp/bcm-headers.txt
       - name: Lighthouse mobile report
         run: npx --yes lighthouse https://buildcostmeter.com/ --throttling-method=devtools --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse.json
+      - name: Validate Lighthouse metrics
+        run: |
+          node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("lighthouse.json","utf8")); if(r.runtimeError) throw Error(JSON.stringify(r.runtimeError)); for(const [k,v] of Object.entries(r.categories)) console.log(k+": "+Math.round(v.score*100)); for(const k of ["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift","speed-index"]){const a=r.audits[k]; if(!a||!Number.isFinite(a.numericValue)||a.errorMessage) throw Error("Invalid metric: "+k); console.log(k+": "+a.displayValue);}'
       - name: Upload security audit
         if: always()
         uses: actions/upload-artifact@v4
