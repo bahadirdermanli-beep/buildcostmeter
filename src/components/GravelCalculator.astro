@@ -21,7 +21,7 @@ import GravelGuide from './GravelGuide.astro';
 </form>
 <section class="gravel-results"><h2>Live project estimate</h2><svg id="live-preview" viewBox="0 0 340 220" role="img" aria-label="Gravel area and depth diagram"></svg><output aria-live="polite"></output><div id="gravel-metrics" class="metrics"></div><p class="hint">Volume assumes uniform depth. Allowances are user-entered extra volume percentages; truck loads are based on the entered usable payload, not vehicle capacity recommendations. Confirm loose volume, density and ordering increments with your supplier. Tax is applied to material plus delivery in this estimate.</p></section>
 </div>
-<GravelGuide />
+<div class="embed-guide"><GravelGuide /></div>
 <script>
 import {gravelEstimate} from '../lib/gravel.mjs';
 const f=document.querySelector<HTMLFormElement>('#gravel-form')!;
