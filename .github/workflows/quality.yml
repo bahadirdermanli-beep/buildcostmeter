@@ -42,6 +42,12 @@ jobs:
           grep -i '^referrer-policy:' /tmp/bcm-headers.txt
           grep -i '^permissions-policy:' /tmp/bcm-headers.txt
           grep -i '^content-security-policy-report-only:.*object-src' /tmp/bcm-headers.txt
+          grep -i '^content-security-policy:.*object-src' /tmp/bcm-headers.txt
+          for path in /tools/gravel-calculator/ /projects/whole-house-renovation-calculator/ /blog/ /privacy/; do
+            curl -fsS --proto '=https' -D /tmp/bcm-page-headers.txt -o /dev/null "https://buildcostmeter.com$path"
+            grep -i '^content-security-policy:.*object-src' /tmp/bcm-page-headers.txt
+            grep -i '^x-content-type-options: *nosniff' /tmp/bcm-page-headers.txt
+          done
       - name: Lighthouse mobile report
         run: |
           for i in 1 2 3; do
