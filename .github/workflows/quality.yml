@@ -36,12 +36,13 @@ jobs:
       - name: Verify live HTTPS security headers
         run: |
           curl --fail --silent --show-error --location --proto '=https' --dump-header /tmp/bcm-headers.txt --output /dev/null https://buildcostmeter.com/
+          cat /tmp/bcm-headers.txt
           grep -i '^strict-transport-security:' /tmp/bcm-headers.txt
           grep -i '^x-content-type-options: *nosniff' /tmp/bcm-headers.txt
           grep -i '^referrer-policy:' /tmp/bcm-headers.txt
           grep -i '^permissions-policy:' /tmp/bcm-headers.txt
       - name: Lighthouse mobile report
-        run: npx --yes lighthouse https://buildcostmeter.com/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse.json
+        run: npx --yes lighthouse https://buildcostmeter.com/ --throttling-method=devtools --chrome-flags="--headless --no-sandbox" --output=json --output-path=./lighthouse.json
       - name: Upload security audit
         if: always()
         uses: actions/upload-artifact@v4
