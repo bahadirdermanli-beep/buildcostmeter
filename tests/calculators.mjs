@@ -68,3 +68,21 @@ assert.equal(projects.length,8);
 for(const p of projects){const rows=p.lines.map((l,i)=>({qty:i===0?2:0,material:100,labor:50}));const r=estimateProject(rows,10,500,100);assert.deepEqual(r,{materials:200,labor:100,subtotal:300,contingency:30,total:330,perArea:3.3,balance:170},p.slug);}
 assert.equal(estimateProject([],10,100,0).total,0);
 console.log('24 roof/insulation/garden reference cases, 8 project cases and 5 boundary cases passed');
+
+const alternateCases=[
+[{a:100,w:5,p:4,l:3},720],[{a:75,l:4},300],[{a:100,x:6,y:12,w:5},210],[{r:5,s:4,x:12,y:12,g:0},20],[{a:80,w:25},100],[{a:90,c:30,w:0},3],
+[{a:81,d:4,w:0,p:150,l:2},312],[{a:81,d:4,w:0,v:0.5},54],[{a:100,x:7.5,y:15.5,g:0.5,w:0},113],[{q:2,p:150,f:75},375],[{a:80,t:600},7.5],[{q:1,p:150,f:50,v:0.5,b:5},70],
+[{r:12,s:5,x:6,g:0,w:0},10],[{a:100,w:5,p:4,l:3},720],[{s:5,x:6,g:0},10],[{n:10,j:5,k:2,w:5},105],[{a:100,w:5,p:4,f:80},500],[{a:100,p:8,b:5},-300],
+[{a:100,x:6,y:12,w:5},210],[{a:90,c:30,w:0},3],[{a:81,d:4,w:0},1],[{a:81,d:4,w:0},1],[{a:81,d:4,v:0.5,w:0},54],[{a:100,x:6,y:12,w:5},210]];
+assert.equal(alternateCases.length,calculators.length);
+calculators.forEach((t,i)=>reference(calculate,t.slug,...alternateCases[i]));
+import {drywallProject} from '../src/lib/drywall.mjs';
+const room={mode:1,surface:0,roomLength:12,roomWidth:10,roomHeight:8,openings:32,layers:2,width:4,length:8,waste:0,coverage:32,price:10,labor:2,packSize:1,packPrice:10,extras:20,tax:10};
+const dr=drywallProject('sheets',room);assert.equal(dr.net,320);assert.equal(dr.area,640);assert.equal(dr.quantity,20);
+assert.equal(drywallProject('screws',room).screws,640);
+assert.equal(drywallProject('mud',{...room,coverage:100}).quantity,4);
+assert.equal(drywallProject('tape',{...room,coverage:100}).quantity,4);
+assert.ok(Math.abs(drywallProject('cost',room).total-1650)<1e-8);
+assert.equal(drywallProject('cost',{...room,surface:1,openings:0,layers:1}).quantity,4);
+assert.equal(drywallProject('sheets',{...room,openings:400}),null);
+console.log('24 alternate legacy reference cases and 7 drywall room cases passed');
