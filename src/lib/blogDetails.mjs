@@ -403,3 +403,64 @@ details['drywall-mud'] = [...(details['drywall-mud'] || []), ...[
   "Frequently asked questions",
   "Does ten percent always cover waste? No, it is an illustrative allowance. Does the estimate include tape? No, calculate tape separately. Can I use the same yield for every finish level? No, consult the selected product instructions and project specification. Use the free calculator below to compare alternative coverage assumptions."
 ]];
+
+details["drywall-tape"] = [...(details["drywall-tape"] || []), ...[
+  "Build a seam inventory before buying tape",
+  "Draw each wall elevation and mark the edges of every sheet. Count shared edges once, then add inside corners and ceiling junctions that require tape under the specified finishing system. Outside corners may require a separate bead rather than ordinary tape. Record repairs and short patches individually. A floor-area multiplier cannot capture the difference between a room lined with full-length boards and a room with numerous small pieces.",
+  "Worked takeoff and roll rounding",
+  "Suppose the layout contains 96 feet of tapered seams, 24 feet of butt joints and 64 feet of inside corners. The total is 184 linear feet. An illustrative 10% allowance gives 202.4 feet. With 75-foot rolls, buy three rolls, providing 225 feet. With 250-foot rolls, one roll is sufficient. Compare the total purchase cost, not merely the price per roll, and check whether the remaining material can be used on another project.",
+  "Compare paper and mesh systems",
+  "Do not select tape solely by price or advertised strength. Check the board system and compound manufacturer's instructions for compatible products and intended applications. Some mesh products require a particular setting compound. Estimate corner reinforcement separately if the specification calls for a different product. Keep the material list aligned with the required finish rather than substituting an incompatible product to reduce cost.",
+  "Budget for layout changes",
+  "If an opening moves or a board must be cut into smaller sections, revise the seam inventory. An extra 18 feet of joints increases the example base requirement to 202 feet; applying the same allowance gives 222.2 feet. Three 75-foot rolls still cover the estimate, but the spare quantity is much smaller. Record changes before purchasing additional rolls.",
+  "FAQ: Does tape coverage include overlapping ends?",
+  "Check the installation instructions for joint treatment and any required overlaps. Include actual additional length in the takeoff rather than assuming a universal overlap. The calculator is a purchasing aid, not a substitute for the specified finishing method."
+]];
+details["drywall-cost"] = [...(details["drywall-cost"] || []), ...[
+  "Prepare an itemized installation estimate",
+  "Separate board, fasteners, tape, compound, corner products, delivery, installation and finishing. Measure ceilings independently because access and handling may change the labor quote. Record whether the contractor supplies materials or expects the owner to purchase them. A quote described as drywall installation may exclude painting, demolition or disposal. Ask for the required finish level in writing before comparing bids.",
+  "Worked room budget",
+  "A 12 by 14 foot room with eight-foot walls has 416 square feet of gross wall surface. Adding the 168 square foot ceiling gives 584 square feet before deductions. With an illustrative 10% board allowance, purchase area is 642.4 square feet. At 32 square feet per sheet, the area-based estimate is 21 sheets. Confirm the actual board layout because offcuts and orientation can change that number.",
+  "Separate labor and supplies",
+  "At hypothetical prices of $16 per sheet, 21 sheets cost $336. Add $110 for finishing supplies and fasteners, $75 for delivery and $1,168 for labor quoted at $2 per installed square foot. The subtotal is $1,689 before tax and any excluded work. These are arithmetic examples, not market averages. Ask whether the labor rate includes hanging and finishing or only one of those tasks.",
+  "Compare alternative bids",
+  "A second contractor might quote $1,500 for labor and materials but exclude delivery and disposal. If those exclusions cost $75 and $150, the comparable subtotal is $1,725. Confirm that both bids use the same board type, finish level and scope before selecting the lower figure. Include any required protection or access equipment.",
+  "FAQ: Should waste increase the labor area?",
+  "Not automatically. Material waste affects purchasing, while labor may be priced on installed area, sheet count or a fixed scope. Use the contractor's actual pricing basis. Keep allowances visible and update the estimate after the site measurement."
+]];
+details["concrete-bags"] = [...(details["concrete-bags"] || []), ...[
+  "Measure the specified volume",
+  "Divide irregular footprints into simple shapes and calculate each volume separately. Convert thickness from inches to feet before multiplying by area. For a 6 by 8 foot footprint at a specified four-inch thickness, volume is 16 cubic feet. This example illustrates measurement only; structural thickness, mix requirements and reinforcement must be established separately.",
+  "Calculate yield and round once",
+  "An illustrative 10% allowance increases 16 cubic feet to 17.6 cubic feet. If the selected bag yields 0.6 cubic feet of mixed concrete, divide 17.6 by 0.6 and round up to 30 bags. If another bag yields 0.45 cubic feet, the requirement is 40 bags. Compare labeled mixed yields rather than assuming that bags with similar weights produce identical volumes.",
+  "Compare total purchase prices",
+  "At hypothetical prices of $6.80 for the larger-yield bag and $5.40 for the smaller-yield bag, the totals are $204 and $216 respectively. Include delivery, equipment rental and applicable taxes. If a supplier sells only full pallets at a discount, compare the actual number of bags purchased and any return restrictions. These prices are examples, not current retail quotes.",
+  "Plan handling and placement",
+  "Thirty 80-pound bags represent 2,400 pounds of dry material if that is the selected product weight. Check transport payload limits and suitable handling equipment. Follow the product instructions for mixing, protective equipment and placement. Obtain qualified advice for work requiring continuous placement or structural performance. A bag count alone does not establish whether a particular batching approach is suitable.",
+  "FAQ: Can leftover bags replace a volume allowance?",
+  "Only count usable stock that meets the required specification and storage conditions. Check packaging and product instructions. Keep the required mixed volume separate from the number of bags already owned, and subtract usable stock only after calculating the full purchase requirement."
+]];
+details["concrete-delivery"] = [...(details["concrete-delivery"] || []), ...[
+  "Request comparable supplier quotations",
+  "Give suppliers the same specified mix, delivery address, estimated volume and requested delivery date. Ask about minimum quantities, order increments, delivery zones, short-load fees and included unloading time. Confirm whether pumping, placement labor and taxes are included. A price per cubic yard is not a complete delivered price.",
+  "Worked delivery calculation",
+  "A 240 square foot footprint at a specified five-inch thickness requires 100 cubic feet, or about 3.70 cubic yards. With an illustrative 10% allowance, the volume is 4.07 cubic yards. If the supplier accepts quarter-yard increments, the order becomes 4.25 cubic yards. At a hypothetical $160 per yard, material costs $680. Add $100 delivery and $75 short-load fees for $855 before other charges.",
+  "Compare minimum-order policies",
+  "Another supplier may require a five-yard minimum at $145 per yard plus $90 delivery. The comparable direct total is $815, even though more material is purchased. Check how surplus concrete can be handled appropriately and whether the additional quantity is practical. Do not select an order quantity merely because it produces a lower advertised unit rate.",
+  "Account for site constraints",
+  "Ask the supplier to assess access requirements, unloading arrangements and any additional placement service. Record waiting charges and cancellation terms in the estimate. A delivery quote may not cover a pump or other equipment needed to reach the placement area. Obtain separate quotes for these items and confirm the planned placement method with the responsible professional.",
+  "FAQ: Is the cheapest per-yard rate always best?",
+  "No. Compare the final delivered amount for the same specification and realistic order quantity. Include minimum orders, fees and required services. Keep hypothetical calculator inputs separate from written supplier prices and update the budget when the final quantity is confirmed."
+]];
+details["concrete-blocks"] = [...(details["concrete-blocks"] || []), ...[
+  "Use installed module dimensions",
+  "Measure the wall face and identify openings, corners and changes in height. Use the installed module dimensions including specified mortar joints, not just the physical block face. An eight by sixteen inch nominal module covers 128 square inches, or about 0.889 square feet. Confirm actual product dimensions and the specified layout before ordering.",
+  "Worked wall quantity example",
+  "A 24-foot wall at six feet high has 144 square feet of gross face area. An illustrative opening of 3 by 4 feet reduces the net area to 132 square feet. Divide 132 by 128/144 to obtain 148.5 modules. With an illustrative 8% allowance, round up to 161 modules. This is an area estimate, not a course-by-course cut list or structural design.",
+  "Check courses and special units",
+  "Sketch the courses using the specified bond pattern. Corners, ends, openings and lintels can require special units or different cuts. Count those separately and avoid adding them twice if they replace standard modules. Obtain the required reinforcement, grout and connection details from the project design. Do not infer structural requirements from the calculator output.",
+  "Compare package and delivery costs",
+  "If standard modules cost an illustrative $2.40 each, 161 units cost $386.40 before special units and fees. If only full 60-unit pallets are available, three pallets provide 180 units and cost $432 at the same unit price. Ask about partial pallets, deposits, delivery and returns. Record mortar, grout and other specified materials separately.",
+  "FAQ: Can the same estimate be used for every wall?",
+  "No. Module sizes, bond patterns, openings and special units vary. The area method provides a preliminary quantity; a detailed layout and approved project specification determine the final order. Use the calculator to compare quantities, not to establish wall strength or suitability."
+]];
