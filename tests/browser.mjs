@@ -61,6 +61,20 @@ for(const path of calculatorPaths){
  await page.reload();
  assert.equal(await page.locator('#pending-transfer').isVisible(),false,path+' no duplicate pending import');
 }
+await page.goto(base+'/finish/paint-cost-calculator/');
+await page.locator('[data-read-result]').click();
+assert.equal(await page.locator('.studio-transfer [data-material]').inputValue(),'920');
+assert.equal(await page.locator('.studio-transfer [data-qty]').inputValue(),'1');
+assert.equal(await page.locator('.studio-transfer [data-labor]').inputValue(),'0');
+await page.locator('[data-transfer]').click();
+await page.waitForURL('**/project-studio/');
+await page.locator('#accept-transfer').click();
+assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('bcm-project-studio-v1'))[0].items.at(-1).material),920);
+await page.goto(base+'/finish/paint-calculator/');
+await page.locator('[data-read-result]').click();
+assert.equal(await page.locator('.studio-transfer [data-qty]').inputValue(),'2.51');
+assert.equal(await page.locator('.studio-transfer [data-material]').inputValue(),'0');
+console.log('Automatic USD and quantity transfer checks passed at width '+width);
 console.log('100 calculator transfer and persistence checks passed at width '+width);
 await page.close();
 }
