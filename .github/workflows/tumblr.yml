@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/tumblr.yml']
+    paths: ['.github/workflows/tumblr.yml', 'scripts/tumblr_publish.py']
 permissions:
   contents: read
 concurrency:
