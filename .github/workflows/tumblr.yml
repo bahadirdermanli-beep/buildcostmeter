@@ -22,7 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: pip install requests-oauthlib
+      - run: sudo apt-get update && sudo apt-get install -y libcairo2 fonts-dejavu-core
+      - run: pip install requests-oauthlib cairosvg
       - run: python scripts/tumblr_publish.py
         env:
           TUMBLR_CONSUMER_KEY: ${{ secrets.TUMBLR_CONSUMER_KEY }}
