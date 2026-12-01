@@ -15,6 +15,7 @@ if response.json()["response"]["posts"]:
     raise SystemExit(0)
 url = "https://buildcostmeter.com"
 body = "".join("<p>"+html.escape(t)+"</p>" for t in [method,example,check])
+body += '<p><a href="https://buildcostmeter.com/">BuildCostMeter – Free Construction Calculators</a></p>'
 body += '<p><a href="'+html.escape(url+href,quote=True)+'">Try the free calculator</a> · <a href="'+url+'/blog/'+html.escape(slug,quote=True)+'/">Read the estimating guide</a></p>'
 # Render the site's existing article-specific technical illustration as a branded PNG.
 covers = json.loads(subprocess.check_output(["node","--input-type=module","-e","import {covers} from './src/lib/blogCovers.mjs'; console.log(JSON.stringify(covers))"], text=True))
