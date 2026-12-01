@@ -39,6 +39,29 @@ await page.locator('form button[type=reset]').click();await page.waitForTimeout(
 }
 assert.deepEqual(errors,[],path);page.off('pageerror',listener);
 }
+// Verify the transfer workflow for every calculator at both viewport widths.
+const calculatorPaths=paths.filter(p=>/^(?:\/tools\/|\/projects\/|\/finish\/|\/exterior\/|\/insulation\/|\/garden\/|\/contractor\/|\/measurement\/|\/plumbing\/|\/interior\/|\/drywall).*calculator\/$/.test(p));
+await page.goto(base+'/project-studio/');
+await page.evaluate(()=>{localStorage.removeItem('bcm-project-studio-v1');sessionStorage.removeItem('bcm-studio-transfer');});
+for(const path of calculatorPaths){
+ await page.goto(base+path);
+ const transfer=page.locator('.studio-transfer');
+ assert.equal(await transfer.count(),1,path+' transfer control');
+ await transfer.locator('[data-qty]').fill('2');
+ await transfer.locator('[data-unit]').fill('test unit');
+ await transfer.locator('[data-material]').fill('3');
+ await transfer.locator('[data-labor]').fill('4');
+ await transfer.locator('[data-transfer]').click();
+ await page.waitForURL('**/project-studio/');
+ await page.locator('#pending-room').fill('Test room');
+ await page.locator('#accept-transfer').click();
+ assert.equal(await page.locator('#pending-transfer').isVisible(),false,path+' import accepted');
+ const item=await page.evaluate(()=>JSON.parse(localStorage.getItem('bcm-project-studio-v1'))[0].items.at(-1));
+ assert.equal(item.room,'Test room',path);assert.equal(item.qty,2,path);assert.equal(item.unit,'test unit',path);assert.equal(item.material,3,path);assert.equal(item.labor,4,path);
+ await page.reload();
+ assert.equal(await page.locator('#pending-transfer').isVisible(),false,path+' no duplicate pending import');
+}
+console.log('100 calculator transfer and persistence checks passed at width '+width);
 await page.close();
 }
 }finally{await browser.close()}
