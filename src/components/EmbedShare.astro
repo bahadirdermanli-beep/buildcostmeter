@@ -3,7 +3,7 @@ const {path,title}=Astro.props;
 const url='https://buildcostmeter.com'+path;
 const snippet='<iframe src="'+url+'?embed=1" title="'+title+'" width="100%" height="850" data-bcm-widget loading="lazy" style="border:1px solid #dbe3e9;border-radius:12px;" referrerpolicy="strict-origin-when-cross-origin"></iframe>\n<p>Powered by <a href="'+url+'" rel="nofollow">BuildCostMeter</a></p>\n<script src="https://buildcostmeter.com/embed.js" defer></script>';
 ---
-<section class="studio-transfer" data-studio-title={title}><h2>Add to Project Studio</h2><p>Transfer a quantity or a quoted cost to your project. Review the values before saving.</p><button type="button" data-read-result>Read calculator result</button><label>Quantity<input data-qty type="number" min="0" max="1000000000" step="any" value="1"/></label><label>Unit<input data-unit maxlength="80" value="each"/></label><label>Material / unit (USD)<input data-material type="number" min="0" max="1000000000" step="any" value="0"/></label><label>Labor / unit (USD)<input data-labor type="number" min="0" max="1000000000" step="any" value="0"/></label><button type="button" data-transfer>Add to Project Studio</button><p data-transfer-status role="status"></p></section>
+<section class="studio-transfer" data-studio-title={title} data-studio-path={path}><h2>Add to Project Studio</h2><p>Transfer a quantity or a quoted cost to your project. Review the values before saving.</p><button type="button" data-read-result>Read calculator result</button><label>Quantity<input data-qty type="number" min="0" max="1000000000" step="any" value="1"/></label><label>Unit<input data-unit maxlength="80" value="each"/></label><label>Material / unit (USD)<input data-material type="number" min="0" max="1000000000" step="any" value="0"/></label><label>Labor / unit (USD)<input data-labor type="number" min="0" max="1000000000" step="any" value="0"/></label><button type="button" data-transfer>Add to Project Studio</button><p data-transfer-status role="status"></p></section>
 <script>
 document.querySelectorAll<HTMLElement>('.studio-transfer').forEach(el=>{
 const field=(name:string)=>el.querySelector<HTMLInputElement>('[data-'+name+']')!;
@@ -12,9 +12,15 @@ el.querySelector('[data-read-result]')?.addEventListener('click',()=>{
 const outputs=[...document.querySelectorAll('main output')].filter(o=>o.getClientRects().length);
 if(outputs.length!==1){status.textContent='Enter the desired result manually; multiple or no outputs detected.';return;}
 const raw=(outputs[0].textContent||'').trim();
-const match=raw.match(/^([\\d,]+(?:\\.\\d+)?)\\s+([^\\d]+)$/);
-if(!match||/USD|\\$|%|profit|margin/i.test(raw)){status.textContent='Review the displayed result and enter quantity and rates manually.';return;}
-field('qty').value=match[1].replace(/,/g,'');field('unit').value=match[2].trim();status.textContent='Quantity copied. Verify the unit and enter your rates.';
+const excluded=/\/contractor\/(?:contractor-profit|profit-margin|markup|bid-price|labor-burden|overhead-allocation|break-even-revenue)-calculator\//.test(el.dataset.studioPath||'');
+const cost=raw.match(/^(?:\$\s*([\d,]+(?:\.\d+)?)|([\d,]+(?:\.\d+)?)\s*USD)$/i);
+if(cost&&!excluded){
+const amount=Number((cost[1]||cost[2]).replace(/,/g,''));
+if(Number.isFinite(amount)&&amount<=1e9){field('qty').value='1';field('unit').value='combined estimate';field('material').value=String(amount);field('labor').value='0';status.textContent='Combined cost copied into material rate for bookkeeping. Labor is included if present in the calculator total. Avoid adding it twice; review contingency before saving.';return;}
+}
+const match=raw.match(/^([\d,]+(?:\.\d+)?)\s+([^\d]+)$/);
+if(!match||/USD|\$|%|profit|margin/i.test(raw)){status.textContent='Review the displayed result and enter quantity and rates manually.';return;}
+field('qty').value=match[1].replace(/,/g,'');field('unit').value=match[2].trim();field('material').value='0';field('labor').value='0';status.textContent='Quantity copied. Verify the unit and enter your rates.';
 });
 el.querySelector('[data-transfer]')?.addEventListener('click',()=>{
 const fields=['qty','material','labor'].map(field);if(fields.some(f=>!f.value||!f.checkValidity())){status.textContent='Enter valid nonnegative values.';return;}
