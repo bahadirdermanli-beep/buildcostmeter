@@ -387,5 +387,19 @@ export const details={
   "For a cash budget, distinguish unpaid personal labor from purchased services. For comparing DIY with contractor work, also record your time, equipment rental, disposal and any professional work required.",
   "FAQ: Are these example prices current US averages?",
   "No. They illustrate the arithmetic. Use current local supplier and contractor quotes, and verify that each quote covers the same specification and scope."
-]
-};
+]};
+
+details['drywall-mud'] = [...(details['drywall-mud'] || []), ...[
+  "How much drywall mud do you need for a remodel?",
+  "Start with the actual board surface to be finished, including ceilings if applicable. A 12 by 14 foot room with eight-foot walls has 416 square feet of gross wall area and 168 square feet of ceiling. The combined area is 584 square feet before openings. Use the coverage for the selected compound and intended finish, not a universal bucket yield.",
+  "Calculate a purchase quantity",
+  "Suppose your chosen product covers 200 square feet per container for your intended application. With a hypothetical 10 percent allowance, 584 square feet becomes 642.4 square feet. Divide by 200 and round up to four containers. At an illustrative $22 each, the compound subtotal is $88 before tax. These figures are planning assumptions, not manufacturer specifications or market prices.",
+  "Separate finishing tasks",
+  "Taping, filling and finishing may use different compounds. If the product instructions specify separate materials, estimate each independently. A skim coat across an entire wall is different from treating seams and fastener heads. Do not count the same coverage twice if the manufacturer already includes multiple coats.",
+  "Check the board layout",
+  "Two rooms with identical surface area can have different seam lengths. Shorter boards, numerous corners and patches can increase finishing work. Record inside corners, butt joints and fastener locations before ordering. Compare the area estimate with a small trial application where practical.",
+  "Avoid unnecessary leftovers",
+  "Check package sizes and storage instructions. Mix only the amount of setting-type compound that can be applied within its stated working time. Keep ready-mixed material protected according to the label. Never assume leftover material remains usable indefinitely.",
+  "Frequently asked questions",
+  "Does ten percent always cover waste? No, it is an illustrative allowance. Does the estimate include tape? No, calculate tape separately. Can I use the same yield for every finish level? No, consult the selected product instructions and project specification. Use the free calculator below to compare alternative coverage assumptions."
+]];
