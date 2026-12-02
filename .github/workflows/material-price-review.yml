@@ -4,7 +4,7 @@ on:
     - cron: '0 7 * * 1'
   workflow_dispatch:
   push:
-    paths: ['scripts/material-price-review.mjs', 'scripts/material-price-proposals.mjs', 'scripts/hammerio-price-import.mjs', '.github/workflows/material-price-review.yml']
+    paths: ['scripts/material-price-review.mjs', 'scripts/material-price-proposals.mjs', 'scripts/hammerio-price-import.mjs', 'tests/material-price-import.mjs', '.github/workflows/material-price-review.yml']
 permissions:
   contents: read
 jobs:
@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '24'
       - run: node scripts/material-price-proposals.mjs --self-test
+      - run: node tests/material-price-import.mjs
       - run: node scripts/material-price-review.mjs
       - name: Capture structured source for schema verification
         run: |
