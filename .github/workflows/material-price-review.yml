@@ -7,8 +7,13 @@ on:
     paths: ['scripts/material-price-review.mjs', 'scripts/material-price-proposals.mjs', 'scripts/hammerio-price-import.mjs', 'tests/material-price-import.mjs', '.github/workflows/material-price-review.yml']
 permissions:
   contents: read
+concurrency:
+  group: material-price-review-main
+  cancel-in-progress: false
 jobs:
   review:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -30,7 +35,25 @@ jobs:
           fs.writeFileSync('hammerio-source-snapshot.json',JSON.stringify(data,null,2));
           console.log('Structured source captured; no prices overwritten');
           JS
-      - run: node scripts/hammerio-price-import.mjs
+      - name: Generate proposals
+        run: node scripts/hammerio-price-import.mjs
+      - name: Apply verified newer prices
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          node scripts/hammerio-price-import.mjs --apply
+          git add src/data/material-prices.json
+          if test -f src/data/material-price-history.json; then git add src/data/material-price-history.json; fi
+          if git diff --cached --quiet; then
+            echo "No eligible new prices; catalog unchanged"
+            exit 0
+          fi
+          npm ci
+          npm test
+          npm run build
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update verified material prices and history"
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         if: always()
         with:
