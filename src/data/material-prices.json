@@ -24,7 +24,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 18.97,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 94 lb bag; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "concrete-mix",
@@ -104,7 +112,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 260,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 50 lb bag equivalent; $6–7 per bag, not bulk; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "gravel",
@@ -222,7 +238,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 2.59875,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 16 ft board; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "deck-screw",
@@ -232,7 +256,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 11.97,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 1 lb; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "drywall",
@@ -278,7 +310,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 23.65,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 4.5 gal; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "tape",
@@ -288,7 +328,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.01828,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 250 ft roll; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "drywall-screw",
@@ -298,7 +346,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 5.97,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 1 lb; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "fiberglass",
@@ -326,7 +382,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.6788,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 25 lb bag; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "foam-board",
@@ -512,7 +576,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 1.44,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: MDF per ft; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "underlayment",
@@ -628,7 +700,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 29,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 50 lb bag; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "mulch",
@@ -638,7 +718,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 82.6,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 10 yd³ order; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "topsoil",
@@ -648,7 +736,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 75.3,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: 10 yd³ order; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "pvc",
@@ -712,7 +808,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 99,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: two-piece; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "faucet",
@@ -722,7 +826,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 49,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: kitchen faucet; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "wire",
@@ -750,7 +862,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 1.68,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: Leviton T5320-W; prior research reference, exact listing and date pending revalidation.",
+    "planningSource": null,
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   },
   {
     "id": "breaker",
@@ -759,7 +879,15 @@
     "category": "Plumbing and electrical",
     "price": null,
     "source": null,
-    "observedAt": null,
-    "region": null
+    "observedAt": "2026-12-02",
+    "region": null,
+    "planningPrice": 17.63,
+    "planningLow": null,
+    "planningHigh": null,
+    "planningNote": "Retail reference: Square D QO120CP; Home Depot listing checked 2026-12-02.",
+    "planningSource": "https://www.homedepot.com/b/Electrical-Power-Distribution-Electrical-Panels-Protective-Devices-Circuit-Breakers/20-amp/Single-Item/QO/N-5yc1vZbm16Z1z1xyriZ1z1zcx5Z1z1zncy",
+    "planningRegion": "US retail reference",
+    "planningVersion": null,
+    "referenceType": "retail"
   }
 ]
