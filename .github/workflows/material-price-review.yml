@@ -18,8 +18,22 @@ jobs:
           node-version: '24'
       - run: node scripts/material-price-proposals.mjs --self-test
       - run: node scripts/material-price-review.mjs
+      - name: Capture structured source for schema verification
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const url='https://hammerio.com/datasets/construction-materials-2026.json';
+          const r=await fetch(url,{signal:AbortSignal.timeout(30000)});
+          if(!r.ok)throw Error('HammerIO HTTP '+r.status);
+          const data=await r.json();
+          fs.writeFileSync('hammerio-source-snapshot.json',JSON.stringify(data,null,2));
+          console.log('Structured source captured; no prices overwritten');
+          JS
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: material-price-review
-          path: material-price-review.json
+          path: |
+            material-price-review.json
+            hammerio-source-snapshot.json
           retention-days: 90
