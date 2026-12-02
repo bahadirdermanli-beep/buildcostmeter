@@ -59,6 +59,12 @@ jobs:
                       score=a.get('score')
                       if score is not None and score<1 and a.get('scoreDisplayMode') in ('binary','numeric','metricSavings'):
                           print('- '+k+': '+str(a.get('displayValue') or a.get('title',''))+' (score '+str(score)+')',file=out)
+                          if k in ('errors-in-console','unused-javascript','legacy-javascript','uses-long-cache-ttl','render-blocking-insight','cache-insight','network-dependency-tree-insight','color-contrast'):
+                              details=a.get('details',{})
+                              raw=json.dumps(details,ensure_ascii=False,indent=2)
+                              print('    ~~~json',file=out)
+                              print('\n'.join('    '+line for line in raw[:10000].splitlines()),file=out)
+                              print('    ~~~',file=out)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
