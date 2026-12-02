@@ -4,7 +4,7 @@ const base=process.env.SITE_URL||'http://localhost:4321';
 const browser=await chromium.launch({headless:true});
 try{
 const response=await fetch(base+'/sitemap.xml');assert.ok(response.ok);
-const xml=await response.text();const paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.ok(paths.length>=34);assert.equal(new Set(paths).size,paths.length);assert.equal(paths.filter(p=>/^(?:\/tools\/|\/projects\/|\/finish\/|\/exterior\/|\/insulation\/|\/garden\/|\/contractor\/|\/measurement\/|\/plumbing\/|\/interior\/|\/drywall).*calculator\/$/.test(p)).length,100);
+const xml=await response.text();const paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.ok(paths.length>=34);assert.equal(new Set(paths).size,paths.length);assert.equal(paths.filter(p=>/^(?:\/tools\/|\/projects\/|\/finish\/|\/exterior\/|\/insulation\/|\/garden\/|\/contractor\/|\/measurement\/|\/plumbing\/|\/interior\/|\/drywall).*calculator\/$/.test(p)).length,101);
 for(const width of [390,1440]){
 const page=await browser.newPage({viewport:{width,height:900}});
 for(const path of paths){
@@ -16,7 +16,17 @@ assert.equal(await page.locator('header.bcm-header nav a[href="'+href+'"]').inne
 }
 for(const href of ['/about/','/privacy/','/contact/'])assert.equal(await page.locator('footer.bcm-footer a[href="'+href+'"]').count(),1,path);
 const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+2&&r.width>0}).slice(0,12).map(e=>({tag:e.tagName,cls:e.getAttribute('class'),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))}));assert.ok(overflow.scroll<=width+2,'Overflow '+path+' '+width+' '+JSON.stringify(overflow));
-if(path.startsWith('/projects/')){await page.locator('[data-material]').first().fill('10');assert.notEqual(await page.locator('output').innerText(),'$0.00',path);}else if(/^(?:\/tools\/|\/finish\/|\/exterior\/|\/insulation\/|\/garden\/|\/contractor\/|\/measurement\/|\/plumbing\/|\/interior\/|\/drywall).*calculator\/$/.test(path)){
+if(path==='/tools/precast-foundation-wall-cost-calculator/'){
+await page.locator('[name=rate]').fill('20');
+await page.locator('[name=delivery]').fill('1500');
+await page.locator('[name=crane]').fill('2000');
+await page.locator('[name=install]').fill('3000');
+assert.equal(await page.locator('#total').innerText(),'$25,700.00');
+await page.locator('[name=openings]').fill('960');
+assert.ok(await page.locator('#studio').isDisabled());
+await page.locator('[name=openings]').fill('0');
+assert.equal(await page.locator('#total').innerText(),'$25,700.00');
+}else if(path.startsWith('/projects/')){await page.locator('[data-material]').first().fill('10');assert.notEqual(await page.locator('output').innerText(),'$0.00',path);}else if(/^(?:\/tools\/|\/finish\/|\/exterior\/|\/insulation\/|\/garden\/|\/contractor\/|\/measurement\/|\/plumbing\/|\/interior\/|\/drywall).*calculator\/$/.test(path)){
 const out=page.locator('output');await out.waitFor();assert.ok((await out.innerText()).trim(),path);
 const svg=page.locator('#live-preview');assert.ok((await svg.innerHTML()).length>100,path);
 const before=await out.innerText();const input=page.locator('form input:visible:enabled').first();const old=Number(await input.inputValue());await input.fill(String(old*2+1));await page.waitForTimeout(100);if(!path.startsWith('/finish/'))assert.notEqual(await out.innerText(),before,path);
@@ -45,6 +55,18 @@ await page.goto(base+'/project-studio/');
 await page.evaluate(()=>{localStorage.removeItem('bcm-project-studio-v1');sessionStorage.removeItem('bcm-studio-transfer');});
 for(const path of calculatorPaths){
  await page.goto(base+path);
+ if(path==='/tools/precast-foundation-wall-cost-calculator/'){
+ await page.locator('[name=rate]').fill('20');
+ await page.locator('#studio').click();
+ await page.waitForURL('**/project-studio/');
+ await page.locator('#pending-room').fill('Test room');
+ await page.locator('#accept-transfer').click();
+ const item=await page.evaluate(()=>JSON.parse(localStorage.getItem('bcm-project-studio-v1'))[0].items.at(-1));
+ assert.equal(item.qty,1);assert.equal(item.material,19200);assert.equal(item.labor,0);
+ await page.reload();
+ assert.equal(await page.locator('#pending-transfer').isVisible(),false);
+ continue;
+ }
  const transfer=page.locator('.studio-transfer');
  assert.equal(await transfer.count(),1,path+' transfer control');
  await transfer.locator('[data-qty]').fill('2');
@@ -164,7 +186,7 @@ assert.equal(regionalItem.material,Math.round(10000*106.098/99.6*100)/100);
 assert.equal(regionalItem.labor,Math.round(5000*102.591/100.1*100)/100);
 console.log('Regional scenario and Studio transfer checks passed at width '+width);
 console.log('Automatic USD and quantity transfer checks passed at width '+width);
-console.log('100 calculator transfer and persistence checks passed at width '+width);
+console.log('101 calculator transfer and persistence checks passed at width '+width);
 await page.close();
 }
 }finally{await browser.close()}
