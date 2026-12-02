@@ -39,7 +39,9 @@ const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',lis
 const res=await page.goto(base+path);assert.ok(res?.ok(),path);assert.ok(await page.locator('h1').count(),path);
 assert.equal(await page.locator('header.bcm-header .bcm-brand svg').count(),1,'Missing shared logo '+path);
 for(const [href,label] of [['/#calculators','Calculators'],['/blog/','Blog'],['/about/','About'],['/contact/','Contact']]){
-assert.equal(await page.locator('header.bcm-header nav a[href="'+href+'"]').innerText(),label,path);
+const link=page.locator('header.bcm-header nav a[href="'+href+'"]');
+assert.equal(await link.count(),1,path+' navigation link '+href);
+assert.equal((await link.textContent()).trim(),label,path);
 }
 for(const href of ['/about/','/privacy/','/contact/'])assert.equal(await page.locator('footer.bcm-footer a[href="'+href+'"]').count(),1,path);
 const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,elements:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+2&&r.width>0}).slice(0,12).map(e=>({tag:e.tagName,cls:e.getAttribute('class'),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))}));assert.ok(overflow.scroll<=width+2,'Overflow '+path+' '+width+' '+JSON.stringify(overflow));
