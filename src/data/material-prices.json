@@ -7,7 +7,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 140,
+    "planningLow": 110,
+    "planningHigh": 180,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "ready-mix-concrete",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "cement",
@@ -27,7 +34,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 6.5,
+    "planningLow": 4.5,
+    "planningHigh": 9,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "bagged-concrete-mix",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "block",
@@ -37,7 +51,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 2.25,
+    "planningLow": 1.5,
+    "planningHigh": 3.5,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "concrete-blocks",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "rebar",
@@ -257,7 +278,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 3,
+    "planningLow": 1,
+    "planningHigh": 8,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "ceramic-tile",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "porcelain",
@@ -267,7 +295,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 5,
+    "planningLow": 3,
+    "planningHigh": 12,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "porcelain-tile",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "thinset",
@@ -297,7 +332,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 2.5,
+    "planningLow": 1,
+    "planningHigh": 5,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "laminate-flooring",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "vinyl",
@@ -307,7 +349,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 3.5,
+    "planningLow": 2,
+    "planningHigh": 7,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "luxury-vinyl-plank",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "hardwood",
@@ -347,7 +396,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 100,
+    "planningLow": 70,
+    "planningHigh": 150,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "asphalt-shingles",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "roof-underlay",
@@ -357,7 +413,14 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.25,
+    "planningLow": 0.15,
+    "planningHigh": 0.45,
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningSlug": "roof-underlayment",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national"
   },
   {
     "id": "siding",
