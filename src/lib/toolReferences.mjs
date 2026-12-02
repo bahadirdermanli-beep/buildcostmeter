@@ -207,7 +207,7 @@ export const toolReferences = {
     ]
   },
   "flooring-waste-calculator": {
-    "title": "How much extra flooring should I buy?",
+    "title": "Flooring Waste Calculator – Extra Flooring & Overage",
     "focus": "flooring overage percentage",
     "example": "375 sq ft with 12% allowance needs 420 sq ft before carton rounding.",
     "caution": "Select allowance after examining room geometry, board direction, pattern repeats and potential repair stock. Do not add waste again if a supplier quantity already includes it.",
@@ -674,7 +674,7 @@ export const toolReferences = {
     ]
   },
   "composite-decking-cost-calculator": {
-    "title": "Composite decking material and labor cost",
+    "title": "Composite Decking Cost Calculator – Material & Labor Estimate",
     "focus": "surface decking purchase area",
     "example": "240 sq ft with 10% extra at $7 material and $3 labor per sq ft totals $2,568 before carton rounding.",
     "caution": "Compare the same product line and coverage. Framing, rails, stairs, fascia and fastening systems may not be included in the surface-decking estimate.",
@@ -881,7 +881,7 @@ export const toolReferences = {
     ]
   },
   "wood-vs-composite-deck-calculator": {
-    "title": "Wood versus composite decking cost comparison",
+    "title": "Wood vs Composite Deck Calculator – Cost & Maintenance",
     "focus": "annual maintenance scenarios",
     "example": "250 sq ft at $4 wood and $9 composite costs $1,000 versus $2,250 initially. At hypothetical annual maintenance costs of $150 and $40, ten-year totals are $2,500 and $2,650.",
     "caution": "Use your own maintenance estimates and time horizon. The scenario is undiscounted and excludes replacement, inflation and resale value.",
@@ -1131,7 +1131,7 @@ export const toolReferences = {
     ]
   },
   "retaining-wall-calculator": {
-    "title": "Retaining wall facing block quantity",
+    "title": "Retaining Wall Calculator – Block Quantity Estimator",
     "focus": "installed face coverage",
     "example": "120 sq ft with one-square-foot face modules and 5% extra requires 126 blocks.",
     "caution": "This is a facing estimate, not a retaining wall design. Caps, buried courses, drainage, reinforcement, foundations and stability require separate project-specific planning.",
