@@ -68,7 +68,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.75,
+    "planningLow": 0.5,
+    "planningHigh": 1.2,
+    "planningSlug": "rebar-reinforcement",
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Source does not specify bar diameter."
   },
   {
     "id": "mortar",
@@ -128,7 +136,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 38,
+    "planningLow": 28,
+    "planningHigh": 55,
+    "planningSlug": "plywood-sheathing",
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Source does not specify thickness."
   },
   {
     "id": "osb",
@@ -138,7 +154,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 28,
+    "planningLow": 18,
+    "planningHigh": 42,
+    "planningSlug": "osb-sheathing",
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Source does not specify thickness."
   },
   {
     "id": "deck-board",
@@ -178,7 +202,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 14,
+    "planningLow": 10,
+    "planningHigh": 20,
+    "planningSlug": "standard-drywall",
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Source does not specify thickness."
   },
   {
     "id": "drywall-type-x",
@@ -188,7 +220,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 17,
+    "planningLow": 13,
+    "planningHigh": 24,
+    "planningSlug": "fire-resistant-drywall",
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Source does not specify thickness."
   },
   {
     "id": "mud",
@@ -228,7 +268,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.7,
+    "planningLow": 0.4,
+    "planningHigh": 1.2,
+    "planningSlug": "fiberglass-batt-insulation",
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Source does not specify R-value."
   },
   {
     "id": "cellulose",
@@ -248,7 +296,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.55,
+    "planningLow": 0.35,
+    "planningHigh": 0.85,
+    "planningSlug": "rigid-foam-board",
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "XPS reference; thickness unspecified."
   },
   {
     "id": "paint",
@@ -366,7 +422,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 6.5,
+    "planningLow": 4,
+    "planningHigh": 12,
+    "planningSlug": "hardwood-flooring",
+    "planningSource": "https://hammerio.com/datasets/construction-materials-2026.json",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Oak reference; construction and grade unspecified."
   },
   {
     "id": "baseboard",
