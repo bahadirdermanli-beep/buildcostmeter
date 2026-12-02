@@ -7,6 +7,33 @@ const response=await fetch(base+'/sitemap.xml');assert.ok(response.ok);
 const xml=await response.text();const paths=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);assert.ok(paths.length>=34);assert.equal(new Set(paths).size,paths.length);assert.equal(paths.filter(p=>/^(?:\/tools\/|\/projects\/|\/finish\/|\/exterior\/|\/insulation\/|\/garden\/|\/contractor\/|\/measurement\/|\/plumbing\/|\/interior\/|\/drywall).*calculator\/$/.test(p)).length,101);
 for(const width of [390,1440]){
 const page=await browser.newPage({viewport:{width,height:900}});
+await page.goto(base+'/');
+const menu=page.locator('.bcm-toggle');
+const nav=page.locator('#bcm-nav');
+assert.equal(await nav.locator('a').count(),13,'All navigation links retained');
+if(width<=900){
+ assert.equal(await menu.isVisible(),true);
+ assert.equal(await nav.isVisible(),false);
+ await menu.click();
+ assert.equal(await menu.getAttribute('aria-expanded'),'true');
+ assert.equal(await nav.isVisible(),true);
+}else{
+ assert.equal(await menu.isVisible(),false);
+ assert.equal(await nav.isVisible(),true);
+}
+for(const label of ['Studios','Cost Guides','Resources']){
+ const group=nav.locator('details').filter({has:page.locator('summary').filter({hasText:label})});
+ await group.locator('summary').click();
+ assert.equal(await group.getAttribute('open'),'');
+ assert.ok(await group.locator('a').first().isVisible());
+ await page.keyboard.press('Escape');
+ assert.equal(await group.getAttribute('open'),null);
+}
+if(width<=900){
+ await page.keyboard.press('Escape');
+ assert.equal(await menu.getAttribute('aria-expanded'),'false');
+ assert.equal(await nav.isVisible(),false);
+}
 for(const path of paths){
 const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
 const res=await page.goto(base+path);assert.ok(res?.ok(),path);assert.ok(await page.locator('h1').count(),path);
