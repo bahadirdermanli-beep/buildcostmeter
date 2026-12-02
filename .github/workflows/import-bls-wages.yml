@@ -1,0 +1,40 @@
+name: Import official BLS wages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-bls-wages.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl==3.1.5
+      - name: Download official May 2025 state workbook
+        run: |
+          curl --fail --location --retry 2 --max-time 180 'https://www.bls.gov/oes/special-requests/oesm25st.zip' -o /tmp/oews.zip
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('/tmp/oews.zip') as z:
+              files=[i for i in z.infolist() if i.filename.lower().endswith('.xlsx') and not Path(i.filename).name.startswith('~')]
+              if len(files)!=1 or files[0].file_size>500_000_000: raise ValueError('Unexpected workbook archive')
+              Path('/tmp/oews.xlsx').write_bytes(z.read(files[0]))
+          PY
+      - name: Validate and import
+        run: python scripts/import_bls_wages.py /tmp/oews.xlsx --period 'May 2025'
+      - name: Commit verified dataset
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/bls-wages.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import official May 2025 BLS state occupational wages'
+            git push origin HEAD:main
+          fi
