@@ -51,6 +51,14 @@ jobs:
                   scores=[round(d['categories'][k]['score']*100) if d['categories'][k]['score'] is not None else 'N/A' for k in ['performance','accessibility','best-practices','seo']]
                   metrics=[round(d['audits'][k]['numericValue'],3) if 'numericValue' in d['audits'][k] else 'N/A' for k in ['largest-contentful-paint','cumulative-layout-shift','total-blocking-time']]
                   print('| '+' | '.join(map(str,[os.path.basename(p),*scores,*metrics]))+' |',file=out)
+              print('\n### Failed and partial audits',file=out)
+              for p in sorted(glob.glob('lighthouse-reports/*.json')):
+                  d=json.load(open(p))
+                  print('\n#### '+os.path.basename(p),file=out)
+                  for k,a in d['audits'].items():
+                      score=a.get('score')
+                      if score is not None and score<1 and a.get('scoreDisplayMode') in ('binary','numeric','metricSavings'):
+                          print('- '+k+': '+str(a.get('displayValue') or a.get('title',''))+' (score '+str(score)+')',file=out)
           PY
       - uses: actions/upload-artifact@v4
         if: always()
