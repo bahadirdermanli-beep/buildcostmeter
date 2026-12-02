@@ -1,0 +1,58 @@
+name: Studio system quality
+on:
+  push:
+    branches: [main]
+    paths: ['src/**','public/**','tests/**','package*.json','.github/workflows/studio-system-quality.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio-system-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=low
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Run all five Studio suites
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/studio-system.log 2>&1 &
+          failed=0
+          for suite in project-studio-browser contractor-studio-browser procurement-studio-browser project-management-browser dashboard-browser; do
+            echo "::group::$suite"
+            node "tests/$suite.mjs" || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"
+  live-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public routes and sitemap
+        run: |
+          python - <<'PY'
+          import urllib.request, xml.etree.ElementTree as ET
+          base = 'https://buildcostmeter.com'
+          paths = ['/dashboard/', '/project-studio/', '/contractor-studio/', '/procurement-studio/', '/project-management-studio/']
+          def get(path):
+              req = urllib.request.Request(base+path, headers={'User-Agent':'BuildCostMeter quality check'})
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  assert r.status == 200, path
+                  return r.read()
+          sitemap = ET.fromstring(get('/sitemap.xml'))
+          urls = {x.text for x in sitemap.iter() if x.tag.split('}')[-1]=='loc'}
+          for path in paths:
+              assert base+path in urls, 'Missing sitemap entry: '+path
+              assert b'<html' in get(path).lower(), path
+              print('Public route and sitemap OK:', path)
+          PY
