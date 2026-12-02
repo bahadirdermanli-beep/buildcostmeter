@@ -191,3 +191,5 @@ export const articles=[
 ,
 ["home-renovation-budget-checklist","Home Renovation Budget Checklist: How to Plan Every Cost","Project Estimators","/projects/whole-house-renovation-calculator/","Build a room-by-room scope, measure each trade independently, and compare itemized material and labor quotes before setting a contingency.","An illustrative $24,000 materials budget plus $16,000 labor and $4,000 fees totals $44,000. A 15% reserve adds $6,600, for a $50,600 planning budget.","Confirm exclusions, taxes, permits and concealed-condition allowances before signing a contract."]
 ];
+
+articles.push(["construction-material-cost-estimating","How to Estimate Construction Material Costs: A Complete Guide","Project Estimators","/project-studio/","Calculate material quantities, compare local supplier quotes, account for package rounding and build an itemized construction budget.","Nine flooring cartons at $72, six underlayment rolls at $24, 60 feet of trim at $2.50 and $85 delivery total $1,027 before tax.","Confirm product specifications, local quotes, delivery terms and applicable taxes before purchasing."]);
