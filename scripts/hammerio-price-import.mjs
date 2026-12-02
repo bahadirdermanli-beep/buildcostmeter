@@ -11,6 +11,7 @@ assert.ok(Number.isFinite(Date.parse(source.dateModified)));
 assert.ok(Array.isArray(source.data)&&source.records===source.data.length);
 assert.equal(new Set(source.data.map(x=>x.slug)).size,source.data.length);
 const aliases={'yd³':'cubic yard','bag (80 lb)':'80-lb bag','bag (50 lb)':'50-lb bag','bag (25 lb)':'25-lb bag','linear ft':'linear foot','US gal':'gallon','roofing square (100 sq ft)':'square (100 sq ft)'};
+assert.ok(Date.parse(source.dateModified)<=Date.now(),'Future dataset date');
 const allowed=new Set(['ready-mix','concrete-mix','block','paint','primer','tile','porcelain','thinset','laminate','vinyl','shingle','siding','gutter','paver','wire']);
 const incoming=[],held=[];
 for(const m of catalog.filter(x=>x.planningSlug)){
@@ -20,6 +21,8 @@ for(const m of catalog.filter(x=>x.planningSlug)){
 }
 const checkedAt=new Date().toISOString();
 const results=compare(catalog,incoming,checkedAt);
+assert.equal(catalog.length,50);
+assert.equal(new Set(catalog.map(x=>x.id)).size,50);
 fs.writeFileSync('material-price-proposals.json',JSON.stringify({checkedAt,version:source.version,results,held},null,2)+'\n');
 const historyPath='src/data/material-price-history.json';
 const history=fs.existsSync(historyPath)?JSON.parse(fs.readFileSync(historyPath,'utf8')):[];
