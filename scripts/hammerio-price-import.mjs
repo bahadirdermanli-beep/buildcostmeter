@@ -21,4 +21,21 @@ for(const m of catalog.filter(x=>x.planningSlug)){
 const checkedAt=new Date().toISOString();
 const results=compare(catalog,incoming,checkedAt);
 fs.writeFileSync('material-price-proposals.json',JSON.stringify({checkedAt,version:source.version,results,held},null,2)+'\n');
-console.log('Matched '+results.length+'; held '+held.length+'; catalog unchanged');
+const historyPath='src/data/material-price-history.json';
+const history=fs.existsSync(historyPath)?JSON.parse(fs.readFileSync(historyPath,'utf8')):[];
+assert.ok(Array.isArray(history));
+let changes=0;
+for(const p of results.filter(p=>p.status==='pending-review')){
+ const m=catalog.find(m=>m.id===p.id);
+ const x=source.data.find(x=>x.slug===m.planningSlug);
+ if(!/^\d{4}\.\d{2}$/.test(m.planningVersion||'')||source.version<=m.planningVersion)continue;
+ if(m.observedAt&&Date.parse(source.dateModified)<=Date.parse(m.observedAt))continue;
+ history.push({id:m.id,unit:m.unit,source:m.planningSource,previousPrice:m.planningPrice,newPrice:p.proposedPrice,previousVersion:m.planningVersion,version:source.version,observedAt:source.dateModified,recordedAt:checkedAt});
+ Object.assign(m,{planningPrice:p.proposedPrice,planningLow:x.priceRange.low,planningHigh:x.priceRange.high,planningVersion:source.version,observedAt:source.dateModified});
+ changes++;
+}
+if(process.argv.includes('--apply')&&changes){
+ fs.writeFileSync(path,JSON.stringify(catalog,null,2)+'\n');
+ fs.writeFileSync(historyPath,JSON.stringify(history,null,2)+'\n');
+}
+console.log('Matched '+results.length+'; held '+held.length+'; eligible newer records '+changes);
