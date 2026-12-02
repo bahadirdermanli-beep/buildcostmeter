@@ -13,5 +13,17 @@ assert.equal(await page.inputValue('#project-select'),'p');assert.equal(await pa
 await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));assert.match(await page.locator('#dashboard-report').innerText(),/Test project/);assert.equal((await page.pdf()).subarray(0,4).toString(),'%PDF');
 const pending=page.waitForEvent('download');await page.click('#backup');assert.equal((await pending).suggestedFilename(),'buildcostmeter-backup.json');
 assert.deepEqual(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(records)),records);
+const restoreData={format:'bcm-dashboard-backup',version:1,records:{'bcm-project-studio-v1':JSON.stringify([{id:'new',name:'Restored',budget:100,reserve:10,items:[]}]),'bcm-management-v1':JSON.stringify({project:'Restored schedule',capacity:5,tasks:[]})}};
+await page.evaluate(()=>localStorage.removeItem('bcm-management-v1'));
+await page.locator('#restore-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(restoreData))});
+await page.waitForFunction(()=>!document.querySelector('#restore-apply').disabled);
+assert.match(await page.locator('#restore-preview').innerText(),/1 missing module/);
+page.once('dialog',d=>d.accept());await page.click('#restore-apply');
+assert.equal(await page.evaluate(()=>localStorage.getItem('bcm-project-studio-v1')),records['bcm-project-studio-v1']);
+assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('bcm-management-v1')).project),'Restored schedule');
+assert.ok(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('bcm-dashboard-before-restore-'))));
+await page.locator('#restore-file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...restoreData,version:99}))});
+await page.waitForFunction(()=>document.querySelector('#restore-preview').textContent.includes('Invalid backup format'));
+assert.ok(await page.locator('#restore-apply').isDisabled());
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);await page.close();
 }}finally{await browser.close();}
