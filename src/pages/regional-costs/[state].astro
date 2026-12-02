@@ -1,20 +1,180 @@
 ---
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
-import {regions,regionalEstimate} from '../../lib/regionalCosts.mjs';
+import { baseline, regions, regionalEstimate } from '../../lib/regionalCosts.mjs';
 import wages from '../../data/bls-wages.json';
-export function getStaticPaths(){
- const codes='AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
- return regions.map((region,i)=>({params:{state:region.name.toLowerCase().replaceAll(' ','-')},props:{region,code:codes[i]}}));
+import guides from '../../content/regional-guides.json';
+
+export function getStaticPaths() {
+  return regions.map(region => {
+    const guide = guides[region.name as keyof typeof guides];
+    return {
+      params: { state: region.name.toLowerCase().replaceAll(' ', '-') },
+      props: { region, guide },
+    };
+  });
 }
-const {region,code}=Astro.props;
-const rows=wages.records.filter(r=>r.state===code);
-const scenario=regionalEstimate(10000,5000,region);
-const money=(v:number)=>v.toLocaleString('en-US',{style:'currency',currency:'USD'});
-const title=region.name+' Construction Cost Planning Guide | BuildCostMeter';
-const description='Plan construction and renovation budgets in '+region.name+' with published trade wages, regional price proxies, and transparent budget examples.';
-const canonical='https://buildcostmeter.com/regional-costs/'+Astro.params.state+'/';
-const available=rows.filter(r=>r.median!=null).sort((a,b)=>a.median!-b.median!);
-const low=available[0],high=available[available.length-1];
+
+const { region, guide } = Astro.props;
+const place = region.name;
+const rows = wages.records.filter(row => row.state === guide.code);
+const wage = rows.find(row => row.code === guide.trade)?.median;
+const occupation = wages.trades[guide.trade as keyof typeof wages.trades];
+const money = (value: number) => value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const national = { material: 10000, labor: 5000 };
+const scenario = regionalEstimate(national.material, national.labor, region);
+const area = guide.width * guide.length;
+const isVolume = guide.kind === 'Gravel' || guide.kind === 'Concrete';
+const volume = area * guide.depth / 12 / 27;
+const tools = {
+  Gravel: { url: '/tools/gravel-calculator/', label: 'gravel calculator', extra: 'Take off each aggregate layer at its own final compacted depth. Ask the vendor which conversion to loose volume or tons applies to the exact material and moisture condition. Quote trucking, spreading and compaction separately so a delivered ton price can be compared with a placed price.' },
+  Concrete: { url: '/tools/concrete-slab-cost-calculator/', label: 'concrete slab cost calculator', extra: 'The field volume excludes thickened edges, grade beams and purchase allowance. Keep these separate from the calculated rectangle. Ask the plant for its ordering increment, load minimum and delivery terms, then discuss the order with the installer before setting the placement date.' },
+  Roof: { url: '/exterior/roofing-material-calculator/', label: 'roofing material calculator', extra: 'The sample is a horizontal projection of one roof field. Measure the slope and calculate actual surface area where needed. Add product-specific laps, cuts and packaging separately, and measure hips, edges, penetrations and flashings in the units used in the written bid.' },
+  Insulation: { url: '/insulation/insulation-calculator/', label: 'insulation calculator', extra: 'The area is one accessible ceiling section. Keep sloped, vertical and obstructed sections separate when the assemblies differ. Use the manufacturer coverage at the specified installed thickness or assembly performance to convert the measured area into packages. Confirm preparation and access charges separately.' },
+};
+const tool = tools[guide.kind as keyof typeof tools];
+const title = `${place} Construction Costs & Budget Guide | BuildCostMeter`;
+const description = `Estimate construction costs in ${place} with BLS trade wages, BEA price indices, and a worked budget for ${guide.project}.`;
+const origin = 'https://buildcostmeter.com';
+const canonical = `${origin}/regional-costs/${Astro.params.state}/`;
+const climateSource = `https://statesummaries.ncics.org/chapter/${guide.climate}/`;
+const beaSource = 'https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area';
+const faq = [
+  {
+    question: `Can I use ${place}'s BEA index to update an existing local quote?`,
+    answer: 'Keep the written local quote at its quoted amount and compare its scope, date and exclusions with the rest of the estimate. The BEA adjustment is for a national planning input. Multiplying an already local quote would apply another location adjustment without measuring any change in scope.',
+  },
+  {
+    question: `Does the published ${place} trade wage represent an hourly contractor charge?`,
+    answer: 'The BLS figure measures employee wages for an occupation. A contractor quote may also cover employer burden, supervision, tools, insurance, overhead and margin. Ask what the quote includes, and record the occupation and wage statistic if you use the table as a starting point for payroll.',
+  },
+  {
+    question: `What should I confirm before ${guide.project}?`,
+    answer: `Start with ${guide.focus}. Walk the property with the scope and access drawing, identify the items requiring a local decision, and ask competing contractors to price the same base scope and any alternates separately. Recheck the estimate when a site observation changes the proposed work.`,
+  },
+  {
+    question: 'How should I enter freight, permit fees and sales tax?',
+    answer: 'List freight and fees separately unless the quote already includes them. Confirm applicable requirements, the rate and the taxable portion with the relevant authority before entering tax. Mark unresolved items as pending in your budget notes so the preliminary total is interpreted with those items in view.',
+  },
+];
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+        { '@type': 'ListItem', position: 2, name: 'Regional Costs', item: `${origin}/regional-costs/` },
+        { '@type': 'ListItem', position: 3, name: place, item: canonical },
+      ],
+    },
+    {
+      '@type': 'Article',
+      '@id': `${canonical}#guide`,
+      mainEntityOfPage: canonical,
+      headline: `Construction cost planning in ${place}`,
+      description,
+      inLanguage: 'en-US',
+      author: { '@type': 'Organization', name: 'BuildCostMeter', url: origin },
+      about: { '@type': 'Place', name: place },
+      citation: [beaSource, wages.source, climateSource],
+    },
+  ],
+}).replaceAll('<', '\\u003c');
 ---
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/></head><body><SiteHeader/><main><nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/regional-costs/">Regional Costs</a> / {region.name}</nav><h1>Construction cost planning in {region.name}</h1><p>Use this reference to build an early renovation or construction budget in {region.name}. Published employee wages and consumer price indices are separate measures, not contractor quotes or installed material prices.</p><h2>Regional price comparison</h2><p>The BEA 2024 goods index for {region.name} is {region.goods.toFixed(3)}, compared with the rounded national goods index of 99.6. The other services index is {region.services.toFixed(3)}, compared with 100.1 nationally. These indices describe consumer prices and should only be used as broad scenario proxies.</p><h2>Example budget scenario</h2><table><thead><tr><th>Category</th><th>National baseline</th><th>Regional proxy</th></tr></thead><tbody><tr><td>Materials</td><td>$10,000</td><td>{money(scenario.material)}</td></tr><tr><td>Labor</td><td>$5,000</td><td>{money(scenario.labor)}</td></tr><tr><td>Total</td><td>$15,000</td><td>{money(scenario.material+scenario.labor)}</td></tr></tbody></table><p>This example excludes freight, taxes, permits and contingency. Replace proxy values with actual local quotes as soon as they are available. Do not adjust local quotes a second time.</p><h2>Published construction trade wages in {region.name}</h2><p>BLS OEWS, {wages.period}, hourly employee wages in USD. Missing values are not estimated.</p><div class="scroll"><table><thead><tr><th>Occupation</th><th>Median hourly wage</th><th>Mean hourly wage</th></tr></thead><tbody>{rows.map(r=><tr><td>{wages.trades[r.code as keyof typeof wages.trades]}</td><td>{r.median==null?'Not published':money(r.median)}</td><td>{r.mean==null?'Not published':money(r.mean)}</td></tr>)}</tbody></table></div>{low&&high&&<p>Among the listed trades with available median wages, the range is {money(low.median!)} to {money(high.median!)} per hour. For example, two workers at the published median for {wages.trades[high.code as keyof typeof wages.trades]} working eight hours each would have base payroll of {money(high.median!*16)} before employer burden and contractor markup.</p>}<h2>Build a project-specific estimate</h2><ol><li>Measure quantities using the <a href="/#calculators">free calculators</a>.</li><li>Review national planning prices in the <a href="/material-costs/">material cost catalog</a> and obtain local supplier quotes.</li><li>Use the <a href="/regional-costs/#trade-wages">trade wage estimator</a> for labor hours, workers, burden and markup.</li><li>Enter delivery, permits, applicable tax and contingency in <a href="/project-studio/">Project Studio</a>.</li></ol><h2>Frequently asked questions</h2><h3>Are these contractor rates?</h3><p>No. Employee wages exclude employer costs, overhead and profit. Obtain written contractor quotes for your actual scope.</p><h3>Does the goods index measure local lumber or concrete prices?</h3><p>No. It is a broad consumer goods price measure, not a construction material price survey.</p><h3>Are local taxes included?</h3><p>No. Confirm the applicable rate and taxable items with the relevant local authority.</p><h2>Sources and methodology</h2><p><a href={wages.source}>BLS Occupational Employment and Wage Statistics</a> ({wages.period}); <a href="https://www.bea.gov/data/prices-inflation/regional-price-parities-state-and-metro-area/">BEA Regional Price Parities</a> (2024). See the <a href="/regional-costs/">regional calculator methodology and all regions</a>.</p></main><SiteFooter/><style is:global>body{margin:0;background:#f5f7fa;color:#142d43;font:16px/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:24px 20px}table{width:100%;border-collapse:collapse;background:white}td,th{padding:10px;text-align:left;border-bottom:1px solid #dbe3e9}.scroll{overflow:auto}a{color:#174d76}h1{line-height:1.2}</style></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <script is:inline type="application/ld+json" set:html={schema}></script>
+  </head>
+  <body>
+    <SiteHeader />
+    <main>
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/regional-costs/">Regional Costs</a> / <span aria-current="page">{place}</span></nav>
+      <article>
+        <h1>Construction cost planning in {place}</h1>
+        <p>A budget for {guide.project} in {place} needs measured quantities, a workable installation sequence and prices that describe the same scope. Start by investigating {guide.focus}. Then identify where a national planning assumption, an employee wage reference or a supplier quote belongs in the estimate. Each answers a different question, and each can be replaced independently as you collect better information.</p>
+        <p><a href="/project-studio/">Open Project Studio</a> to record the scope and compare revised estimates, or use the <a href="/regional-costs/#trade-wages">trade wage estimator</a> to build a labor line before saving it to a project.</p>
+
+        <h2>Site conditions to check in {place}</h2>
+        <p>{guide.site}</p>
+        <p>{guide.scope}</p>
+        <p>Record three things during the walk: where the crew will work, where material will wait, and what has to remain usable. Identify the specific access route and who controls it. Review local weather exposure using the climate summary below, then confirm parcel conditions, flood mapping and permit or inspection questions with the appropriate local offices. An estimate can carry a conditional item for investigation while the decision is pending. This keeps the bid comparable and gives the owner a way to see which numbers could move.</p>
+
+        <h2>Worked takeoff for {guide.project}</h2>
+        <p>Suppose one measured section is {guide.width} feet by {guide.length} feet. Multiplying those dimensions gives {area.toLocaleString('en-US')} square feet. {isVolume ? `At a uniform illustrative depth of ${guide.depth} inches, multiply area by ${guide.depth} ÷ 12 and divide by 27 to get ${volume.toFixed(2)} cubic yards before ordering adjustments. The depth is an arithmetic input for the example. Use the project detail to set the actual depth.` : 'Measure other sections independently and check how the dimensions on the plan translate to the installed surface. Keep the drawing with the estimate so coverage can be checked after a scope change.'}</p>
+        <p>{tool.extra} Use the <a href={tool.url}>{tool.label}</a> to recalculate from field dimensions. Then multiply the supplier's quoted unit price by the purchasable quantity in the same unit. Round at the order stage and document the reason for the adjustment.</p>
+        <p>Write the quote date, quoted unit, minimum order and delivery location beside the measured quantity. A quote that assumes unloading at the curb ends at a different point from a quote for material delivered into the work area. If you are comparing those options, use a separate line for the additional equipment and handling. A count based on installed coverage can be correct while the cash purchase differs because products ship in bundles, batches or truckloads.</p>
+
+        <h2>BEA regional price comparison</h2>
+        <p>The 2024 BEA Regional Price Parities goods index for {place} is {region.goods.toFixed(3)}. The other services index is {region.services.toFixed(3)}. This site's national category reference values are {baseline.goods} and {baseline.services}, respectively, rounded. Divide each regional index by its matching national reference before multiplying the corresponding national baseline. The goods and services measures describe consumer prices. They serve as broad proxies for an early comparison when local project quotes are still pending.</p>
+        <div class="scroll">
+          <table>
+            <caption>Illustrative budget with two separate geography adjustments</caption>
+            <thead><tr><th scope="col">Category</th><th scope="col">National example</th><th scope="col">{place} proxy</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Materials</th><td>{money(national.material)}</td><td>{money(scenario.material)}</td></tr>
+              <tr><th scope="row">Labor</th><td>{money(national.labor)}</td><td>{money(scenario.labor)}</td></tr>
+              <tr><th scope="row">Subtotal</th><td>{money(national.material + national.labor)}</td><td>{money(scenario.material + scenario.labor)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The budgets above are chosen inputs for testing the arithmetic. They do not price the sample takeoff or suggest what a complete project should cost. The subtotal excludes freight, equipment charges, fees, taxes and contingency. Record project-specific quotes as they arrive and retire each starting assumption individually. If a bid includes both labor and material and the contractor cannot split it, preserve the quoted total and its inclusions rather than approximating a duplicate component.</p>
+
+        <h2>Published construction wages in {place}</h2>
+        <p>The table uses BLS Occupational Employment and Wage Statistics for {wages.period}. The median is the middle of the estimated wage distribution, while the mean is the average. Mean and median differ when the distribution is uneven. Choose one statistic consistently when comparing trades, and use employer-specific rates and work quantities when known. Missing wage observations are displayed as unavailable.</p>
+        <div class="scroll">
+          <table>
+            <caption>State-level hourly employee wages in USD</caption>
+            <thead><tr><th scope="col">Occupation</th><th scope="col">Median hourly</th><th scope="col">Mean hourly</th></tr></thead>
+            <tbody>{rows.map(row => (
+              <tr>
+                <th scope="row">{wages.trades[row.code as keyof typeof wages.trades]}</th>
+                <td>{row.median == null ? 'Not published' : money(row.median)}</td>
+                <td>{row.mean == null ? 'Not published' : money(row.mean)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+        {wage != null && <p>Using the listed median for {occupation}, two employees working six hours each produce twelve worker-hours and illustrative base payroll of {money(wage * 12)}. If both workers need one additional hour for setup or cleanup, the base becomes {money(wage * 14)}. The difference of {money(wage * 2)} is the wage-only effect of that change. Enter your own burden and markup separately if you are modeling a company cost or a bid.</p>}
+        <p>Check whether site travel, layout, protection and cleanup are included when the installer provides hours. A crew of two working for six hours occupies the site for six hours and contributes twelve worker-hours. Keep duration and worker-hours distinct when coordinating inspections or overlapping trades. For direct labor, multiply worker-hours by the applicable rate before modeling payroll costs. For quoted contract labor, record the quoted scope and request a written unit for unresolved work.</p>
+
+        <h2>Turn the estimate into a project budget</h2>
+        <ol>
+          <li><strong>Measure the work.</strong> Save the sketch, units and who measured each section. Use the <a href="/measurement/square-footage-calculator/">square footage calculator</a> to check irregular plans by adding measured sections. Keep base quantities and purchase allowances separate so both are easy to revise.</li>
+          <li><strong>Collect prices on the same basis.</strong> Use the <a href="/material-costs/">material cost catalog</a> for planning context, then request current written pricing with delivery, validity dates and exclusions. Compare quotes using an identical finish, quantity and scope of preparation.</li>
+          <li><strong>Track direct costs and fees.</strong> In <a href="/project-studio/">Project Studio</a>, create separate lines for materials and labor and enter freight or fees where applicable. Include confirmed tax using the applicable taxable subtotal and rate. Keep dated notes for unresolved changes and permit questions.</li>
+          <li><strong>Review the next decision.</strong> Decide which measurement or quote could move the total most, and obtain that information first. When comparing options, keep the same scope version and add a reserve matched to the remaining open items. Export a dated copy when the budget is used to authorize work.</li>
+        </ol>
+        <p>Before accepting a price, look at the items absent from the base estimate. For example, check who provides demolition, temporary protection, sorting and disposal, replacement of adjoining finishes, and access for inspection. Establish how a contractor will document a condition that only becomes visible after removal. Agree on the unit of measure and who approves additional work. This step lets you compare a low initial quote with an estimate that already carries clearly defined allowances.</p>
+
+        <h2>Frequently asked questions</h2>
+        {faq.map(({ question, answer }) => <section><h3>{question}</h3><p>{answer}</p></section>)}
+
+        <h2>Official sources and related tools</h2>
+        <ul>
+          <li><a href={wages.source}>BLS Occupational Employment and Wage Statistics</a> for source occupation tables and release periods.</li>
+          <li><a href={beaSource}>BEA Regional Price Parities</a> for consumer price index data and methodology.</li>
+          <li><a href={climateSource}>NOAA State Climate Summary for {place}</a> for climate context and weather variability.</li>
+          <li><a href="/regional-costs/">Regional calculator and all state guides</a> for cross-region comparisons.</li>
+        </ul>
+      </article>
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style is:global>
+  body{margin:0;background:#f5f7fa;color:#142d43;font:16px/1.6 system-ui,sans-serif}
+  main{max-width:1000px;margin:auto;padding:24px 20px}
+  table{width:100%;border-collapse:collapse;background:white}
+  td,th{padding:10px;text-align:left;border-bottom:1px solid #dbe3e9}
+  caption{text-align:left;padding:8px 0;font-weight:600}
+  .scroll{overflow:auto}
+  a{color:#174d76}
+  h1{line-height:1.2}
+</style>
