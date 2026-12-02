@@ -1,0 +1,502 @@
+[
+  {
+    "id": "ready-mix",
+    "name": "Ready-mix concrete",
+    "unit": "yd³",
+    "category": "Concrete and masonry",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "cement",
+    "name": "Portland cement",
+    "unit": "bag (94 lb)",
+    "category": "Concrete and masonry",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "concrete-mix",
+    "name": "Concrete mix",
+    "unit": "bag (80 lb)",
+    "category": "Concrete and masonry",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "block",
+    "name": "Concrete masonry block",
+    "unit": "each",
+    "category": "Concrete and masonry",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "rebar",
+    "name": "Rebar #4",
+    "unit": "linear ft",
+    "category": "Concrete and masonry",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "mortar",
+    "name": "Mortar mix",
+    "unit": "bag (80 lb)",
+    "category": "Concrete and masonry",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "sand",
+    "name": "Masonry sand",
+    "unit": "short ton",
+    "category": "Concrete and masonry",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "gravel",
+    "name": "Crushed gravel",
+    "unit": "short ton",
+    "category": "Concrete and masonry",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "stud",
+    "name": "2×4 stud, 8 ft",
+    "unit": "each",
+    "category": "Framing",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "joist",
+    "name": "2×10 lumber, 12 ft",
+    "unit": "each",
+    "category": "Framing",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "plywood",
+    "name": "Plywood, 3/4 in, 4×8 ft",
+    "unit": "sheet",
+    "category": "Framing",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "osb",
+    "name": "OSB, 7/16 in, 4×8 ft",
+    "unit": "sheet",
+    "category": "Framing",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "deck-board",
+    "name": "Pressure-treated deck board, 5/4×6×12 ft",
+    "unit": "each",
+    "category": "Framing",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "composite",
+    "name": "Composite decking",
+    "unit": "linear ft",
+    "category": "Framing",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "deck-screw",
+    "name": "Exterior deck screws",
+    "unit": "lb",
+    "category": "Framing",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "drywall",
+    "name": "Drywall, 1/2 in, 4×8 ft",
+    "unit": "sheet",
+    "category": "Drywall and insulation",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "drywall-type-x",
+    "name": "Type X drywall, 5/8 in, 4×8 ft",
+    "unit": "sheet",
+    "category": "Drywall and insulation",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "mud",
+    "name": "Joint compound",
+    "unit": "pail (4.5 gal)",
+    "category": "Drywall and insulation",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "tape",
+    "name": "Paper joint tape",
+    "unit": "linear ft",
+    "category": "Drywall and insulation",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "drywall-screw",
+    "name": "Drywall screws",
+    "unit": "lb",
+    "category": "Drywall and insulation",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "fiberglass",
+    "name": "R-13 fiberglass batt",
+    "unit": "sq ft",
+    "category": "Drywall and insulation",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "cellulose",
+    "name": "Loose-fill cellulose",
+    "unit": "lb",
+    "category": "Drywall and insulation",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "foam-board",
+    "name": "Rigid foam board, 1 in",
+    "unit": "sq ft",
+    "category": "Drywall and insulation",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "paint",
+    "name": "Interior latex paint",
+    "unit": "US gal",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "primer",
+    "name": "Interior primer",
+    "unit": "US gal",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "tile",
+    "name": "Ceramic floor tile",
+    "unit": "sq ft",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "porcelain",
+    "name": "Porcelain floor tile",
+    "unit": "sq ft",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "thinset",
+    "name": "Thinset mortar",
+    "unit": "bag (50 lb)",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "grout",
+    "name": "Cementitious grout",
+    "unit": "bag (25 lb)",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "laminate",
+    "name": "Laminate flooring",
+    "unit": "sq ft",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "vinyl",
+    "name": "Luxury vinyl plank",
+    "unit": "sq ft",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "hardwood",
+    "name": "Solid hardwood flooring",
+    "unit": "sq ft",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "baseboard",
+    "name": "Primed MDF baseboard",
+    "unit": "linear ft",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "underlayment",
+    "name": "Flooring underlayment",
+    "unit": "sq ft",
+    "category": "Finishes",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "shingle",
+    "name": "Asphalt shingles",
+    "unit": "roofing square (100 sq ft)",
+    "category": "Exterior",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "roof-underlay",
+    "name": "Synthetic roofing underlayment",
+    "unit": "sq ft",
+    "category": "Exterior",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "siding",
+    "name": "Vinyl siding",
+    "unit": "sq ft",
+    "category": "Exterior",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "gutter",
+    "name": "Aluminum gutter",
+    "unit": "linear ft",
+    "category": "Exterior",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "paver",
+    "name": "Concrete paver",
+    "unit": "sq ft",
+    "category": "Exterior",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "polymeric",
+    "name": "Polymeric sand",
+    "unit": "bag (50 lb)",
+    "category": "Exterior",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "mulch",
+    "name": "Bulk mulch",
+    "unit": "yd³",
+    "category": "Exterior",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "topsoil",
+    "name": "Bulk topsoil",
+    "unit": "yd³",
+    "category": "Exterior",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "pvc",
+    "name": "Schedule 40 PVC pipe, 2 in",
+    "unit": "linear ft",
+    "category": "Plumbing and electrical",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "pex",
+    "name": "PEX tubing, 1/2 in",
+    "unit": "linear ft",
+    "category": "Plumbing and electrical",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "copper",
+    "name": "Type L copper pipe, 1/2 in",
+    "unit": "linear ft",
+    "category": "Plumbing and electrical",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "toilet",
+    "name": "Two-piece toilet",
+    "unit": "each",
+    "category": "Plumbing and electrical",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "faucet",
+    "name": "Kitchen faucet",
+    "unit": "each",
+    "category": "Plumbing and electrical",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "wire",
+    "name": "12/2 NM-B cable",
+    "unit": "linear ft",
+    "category": "Plumbing and electrical",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "outlet",
+    "name": "15 A duplex receptacle",
+    "unit": "each",
+    "category": "Plumbing and electrical",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  },
+  {
+    "id": "breaker",
+    "name": "20 A single-pole breaker",
+    "unit": "each",
+    "category": "Plumbing and electrical",
+    "price": null,
+    "source": null,
+    "observedAt": null,
+    "region": null
+  }
+]
