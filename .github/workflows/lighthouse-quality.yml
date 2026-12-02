@@ -1,0 +1,60 @@
+name: Lighthouse quality
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/**','public/**','package*.json','.github/workflows/lighthouse-quality.yml']
+permissions:
+  contents: read
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build
+      - name: Measure built site
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/lighthouse-preview.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
+          mkdir -p lighthouse-reports
+          preset=()
+          if [ "$DEVICE" = desktop ]; then preset=(--preset=desktop); fi
+          for route in home dashboard project-studio contractor-studio procurement-studio project-management-studio; do
+            path="/$route/"
+            if [ "$route" = home ]; then path=/; fi
+            npx --yes lighthouse@12.8.2 "http://127.0.0.1:4321$path" "${preset[@]}" --chrome-flags="--headless --no-sandbox" --output=json --output-path="lighthouse-reports/$route.json" --quiet
+          done
+      - name: Summarize scores
+        if: always()
+        run: |
+          python - <<'PY'
+          import glob,json,os
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              print('| Page | Performance | Accessibility | Best practices | SEO | LCP ms | CLS | TBT ms |',file=out)
+              print('|---|---:|---:|---:|---:|---:|---:|---:|',file=out)
+              for p in sorted(glob.glob('lighthouse-reports/*.json')):
+                  d=json.load(open(p))
+                  scores=[round(d['categories'][k]['score']*100) if d['categories'][k]['score'] is not None else 'N/A' for k in ['performance','accessibility','best-practices','seo']]
+                  metrics=[round(d['audits'][k]['numericValue'],3) if 'numericValue' in d['audits'][k] else 'N/A' for k in ['largest-contentful-paint','cumulative-layout-shift','total-blocking-time']]
+                  print('| '+' | '.join(map(str,[os.path.basename(p),*scores,*metrics]))+' |',file=out)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-${{ matrix.device }}
+          path: lighthouse-reports/
+          retention-days: 30
