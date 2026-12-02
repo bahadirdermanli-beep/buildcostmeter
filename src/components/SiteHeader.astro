@@ -1,5 +1,37 @@
 ---
-const links=[['/dashboard/','Dashboard'],['/#calculators','Calculators'],['/project-studio/','Project Studio'],['/contractor-studio/','Contractor Studio'],['/procurement-studio/','Procurement Studio'],['/project-management-studio/','Project Management Studio'],['/room-planner/','2D Room Planner'],['/regional-costs/','Regional Costs'],['/material-costs/','Material Costs'],['/blog/','Blog'],['/about/','About'],['/contact/','Contact'],['/request-calculator/','Request a Calculator']];
+const groups = [
+  {label:'Studios',links:[['/dashboard/','Dashboard'],['/project-studio/','Project Studio'],['/contractor-studio/','Contractor Studio'],['/procurement-studio/','Procurement Studio'],['/project-management-studio/','Project Management Studio'],['/room-planner/','2D Room Planner']]},
+  {label:'Cost Guides',links:[['/regional-costs/','Regional Costs'],['/material-costs/','Material Costs']]},
+  {label:'Resources',links:[['/blog/','Blog'],['/about/','About'],['/contact/','Contact'],['/request-calculator/','Request a Calculator']]}
+];
 ---
-<header class="bcm-header"><div class="bcm-shell"><a class="bcm-brand" href="/" aria-label="BuildCostMeter home"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#142d43" d="M2 17 20 2 38 17v21H2z"/><path d="M9 29a11 11 0 0 1 22 0M20 29l7-10" stroke="#f4a43a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>BuildCost<span>Meter</span></a><nav aria-label="Main navigation">{links.map(([href,label])=><a href={href}>{label}</a>)}</nav></div><div class="bcm-free"><strong>✓ 100% FREE CALCULATORS</strong><span>No sign-up required · No subscription</span></div></header>
-<style>.bcm-header{box-sizing:border-box;background:#fff;color:#142d43;border-bottom:1px solid #dbe3e9;padding:0;text-align:left;font:16px/1.6 system-ui,sans-serif}.bcm-shell{box-sizing:border-box;width:min(1160px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px;flex-wrap:wrap}.bcm-brand{display:flex;align-items:center;gap:4px;font-size:24px;font-weight:850;letter-spacing:-1.1px;color:#142d43;text-decoration:none;white-space:nowrap}.bcm-brand svg{display:block;width:36px;height:36px;max-width:36px;margin:0 6px 0 0;flex:none}.bcm-brand span{color:#a85b08}nav{display:flex;gap:22px;flex-wrap:wrap;margin:0;padding:0;min-width:0}nav a{color:#142d43;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #bd720f;outline-offset:3px}@media(max-width:650px){.bcm-shell{padding:12px 0;gap:10px}.bcm-brand{font-size:21px}nav{gap:14px;font-size:14px}}@media print{.bcm-header{display:none}}.bcm-free{background:#f4a43a;color:#142d43;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:9px 16px;text-align:center;font-size:14px;line-height:1.4}.bcm-free strong{font-weight:900;letter-spacing:.4px}@media(max-width:650px){.bcm-free{gap:3px;flex-direction:column;font-size:13px}}</style>
+<header class="bcm-header"><div class="bcm-shell"><a class="bcm-brand" href="/" aria-label="BuildCostMeter home"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#142d43" d="M2 17 20 2 38 17v21H2z"/><path d="M9 29a11 11 0 0 1 22 0M20 29l7-10" stroke="#f4a43a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>BuildCost<span>Meter</span></a><button class="bcm-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="bcm-nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menu</span></button><nav id="bcm-nav" aria-label="Main navigation"><a href="/#calculators">Calculators</a>{groups.map(group=><details class="bcm-group"><summary>{group.label}<span aria-hidden="true">⌄</span></summary><div class="bcm-dropdown">{group.links.map(([href,label])=><a href={href}>{label}</a>)}</div></details>)}</nav></div><div class="bcm-free"><strong>✓ 100% FREE CALCULATORS</strong><span>No sign-up required · No subscription</span></div></header>
+<script>
+const header=document.querySelector('.bcm-header');
+const toggle=header?.querySelector<HTMLButtonElement>('.bcm-toggle');
+const nav=header?.querySelector<HTMLElement>('#bcm-nav');
+const groups=Array.from(header?.querySelectorAll<HTMLDetailsElement>('.bcm-group')??[]);
+const close=()=>{toggle?.setAttribute('aria-expanded','false');groups.forEach(group=>group.open=false);};
+toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';if(open)close();else toggle.setAttribute('aria-expanded','true');});
+groups.forEach(group=>group.addEventListener('toggle',()=>{if(group.open)groups.forEach(other=>{if(other!==group)other.open=false;});}));
+document.addEventListener('click',event=>{if(event.target instanceof Node&&!header?.contains(event.target))close();});
+header?.addEventListener('keydown',event=>{if(event.key==='Escape'){const active=groups.find(group=>group.open);if(active){active.open=false;active.querySelector('summary')?.focus();}else if(toggle?.getAttribute('aria-expanded')==='true'){close();toggle.focus();}}});
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
+</script>
+<style>
+.bcm-header{box-sizing:border-box;background:#fff;color:#142d43;border-bottom:1px solid #dbe3e9;padding:0;text-align:left;font:16px/1.6 system-ui,sans-serif}
+.bcm-shell{box-sizing:border-box;width:min(1160px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:16px;flex-wrap:wrap}
+.bcm-brand{display:flex;align-items:center;gap:4px;font-size:24px;font-weight:850;letter-spacing:-1.1px;color:#142d43;text-decoration:none;white-space:nowrap}
+.bcm-brand svg{display:block;width:36px;height:36px;max-width:36px;margin:0 6px 0 0;flex:none}.bcm-brand span{color:#a85b08}
+nav{display:flex;align-items:center;gap:24px;margin:0;padding:0;min-width:0}
+nav a,summary{color:#142d43;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.bcm-group{position:relative;margin:0;padding:0}.bcm-group summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;min-height:44px}.bcm-group summary::-webkit-details-marker{display:none}
+.bcm-dropdown{position:absolute;top:100%;right:0;z-index:1000;background:white;border:1px solid #dbe3e9;border-radius:10px;box-shadow:0 8px 24px #142d4320;min-width:240px;padding:8px;box-sizing:border-box}
+.bcm-dropdown a{display:block;padding:10px 12px;border-radius:6px}.bcm-dropdown a:hover{background:#f5f7fa}
+.bcm-toggle{display:none;background:white;color:#142d43;border:1px solid #dbe3e9;border-radius:8px;min-height:44px;padding:8px 10px;font:600 14px system-ui;align-items:center;gap:6px;cursor:pointer}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #bd720f;outline-offset:3px}
+.bcm-free{background:#f4a43a;color:#142d43;display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;padding:9px 16px;text-align:center;font-size:14px;line-height:1.4}.bcm-free strong{font-weight:900;letter-spacing:.4px}
+@media(max-width:900px){.bcm-shell{width:calc(100% - 32px);min-height:64px;padding:10px 0;gap:8px}.bcm-brand{font-size:21px}.bcm-toggle{display:flex}nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px 0;border-top:1px solid #dbe3e9}.bcm-toggle[aria-expanded="true"]+nav{display:flex}nav>a{padding:10px 0}.bcm-group summary{justify-content:space-between}.bcm-dropdown{position:static;box-shadow:none;border:0;border-left:2px solid #dbe3e9;border-radius:0;min-width:0;margin:0 0 8px 8px;padding:0 0 0 8px}}
+@media(max-width:650px){.bcm-free{gap:3px;flex-direction:column;font-size:13px}}@media(max-width:360px){.bcm-brand{font-size:18px}.bcm-brand svg{width:30px;height:30px}.bcm-toggle span{display:none}.bcm-toggle{padding:8px}.bcm-toggle svg{flex:none}}
+@media print{.bcm-header{display:none}}
+</style>
