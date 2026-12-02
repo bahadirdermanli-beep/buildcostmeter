@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 export function compare(catalog, incoming, checkedAt){
@@ -19,6 +20,7 @@ export function compare(catalog, incoming, checkedAt){
   return {id:p.id,unit:p.unit,source:p.source,previousPrice:old?.planningPrice??null,proposedPrice:p.price,changePercent:change,observedAt:p.observedAt,evidence:p.evidence,status:reasons.length?'rejected':'pending-review',reasons};
  });
 }
+if(process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href){
 if(process.argv.includes('--self-test')){
  const old=[{id:'a',unit:'each',planningPrice:10,planningSource:'https://example.com',planningSlug:'a'}];
  const p={id:'a',unit:'each',price:11,currency:'USD',source:'https://example.com',slug:'a',observedAt:'2026-01-01',evidence:'fixture'};
@@ -34,4 +36,6 @@ if(process.argv.includes('--self-test')){
  const results=compare(catalog,incoming,checkedAt);
  fs.writeFileSync('material-price-proposals.json',JSON.stringify({checkedAt,results},null,2)+'\n');
  console.log('Proposal report generated; catalog unchanged');
+}
+
 }
