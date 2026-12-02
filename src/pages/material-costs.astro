@@ -10,10 +10,39 @@ const val=(id:string)=>(el(id) as HTMLInputElement).value;
 const form=el('material-form') as HTMLFormElement;
 const send=el('send') as HTMLButtonElement;
 function calc(){const m=materials.find(m=>m.id===val('material-select'));if(!m||!form.checkValidity())return null;const qty=Number(val('quantity'))*(1+Number(val('waste'))/100);const price=Number(val('price'));return {m,qty,price,total:qty*price};}
-let usedPlanning=false; const selected=()=>materials.find(m=>m.id===val('material-select')); const use=el('use-planning') as HTMLButtonElement; use.addEventListener('click',()=>{const m=selected();if(m?.planningPrice==null)return;(el('price') as HTMLInputElement).value=String(m.planningPrice);usedPlanning=true;render();}); el('material-select').addEventListener('change',()=>{(el('price') as HTMLInputElement).value='';usedPlanning=false;render();});el('price').addEventListener('input',()=>{usedPlanning=false;}); function render(){const ref=selected();use.disabled=ref?.planningPrice==null;el('planning').textContent=ref?.planningPrice==null?'No matching planning estimate.':'National planning range: const m=materials.find(m=>m.id===val('material-select'));el('unit').textContent='Purchase unit: '+(m?.unit||'');const q=calc();el('total').textContent=q?q.total.toLocaleString('en-US',{style:'currency',currency:'USD'}):'Enter a valid quote';send.disabled=!q||q.total>1e9;}
+let usedPlanning = false;
+const priceInput = el('price') as HTMLInputElement;
+const use = el('use-planning') as HTMLButtonElement;
+const selected = () => materials.find(item => item.id === val('material-select'));
+use.addEventListener('click', () => {
+  const material = selected();
+  if (material?.planningPrice == null) return;
+  priceInput.value = String(material.planningPrice);
+  usedPlanning = true;
+  render();
+});
+el('material-select').addEventListener('change', () => {
+  priceInput.value = '';
+  usedPlanning = false;
+  render();
+});
+priceInput.addEventListener('input', () => { usedPlanning = false; });
+function render() {
+  const ref = selected();
+  use.disabled = ref?.planningPrice == null;
+  let detail = 'No matching planning estimate.';
+  if (ref?.planningPrice != null) {
+    detail = ref.planningLow != null && ref.planningHigh != null
+      ? 'National planning range: $' + ref.planningLow + '–$' + ref.planningHigh
+      : 'Retail reference: $' + ref.planningPrice;
+    detail += ' per ' + ref.unit;
+    if (ref.planningNote) detail += ' — ' + ref.planningNote;
+  }
+  el('planning').textContent = detail;
+  el('unit').textContent = 'Purchase unit: ' + (ref?.unit || '');
+  const quote = calc();
+  el('total').textContent = quote ? quote.total.toLocaleString('en-US', {style:'currency',currency:'USD'}) : 'Enter a valid quote';
+  send.disabled = !quote || quote.total > 1e9 || quote.qty > 1e9;
+}
 form.addEventListener('input',render);form.addEventListener('submit',e=>e.preventDefault());send.addEventListener('click',()=>{const q=calc();if(!q||q.total>1e9)return;try{sessionStorage.setItem('bcm-studio-transfer',JSON.stringify({description:q.m.name+(usedPlanning?('referenceType' in q.m && q.m.referenceType==='retail'?' (retail reference; verify quote)':' (HammerIO national planning estimate 2026.09)'):' (user supplier quote)'),unit:q.m.unit,qty:q.qty,material:q.price,labor:0}));location.assign('/project-studio/');}catch{el('status').textContent='Storage unavailable.';}});render();
-</script><style is:global>body{margin:0;background:#f5f7fa;color:#142d43;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px 20px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}label{display:grid;gap:4px;font-weight:600;min-width:0}input,select,button{font:inherit;padding:9px;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #8296a5;border-radius:7px}button{background:#142d43;color:white}button:disabled{opacity:.6}output{font-weight:800}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:8px;text-align:left;border-bottom:1px solid #dbe3e9}</style></body></html>+ref.planningLow+'–const m=materials.find(m=>m.id===val('material-select'));el('unit').textContent='Purchase unit: '+(m?.unit||'');const q=calc();el('total').textContent=q?q.total.toLocaleString('en-US',{style:'currency',currency:'USD'}):'Enter a valid quote';send.disabled=!q||q.total>1e9;}
-form.addEventListener('input',render);form.addEventListener('submit',e=>e.preventDefault());send.addEventListener('click',()=>{const q=calc();if(!q||q.total>1e9)return;try{sessionStorage.setItem('bcm-studio-transfer',JSON.stringify({description:q.m.name+' (user supplier quote)',unit:q.m.unit,qty:q.qty,material:q.price,labor:0}));location.assign('/project-studio/');}catch{el('status').textContent='Storage unavailable.';}});render();
-</script><style is:global>body{margin:0;background:#f5f7fa;color:#142d43;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px 20px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}label{display:grid;gap:4px;font-weight:600;min-width:0}input,select,button{font:inherit;padding:9px;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #8296a5;border-radius:7px}button{background:#142d43;color:white}button:disabled{opacity:.6}output{font-weight:800}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:8px;text-align:left;border-bottom:1px solid #dbe3e9}</style></body></html>+ref.planningHigh+' per '+ref.unit+('planningNote' in ref?' — '+ref.planningNote:'');const m=materials.find(m=>m.id===val('material-select'));el('unit').textContent='Purchase unit: '+(m?.unit||'');const q=calc();el('total').textContent=q?q.total.toLocaleString('en-US',{style:'currency',currency:'USD'}):'Enter a valid quote';send.disabled=!q||q.total>1e9;}
-form.addEventListener('input',render);form.addEventListener('submit',e=>e.preventDefault());send.addEventListener('click',()=>{const q=calc();if(!q||q.total>1e9)return;try{sessionStorage.setItem('bcm-studio-transfer',JSON.stringify({description:q.m.name+' (user supplier quote)',unit:q.m.unit,qty:q.qty,material:q.price,labor:0}));location.assign('/project-studio/');}catch{el('status').textContent='Storage unavailable.';}});render();
 </script><style is:global>body{margin:0;background:#f5f7fa;color:#142d43;font:16px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:24px 20px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}label{display:grid;gap:4px;font-weight:600;min-width:0}input,select,button{font:inherit;padding:9px;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #8296a5;border-radius:7px}button{background:#142d43;color:white}button:disabled{opacity:.6}output{font-weight:800}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:8px;text-align:left;border-bottom:1px solid #dbe3e9}</style></body></html>
