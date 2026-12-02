@@ -4,7 +4,7 @@ on:
     - cron: '0 7 * * 1'
   workflow_dispatch:
   push:
-    paths: ['scripts/material-price-review.mjs', '.github/workflows/material-price-review.yml']
+    paths: ['scripts/material-price-review.mjs', 'scripts/material-price-proposals.mjs', '.github/workflows/material-price-review.yml']
 permissions:
   contents: read
 jobs:
@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node scripts/material-price-proposals.mjs --self-test
       - run: node scripts/material-price-review.mjs
       - uses: actions/upload-artifact@v4
         with:
