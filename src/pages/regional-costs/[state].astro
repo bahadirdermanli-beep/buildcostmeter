@@ -102,7 +102,7 @@ const schema = JSON.stringify({
 
         <h2>Site conditions to check in {place}</h2>
         <p>{guide.site}</p>
-        <p>{guide.scope}</p>
+        {guide.scope.split(/\n\s*\n/).map(paragraph => <p>{paragraph}</p>)}
         <p>Record three things during the walk: where the crew will work, where material will wait, and what has to remain usable. Identify the specific access route and who controls it. Review local weather exposure using the climate summary below, then confirm parcel conditions, flood mapping and permit or inspection questions with the appropriate local offices. An estimate can carry a conditional item for investigation while the decision is pending. This keeps the bid comparable and gives the owner a way to see which numbers could move.</p>
 
         <h2>Worked takeoff for {guide.project}</h2>
