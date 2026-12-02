@@ -86,7 +86,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 6,
+    "planningLow": 4,
+    "planningHigh": 9,
+    "planningSlug": "mortar-mix",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Type S; another source row has a different estimate."
   },
   {
     "id": "sand",
@@ -106,7 +114,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 40,
+    "planningLow": 25,
+    "planningHigh": 60,
+    "planningSlug": "gravel-crushed-stone",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Source says ton; assumes US short ton."
   },
   {
     "id": "stud",
@@ -116,7 +132,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 20.27,
+    "planningLow": 13.33,
+    "planningHigh": 30.93,
+    "planningSlug": "spruce-pine-fir",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "SPF nominal 2×4×8 ft = 5.333 board feet; grade unspecified."
   },
   {
     "id": "joist",
@@ -126,7 +150,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 96,
+    "planningLow": 64,
+    "planningHigh": 150,
+    "planningSlug": "douglas-fir",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Douglas fir nominal 2×10×12 ft = 20 board feet; grade unspecified."
   },
   {
     "id": "plywood",
@@ -172,7 +204,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 41.25,
+    "planningLow": 28.5,
+    "planningHigh": 61.5,
+    "planningSlug": "pressure-treated-lumber",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Nominal 5/4×6×12 ft = 7.5 board feet; grade unspecified."
   },
   {
     "id": "composite",
@@ -314,7 +354,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 35,
+    "planningLow": 20,
+    "planningHigh": 55,
+    "planningSlug": "interior-latex-paint",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": ""
   },
   {
     "id": "primer",
@@ -324,7 +372,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 25,
+    "planningLow": 15,
+    "planningHigh": 40,
+    "planningSlug": "primer-sealer",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": ""
   },
   {
     "id": "tile",
@@ -368,7 +424,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 18,
+    "planningLow": 12,
+    "planningHigh": 28,
+    "planningSlug": "thin-set-mortar",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": ""
   },
   {
     "id": "grout",
@@ -378,7 +442,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 15,
+    "planningLow": 8,
+    "planningHigh": 25,
+    "planningSlug": "grout",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Confirm grout formulation."
   },
   {
     "id": "laminate",
@@ -450,7 +522,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.5,
+    "planningLow": 0.25,
+    "planningHigh": 1,
+    "planningSlug": "lvp-underlayment",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "LVP underlayment only."
   },
   {
     "id": "shingle",
@@ -494,7 +574,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 3.5,
+    "planningLow": 2,
+    "planningHigh": 6,
+    "planningSlug": "vinyl-siding",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": ""
   },
   {
     "id": "gutter",
@@ -504,7 +592,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 4,
+    "planningLow": 2.5,
+    "planningHigh": 7,
+    "planningSlug": "gutters-aluminum",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": ""
   },
   {
     "id": "paver",
@@ -514,7 +610,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 4,
+    "planningLow": 2,
+    "planningHigh": 8,
+    "planningSlug": "pavers",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": ""
   },
   {
     "id": "polymeric",
@@ -554,7 +658,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 1.2,
+    "planningLow": 0.5,
+    "planningHigh": 3,
+    "planningSlug": "pvc-pipe-schedule-40",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Diameter unspecified."
   },
   {
     "id": "pex",
@@ -564,7 +676,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.75,
+    "planningLow": 0.4,
+    "planningHigh": 1.5,
+    "planningSlug": "pex-tubing",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Diameter unspecified."
   },
   {
     "id": "copper",
@@ -574,7 +694,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 4.5,
+    "planningLow": 2.5,
+    "planningHigh": 8,
+    "planningSlug": "copper-pipe",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": "Diameter and type unspecified."
   },
   {
     "id": "toilet",
@@ -604,7 +732,15 @@
     "price": null,
     "source": null,
     "observedAt": null,
-    "region": null
+    "region": null,
+    "planningPrice": 0.65,
+    "planningLow": 0.45,
+    "planningHigh": 1,
+    "planningSlug": "romex-wire-12-2",
+    "planningSource": "https://hammerio.com/construction-materials-pricing-dataset-2026-bls-rsmeans-downloadable-json/",
+    "planningVersion": "2026.09",
+    "planningRegion": "US national",
+    "planningNote": ""
   },
   {
     "id": "outlet",
