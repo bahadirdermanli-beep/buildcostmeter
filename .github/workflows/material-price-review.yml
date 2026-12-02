@@ -4,7 +4,7 @@ on:
     - cron: '0 7 * * 1'
   workflow_dispatch:
   push:
-    paths: ['scripts/material-price-review.mjs', 'scripts/material-price-proposals.mjs', '.github/workflows/material-price-review.yml']
+    paths: ['scripts/material-price-review.mjs', 'scripts/material-price-proposals.mjs', 'scripts/hammerio-price-import.mjs', '.github/workflows/material-price-review.yml']
 permissions:
   contents: read
 jobs:
@@ -29,6 +29,7 @@ jobs:
           fs.writeFileSync('hammerio-source-snapshot.json',JSON.stringify(data,null,2));
           console.log('Structured source captured; no prices overwritten');
           JS
+      - run: node scripts/hammerio-price-import.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,4 +37,5 @@ jobs:
           path: |
             material-price-review.json
             hammerio-source-snapshot.json
+            material-price-proposals.json
           retention-days: 90
