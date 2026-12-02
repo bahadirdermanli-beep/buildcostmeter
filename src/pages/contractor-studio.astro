@@ -38,7 +38,7 @@ function load(){for(const id of fields)field(id).value=active.values[id]??defaul
 picker.addEventListener('change',()=>{active=bids.find(b=>b.id===picker.value)||active;load();});
 el('new-bid').addEventListener('click',()=>{if(bids.length>=100)return;active=fresh();bids.push(active);load();});
 el('delete-bid').addEventListener('click',()=>{if(!confirm('Delete this saved bid?'))return;bids=bids.filter(b=>b!==active);if(!bids.length)bids.push(fresh());active=bids[0];load();});
-document.querySelector('main')!.addEventListener('input',()=>{refresh();choices();});
+document.querySelector('main')!.addEventListener('input',e=>{if(e.target===picker)return;refresh();if(e.target===field('bid-name'))choices();});
 document.querySelector('main')!.addEventListener('click',e=>{const t=e.target as HTMLElement;if(t.closest('#quotes,#purchases,#add-quote,#add-purchase,#import-project'))refresh();});
 function report(){const root=el('bid-report');root.replaceChildren();const add=(tag:string,value:string)=>{const n=document.createElement(tag);n.textContent=value;root.append(n);};add('h1','BuildCostMeter | Client proposal');add('h2',field('bid-name').value);add('p','Prepared for: '+field('client').value);add('p','Reference: '+field('reference').value+' · '+new Date().toLocaleDateString('en-US'));add('h2','Proposed price before tax: '+el('bid').textContent);add('h2','Payment schedule');for(const [label,id] of [['Deposit','deposit-total'],['Progress','progress-total'],['Completion','completion-total']])add('p',label+': '+el(id).textContent);add('p','Preliminary proposal only. Confirm scope, taxes, exclusions and contract terms separately.');add('p','buildcostmeter.com/contractor-studio/');}
 window.addEventListener('beforeprint',report);
