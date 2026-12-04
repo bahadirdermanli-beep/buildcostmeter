@@ -10,7 +10,7 @@ const page=await browser.newPage({viewport:{width,height:900}});
 await page.goto(base+'/');
 const menu=page.locator('.bcm-toggle');
 const nav=page.locator('#bcm-nav');
-assert.equal(await nav.locator('a').count(),13,'All navigation links retained');
+assert.equal(await nav.locator('a').count(),14,'All navigation links retained');
 if(width<=900){
  assert.equal(await menu.isVisible(),true);
  assert.equal(await nav.isVisible(),false);
@@ -34,6 +34,13 @@ if(width<=900){
  assert.equal(await menu.getAttribute('aria-expanded'),'false');
  assert.equal(await nav.isVisible(),false);
 }
+await page.goto(base+'/embed-calculators/');
+await page.locator('#tool-search').fill('gravel');
+assert.ok(await page.locator('details[data-tool]:visible').count()>0);
+assert.ok(await page.locator('details[data-tool]:visible').count()<101);
+await page.locator('details[data-tool]:visible summary').first().click();
+await page.locator('details[data-tool]:visible button[data-preview]').first().click();
+assert.match(await page.locator('.preview iframe').getAttribute('src'),/\?embed=1$/);
 for(const path of paths){
 const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
 const res=await page.goto(base+path);assert.ok(res?.ok(),path);assert.ok(await page.locator('h1').count(),path);
