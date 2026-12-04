@@ -1,0 +1,48 @@
+name: IndexNow
+on:
+  workflow_run:
+    workflows: ["Quality checks"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Identify previous successful notification
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty')
+          echo "sha=$previous" >> "$GITHUB_OUTPUT"
+      - name: Build current pages
+        run: npm ci && npm run build
+      - name: Build previous pages
+        if: steps.baseline.outputs.sha != ''
+        env:
+          BASELINE: ${{ steps.baseline.outputs.sha }}
+        run: |
+          git worktree add --detach /tmp/bcm-previous "$BASELINE"
+          cd /tmp/bcm-previous
+          npm ci
+          npm run build
+      - name: Verify published key and notify changed URLs
+        env:
+          INDEXNOW_KEY: b8e3c7a4f29146d5a9c083ef672bd140
+          BASELINE: ${{ steps.baseline.outputs.sha }}
+        run: node scripts/indexnow.mjs
