@@ -66,7 +66,7 @@ jobs:
                               print('\n'.join('    '+line for line in raw[:10000].splitlines()),file=out)
                               print('    ~~~',file=out)
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-${{ matrix.device }}
