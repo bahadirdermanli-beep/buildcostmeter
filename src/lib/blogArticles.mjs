@@ -193,3 +193,5 @@ export const articles=[
 ];
 
 articles.push(["construction-material-cost-estimating","How to Estimate Construction Material Costs: A Complete Guide","Project Estimators","/project-studio/","Calculate material quantities, compare local supplier quotes, account for package rounding and build an itemized construction budget.","Nine flooring cartons at $72, six underlayment rolls at $24, 60 feet of trim at $2.50 and $85 delivery total $1,027 before tax.","Confirm product specifications, local quotes, delivery terms and applicable taxes before purchasing."]);
+
+articles.push(["construction-material-waste-allowance","Construction Material Waste Allowance: How to Calculate and Budget Extra Materials","Project Estimators","/project-studio/","Calculate waste from measured quantities, installation layout and supplier package sizes instead of applying one percentage to every material.","A 240 sq ft floor with an illustrative 8% allowance needs 259.2 sq ft. At 20 sq ft per carton, buy 13 cartons covering 260 sq ft.","Confirm layout, manufacturer instructions, return policies and actual supplier prices before ordering."]);
