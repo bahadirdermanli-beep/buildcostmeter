@@ -608,3 +608,32 @@ details["construction-labor-cost-estimating"] = [
   "FAQ: Is labor contingency separate from material waste?",
   "Yes. Material waste affects purchase quantities, while a contingency addresses uncertain project costs. Include known labor and material expenses in the baseline and avoid counting them again in a reserve."
 ];
+
+details["construction-equipment-rental-costs"] = [
+  "Define the equipment requirement",
+  "Start with the work that needs to be completed, the site conditions and the equipment specified by the contractor. Separate equipment already included in a labor quote from equipment that must be rented independently. Ask a qualified supplier or contractor to confirm suitability, capacity and operator requirements. Record the expected start and finish dates and any restrictions on access. A low rental rate does not make unsuitable equipment a good choice.",
+  "Compare rental periods",
+  "Request comparable daily, weekly and longer-period quotations. A hypothetical daily rate of $120 for three days produces a $360 rental subtotal. If a weekly quotation is $450, the daily option costs less for three days, but four daily charges would total $480. Confirm how the supplier defines a rental day, whether weekends count and whether usage-hour limits apply. These example prices illustrate arithmetic rather than actual market rates.",
+  "Include transportation and collection",
+  "Ask whether delivery and pickup are included. For the three-day example, adding $90 for transport and $50 for consumables produces a $500 subtotal before applicable taxes. Compare this amount with an alternative delivered quote rather than comparing daily rates alone. Verify who is responsible for loading and unloading, and confirm that the delivery location can accommodate the supplier's vehicle.",
+  "Account for operating expenses",
+  "Depending on the equipment and contract, operating expenses may include fuel, electricity, consumables or separately quoted operator services. Obtain product-specific information and actual local prices. Do not assume a universal fuel consumption rate. Identify which expenses are included in the rental price and which are billed separately. If an operator is included in a contractor's quotation, avoid adding the same labor expense again.",
+  "Review deposits and protection terms",
+  "A refundable deposit affects the cash needed at the beginning of the rental but is not necessarily a final project expense. Record it separately from nonrefundable charges. Ask about damage protection, exclusions, cleaning fees and return conditions. Confirm insurance responsibilities and any applicable requirements with the supplier. Do not treat optional protection as a guarantee that every loss will be covered.",
+  "Plan for schedule uncertainty",
+  "A delayed installation can extend the rental period. Compare a baseline schedule with an alternative that includes an additional day or other plausible delay. At an illustrative $120 daily rate, one extra billed day increases the rental subtotal by $120 if other terms remain unchanged. Ask about extensions and cancellation policies before booking. Keep confirmed costs in the baseline and uncertain costs in a separately documented reserve.",
+  "Compare rental with contractor-provided equipment",
+  "A contractor may include equipment in a fixed-price quotation. Compare the full scope with the cost of arranging a separate rental, including transport, labor and responsibilities. A lower standalone rental price may exclude necessary services. Confirm who is responsible for equipment selection, safe operation and returning the equipment. For specialized or regulated work, use appropriately qualified professionals.",
+  "Allocate shared equipment costs",
+  "If equipment serves several rooms or trades, record the total rental expense once. For room-level reporting, allocate the expense using a documented method such as actual usage hours. For example, a $500 shared cost allocated across six and four hours becomes $300 and $200. The allocations must still total $500. Retain the original invoice for reconciliation.",
+  "Build a complete project budget",
+  "Record the equipment description, rental duration, quoted rate, delivery, pickup, consumables, taxes and exclusions in your estimate. Transfer confirmed subtotals to Project Studio alongside materials and labor. Review regional cost information as context, but obtain current local supplier quotes for purchase decisions. Update the estimate when the schedule or equipment selection changes. Keep a dated record of each quotation.",
+  "Review before booking",
+  "Confirm availability, rental period, payment terms, return location and responsibilities. Ask the supplier to explain inspection and reporting procedures. Verify that the equipment is suitable for the planned work and that qualified operators are available where required. A budgeting calculator cannot determine safe operating procedures or replace professional assessment. Resolve important uncertainties before committing to the rental.",
+  "FAQ: Is weekly rental always cheaper?",
+  "No. Compare the total charges for your actual rental period, including usage limits, transportation and other fees.",
+  "FAQ: Should a refundable deposit be included in project cost?",
+  "Track it separately as a cash requirement. Include any confirmed nonrefundable portion in the project expense.",
+  "FAQ: How do I avoid double counting equipment?",
+  "Check contractor quotations for included equipment and record each shared rental charge only once in the project budget."
+];
