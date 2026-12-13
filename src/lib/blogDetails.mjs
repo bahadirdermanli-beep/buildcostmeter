@@ -644,3 +644,30 @@ details["5x8-bathroom-remodel-cost"] = ["Measure wall and floor separately","The
 details["100-foot-gravel-driveway-cost"] = ["Compare driveway widths","At the same 4-inch depth, a 10 ft wide driveway needs 12.35 cubic yards before allowance; a 12 ft width needs 14.81. Calculate each layer separately rather than treating all aggregate as one product.","Example delivered cost","Using 16.30 cubic yards and a hypothetical $45 per cubic yard gives $733.50. Add $180 delivery and $600 quoted preparation and spreading for $1,513.50 before tax. If sold by weight, use supplier-specific bulk density instead.","Is four inches sufficient?","Not necessarily. Subgrade, traffic, drainage and aggregate specifications determine the required layer design. Ask a qualified local contractor for the appropriate section."];
 details["1500-sq-ft-metal-roof-cost"] = ["Footprint is not roof area","If 1,500 sq ft is horizontal footprint instead, a uniform 6:12 slope gives about 1,677 sq ft of roof surface before waste. Include overhangs and measure different slopes separately.","Example installation budget","At hypothetical $5 per purchased sq ft, panels cost $8,250. Labor at $4 per installed sq ft adds $6,000; $1,500 in quoted extras gives $15,750 before tax. These rates are inputs, not current market averages.","Compare metal systems","Standing seam and exposed-fastener systems differ in effective panel coverage, accessories and installation requirements. Compare equivalent scopes and warranties, including tear-off and disposal."];
 details["1000-sq-ft-blown-in-insulation-cost"] = ["Coverage changes with target R-value","At hypothetical chart coverage of 25, 30 or 40 sq ft per bag, the required counts are 40, 34 or 25 bags respectively. These are mathematical scenarios, not product specifications.","Example material and labor budget","At an illustrative $40 per bag, 34 bags cost $1,360. Add $150 equipment and $700 quoted labor for $2,210 before tax. Confirm whether the supplier includes equipment rental or delivery.","Check existing insulation","Do not assume the existing layer provides its original rated performance. Have moisture, air leakage, ventilation and required clearances assessed before installation."];
+
+details["12x16-deck-cost"] = [
+  "Measure the deck surface",
+  "Multiply 12 feet by 16 feet to obtain 192 square feet. This is the reference surface area, not the total quantity of every component. Stairs, railings and framing require separate measurements. Confirm the finished dimensions and board layout before ordering.",
+  "Estimate decking purchases",
+  "For a hypothetical 10% cutting allowance, multiply 192 by 1.10 to obtain 211.2 square feet. Convert this quantity to boards using the selected product's effective installed coverage and available lengths. Round purchases to whole boards. A diagonal layout or complex perimeter may require a different allowance.",
+  "Compare surface material prices",
+  "At an illustrative $5 per square foot of purchased coverage, 211.2 square feet costs $1,056 before rounding, tax and delivery. At $8, the same coverage costs $1,689.60. These are arithmetic examples, not current supplier prices. Compare products using equivalent coverage and included accessories.",
+  "Separate framing and foundations",
+  "The deck surface calculation does not establish joist sizes, beam spans, footing dimensions or connection requirements. Obtain a design appropriate to the site and local requirements from a qualified professional. Request an itemized framing and foundation quotation based on that design. Do not infer structural quantities from surface area alone.",
+  "Include installation labor",
+  "Ask contractors to specify whether labor includes foundations, framing, surface installation, stairs, railings and cleanup. A hypothetical surface-only labor rate of $4 per installed square foot gives $768. Do not treat this as the total installation price for a complete deck.",
+  "Account for railings and stairs",
+  "A rectangular 12 by 16 foot deck has a perimeter of 56 feet. Actual railing length depends on the layout, openings and applicable requirements. Stairs require separate design and pricing. Ask for quotations based on the approved configuration rather than assuming the entire perimeter needs identical components.",
+  "Create an itemized budget",
+  "An illustrative budget could include $1,056 for surface material, $2,400 for quoted framing and foundations, $1,200 for railing and stairs, $2,000 for labor, and $350 for fees and delivery. The subtotal is $7,006. A hypothetical 10% reserve adds $700.60, giving $7,706.60 before any excluded taxes. Replace every assumption with actual quotes and confirm that labor is not already included in another line.",
+  "Compare long-term ownership costs",
+  "Wood and composite products can have different purchase prices, maintenance requirements and warranties. Compare the specific products over the same planning period. Include only maintenance activities appropriate to the chosen material. Avoid treating a generic lifespan or maintenance estimate as a guarantee.",
+  "Review before ordering",
+  "Verify dimensions, material coverage, delivery access, approved structural details and contractor scope. Use the deck material cost calculator for surface estimates and Project Studio to combine separate quotations. Confirm local permit and inspection requirements before work begins.",
+  "FAQ: How large is a 12x16 deck?",
+  "The rectangular surface is 192 square feet.",
+  "FAQ: Is the surface material estimate the complete deck cost?",
+  "No. Foundations, framing, stairs, railings, labor, permits and other charges may be separate.",
+  "FAQ: Are the example prices current market quotes?",
+  "No. They are illustrative assumptions intended to demonstrate the calculation method. Obtain local supplier and contractor quotations."
+];
