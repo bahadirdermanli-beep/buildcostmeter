@@ -671,3 +671,30 @@ details["12x16-deck-cost"] = [
   "FAQ: Are the example prices current market quotes?",
   "No. They are illustrative assumptions intended to demonstrate the calculation method. Obtain local supplier and contractor quotations."
 ];
+
+details["20x20-concrete-patio-cost"] = [
+  "Measure the patio footprint",
+  "A rectangular patio measuring 20 feet by 20 feet covers 400 square feet. Measure the actual planned edges and separate any steps, thickened sections or irregular extensions. The reference area is useful for comparing installation quotations, but concrete volume also depends on the specified thickness. Do not assume the example thickness is suitable for every site.",
+  "Calculate concrete volume",
+  "For an illustrative four-inch slab, convert thickness to feet by dividing four by twelve. Multiply 400 by 4/12 to obtain 133.33 cubic feet. Divide by 27 to obtain approximately 4.94 cubic yards. At six inches, the same footprint requires approximately 7.41 cubic yards. These are geometric examples, not structural design recommendations.",
+  "Allow for ordering differences",
+  "A hypothetical 10% allowance on the four-inch example gives 5.43 cubic yards before supplier rounding. Ask the supplier about order increments and minimum quantities. Confirm whether the measured volume includes any separately specified thickened edges. Avoid adding the same allowance twice when transferring quantities between calculators and quotations.",
+  "Compare delivered concrete prices",
+  "At an illustrative $160 per cubic yard, 5.43 cubic yards costs about $869 before delivery and other charges. A hypothetical $120 delivery charge brings the subtotal to about $989. Actual prices vary with supplier, mix specification, location and order terms. Request current quotations rather than treating the example as a market average.",
+  "Account for base and preparation",
+  "Excavation, removal of existing surfaces, grading and base material can be significant costs. Obtain a site-specific specification and itemized quotations. Measure base layers independently using their specified dimensions and supplier conversion factors. Confirm whether quoted quantities refer to loose or compacted material. Drainage and soil conditions require appropriate professional assessment.",
+  "Separate labor and finishing",
+  "Ask whether the contractor includes formwork, placement, finishing, cleanup and other specified work. A decorative finish may have a different price from a basic finish. Compare quotations with equivalent scope and confirm which party supplies concrete and equipment. Do not add separately estimated labor when it is already included in a fixed-price quotation.",
+  "Build an itemized example budget",
+  "Suppose a hypothetical quotation includes $990 for concrete and delivery, $750 for preparation and base, $450 for separately specified materials, $1,800 for installation labor and $200 for other confirmed charges. The subtotal is $4,190. A hypothetical 10% contingency adds $419, producing $4,609 before excluded taxes. The resulting budget is about $11.52 per reference square foot. Replace these illustrative figures with actual quotes.",
+  "Check access and scheduling",
+  "Confirm truck access, unloading arrangements, scheduling restrictions and any separately quoted equipment. Ask the contractor and supplier to coordinate delivery with the installation plan. Unexpected access limitations can change costs. Document known expenses in the baseline and uncertain costs in a separate reserve.",
+  "Compare alternative quotations",
+  "Use the same 400 square foot footprint and specified assembly for each quote. Record inclusions, exclusions, payment terms and quote dates. A lower headline price may omit excavation or finishing. Use Project Studio to combine confirmed line items and the concrete slab calculator to check arithmetic.",
+  "FAQ: How many cubic yards are needed?",
+  "At four inches, the geometric volume is approximately 4.94 cubic yards before allowance. Actual ordering depends on the specified design and supplier increments.",
+  "FAQ: Is concrete volume the total patio cost?",
+  "No. Preparation, base, labor, delivery, finishing and other specified work may be separate.",
+  "FAQ: Are these prices local estimates?",
+  "No. All example prices are hypothetical. Obtain current local quotations and confirm technical requirements before ordering."
+];
