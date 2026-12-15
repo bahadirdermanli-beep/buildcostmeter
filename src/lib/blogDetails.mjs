@@ -698,3 +698,30 @@ details["20x20-concrete-patio-cost"] = [
   "FAQ: Are these prices local estimates?",
   "No. All example prices are hypothetical. Obtain current local quotations and confirm technical requirements before ordering."
 ];
+
+details["500-sq-ft-flooring-cost"] = [
+  "Measure the installed area",
+  "Measure each room separately and add the areas that will receive the same flooring. A 500 square foot project may include several rooms, closets and transitions. Confirm whether the contractor includes these spaces in the quoted area. Keep separate measurements for rooms using different products.",
+  "Calculate purchase coverage",
+  "A hypothetical 10% allowance increases 500 square feet to 550 square feet. If the selected carton covers 23 square feet, divide 550 by 23 and round up to 24 cartons. Actual purchased coverage is 552 square feet. Confirm effective coverage on the product label and adjust the allowance for layout and manufacturer guidance.",
+  "Estimate material costs",
+  "At an illustrative $3.50 per square foot of purchased coverage, 552 square feet costs $1,932 before taxes and delivery. Compare carton prices using the actual coverage rather than the number of pieces. These prices are hypothetical examples, not current market quotations.",
+  "Estimate installation labor",
+  "If a contractor quotes an illustrative $2.75 per installed square foot, 500 square feet produces a $1,375 installation subtotal. Confirm whether the quotation includes cutting, transitions and cleanup. Do not apply the installation rate to purchased coverage unless the contractor explicitly uses that measurement.",
+  "Include substrate preparation",
+  "Existing flooring removal, moisture assessment and substrate preparation may require separate quotations. Ask the installer to assess the actual conditions and confirm the requirements of the selected flooring system. Avoid assuming that underlayment or leveling is included in every installation quote.",
+  "Account for accessories",
+  "Measure transition strips and baseboards separately. Determine whether underlayment is required or already integrated into the selected product. Ask for itemized prices for compatible accessories and any separately specified adhesives. Follow the manufacturer's installation requirements.",
+  "Build a complete budget",
+  "An illustrative estimate includes $1,932 in flooring, $1,375 in installation labor, $400 in preparation, $180 in accessories and $90 in delivery. The subtotal is $3,977. A hypothetical 10% reserve adds $397.70, producing $4,374.70 before excluded taxes. Replace all assumptions with actual quotes and avoid counting included services twice.",
+  "Compare flooring alternatives",
+  "Compare products using equivalent installed areas, actual carton coverage and complete installation scope. A lower material price may not produce a lower total if preparation or accessories differ. Review product-specific maintenance requirements and warranty terms rather than assuming all flooring types perform identically.",
+  "Review before ordering",
+  "Confirm quantities, product batch availability, delivery arrangements and installation requirements. Use the flooring cost calculator for arithmetic and Project Studio to combine quotations. Record quote dates, exclusions and applicable taxes. Obtain professional assessment when substrate or moisture conditions are uncertain.",
+  "FAQ: How much flooring should I buy?",
+  "With an illustrative 10% allowance, plan for 550 square feet before carton rounding. The actual allowance depends on the layout and product.",
+  "FAQ: Is installation included in material prices?",
+  "Not necessarily. Request separate or clearly itemized quotations so that material and labor are not counted twice.",
+  "FAQ: What is the cost per installed square foot?",
+  "Divide the complete agreed budget by the installed area. The illustrative $4,374.70 budget divided by 500 equals about $8.75 per square foot, including the example reserve."
+];
