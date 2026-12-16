@@ -725,3 +725,30 @@ details["500-sq-ft-flooring-cost"] = [
   "FAQ: What is the cost per installed square foot?",
   "Divide the complete agreed budget by the installed area. The illustrative $4,374.70 budget divided by 500 equals about $8.75 per square foot, including the example reserve."
 ];
+
+details["10x12-shed-construction-cost"] = [
+  "Measure the footprint",
+  "A 10 by 12 foot shed occupies 120 square feet. Its rectangular perimeter is 44 feet. These measurements provide a starting point for comparing quotes, but do not determine structural member sizes or roof area. Record door openings, wall heights and roof geometry separately.",
+  "Plan the foundation budget",
+  "Ask a qualified professional to specify the foundation appropriate to soil, drainage, frost and intended use. Request separate prices for site preparation and the specified foundation. Do not assume a generic slab or block arrangement is appropriate for every location.",
+  "Estimate wall coverage",
+  "For an illustrative eight-foot rectangular wall height, gross wall area is 44 times 8, or 352 square feet, excluding gables. Subtract measured openings when appropriate for the selected cladding system, then account for cuts and package rounding. Structural framing requires its own approved design.",
+  "Calculate roofing purchases",
+  "Use the actual sloped roof dimensions, including specified overhangs. The 120 square foot footprint is not the roof surface area. Convert the measured roof area into product quantities using effective coverage and manufacturer instructions. Include separately quoted flashing and underlayment.",
+  "Compare material quotations",
+  "Request itemized prices for framing, sheathing, cladding, roofing, doors and compatible hardware. Record product specifications and quantities so competing quotations can be compared on equal terms. Confirm whether fasteners and delivery are included. Replace hypothetical prices with current supplier quotes.",
+  "Include labor and equipment",
+  "Ask whether installation quotes cover preparation, foundation, assembly, roofing and cleanup. Separate equipment rental and transport only when they are not already included. A fixed-price installation quote should not be combined with duplicate hourly labor estimates.",
+  "Build an example budget",
+  "Suppose illustrative quotes include $700 for foundation and preparation, $1,300 for framing and sheathing, $650 for roofing and siding, $450 for doors and hardware, $1,200 for labor and $200 for delivery and fees. The subtotal is $4,500. A hypothetical 10% reserve adds $450, giving $4,950 before excluded taxes. This is an arithmetic example, not a market price.",
+  "Compare kits and custom construction",
+  "A kit may include selected components but exclude foundation, roofing accessories or installation. Compare the complete delivered and installed scope with a custom construction quote. Check warranty terms, assembly requirements and any site-specific design limitations.",
+  "Review permits and exclusions",
+  "Confirm zoning, setbacks, permit requirements and any applicable utility or fire restrictions with local authorities. Electrical work and other services should be separately specified and quoted where required. Use Project Studio to record confirmed expenses and distinguish them from uncertain allowances.",
+  "FAQ: How large is a 10x12 shed?",
+  "Its rectangular footprint is 120 square feet.",
+  "FAQ: Does floor area determine material quantities?",
+  "No. Wall heights, roof geometry, openings, specified assemblies and effective product coverage all affect quantities.",
+  "FAQ: Is $4,950 a current market estimate?",
+  "No. It is a hypothetical itemized budget demonstrating the calculation method. Obtain local quotes and an appropriate design before ordering."
+];
