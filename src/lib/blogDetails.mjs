@@ -752,3 +752,30 @@ details["10x12-shed-construction-cost"] = [
   "FAQ: Is $4,950 a current market estimate?",
   "No. It is a hypothetical itemized budget demonstrating the calculation method. Obtain local quotes and an appropriate design before ordering."
 ];
+
+details["12x12-room-painting-cost"] = [
+  "Measure the walls, not just the floor",
+  "A 12 by 12 foot room has a floor area of 144 square feet and a perimeter of 48 feet. With an 8-foot ceiling, four walls have a combined gross area of 384 square feet. A 3 by 7 foot door and a 3.5 by 4 foot window account for 35 square feet, leaving 349 square feet of wall surface. Measure actual openings and record any alcoves or unusual wall heights separately.",
+  "Calculate paint for two coats",
+  "Multiply the 349 square feet of net wall area by the planned two finish coats to get 698 square feet of coverage. If the selected paint is rated for 350 square feet per gallon on the relevant surface, 698 divided by 350 is approximately 1.99 gallons. With an illustrative 10% allowance, the requirement becomes 2.19 gallons. If only one-gallon containers are available, round up to three gallons; check smaller container options and actual coverage before buying.",
+  "Estimate primer separately",
+  "Primer requirements depend on the existing coating, repairs and the paint system specified by the manufacturer. If the entire 349 square feet requires one primer coat at an assumed 350 square feet per gallon, a 10% allowance yields approximately 1.10 gallons. Do not automatically add a full primer coat if the specified system only calls for spot priming. Keep primer and finish paint quantities separate.",
+  "Add ceilings, trim and doors only when included",
+  "The flat ceiling measures 144 square feet. Two coats would require 288 square feet of coverage, before any allowance. Measure baseboards and other trim in linear feet and record their widths if estimating paint consumption by area. Price door faces, frames and trim separately because their products and preparation requirements may differ from walls.",
+  "Build a materials budget",
+  "For an illustrative wall-only scope, suppose three gallons of finish paint cost $38 each, two gallons of primer cost $24 each, and patching supplies, masking materials and protective coverings cost $45. The material subtotal is $114 + $48 + $45 = $207. These input prices are hypothetical, not supplier quotes or national averages.",
+  "Compare labor quotations by scope",
+  "Request a price that states whether furniture protection, minor patching, sanding, primer, two finish coats, cleanup and disposal are included. Example labor of $360 combined with the $207 material subtotal gives $567 before reserve and excluded taxes. If a contractor's fixed price already includes materials, do not add a separate material subtotal to it.",
+  "Allow for uncertainty without double counting",
+  "An illustrative 10% budget reserve on $567 is $56.70, giving $623.70 before excluded taxes. The paint quantity allowance covers extra material consumption; the budget reserve covers uncertain project costs. Keep them visible as separate items and avoid adding a reserve again if a quoted amount already includes the same risk.",
+  "Compare DIY and professional painting",
+  "A DIY materials estimate may omit the value of your time, tools you do not own and extra preparation. Compare a complete DIY shopping list with an itemized professional quote for the same surfaces and coat count. A low quote that covers walls only is not equivalent to a quote including ceiling, doors and trim.",
+  "Adjust the calculation for your room",
+  "For a taller room, multiply the measured perimeter by the actual height, then subtract the relevant openings. If more than one color is planned, estimate each color separately before rounding to package sizes. Use the linked free paint cost calculator to test your own coverage, material prices and labor inputs, and use Project Studio to record quotes and exclusions.",
+  "FAQ: How much paint do I need for a 12x12 room?",
+  "In this example, two wall coats require about 2.19 gallons including the hypothetical allowance, so three one-gallon containers would cover the calculated purchase quantity. Actual coverage and the selected paint system determine what to buy.",
+  "FAQ: Is the ceiling included in the example?",
+  "No. The example budget covers walls only; measure and quote ceiling and trim separately.",
+  "FAQ: Is $623.70 the actual cost to paint a 12x12 room?",
+  "No. It is an illustrative arithmetic example. Replace all unit prices, labor and allowances with current local quotations and the actual scope of work."
+];
