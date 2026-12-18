@@ -779,3 +779,30 @@ details["12x12-room-painting-cost"] = [
   "FAQ: Is $623.70 the actual cost to paint a 12x12 room?",
   "No. It is an illustrative arithmetic example. Replace all unit prices, labor and allowances with current local quotations and the actual scope of work."
 ];
+
+details["200-linear-foot-fence-cost"] = [
+  "Measure the complete fence layout",
+  "Draw each proposed run on a site plan and measure its length separately. A total of 200 linear feet describes the combined fence length, not the area of the yard. Record corners, changes in slope, termination points, existing structures and gate locations. A single straight fence and a four-sided enclosure can have the same total length but different post quantities.",
+  "Subtract gate openings before estimating panels",
+  "For this illustrative layout, assume one straight 200-foot run with a 4-foot gate placed 100 feet from one end, leaving runs of 100 and 96 feet. The total fence-only length is 196 feet. At a hypothetical maximum 8-foot section length, round each run separately: 13 sections for 100 feet and 12 for 96 feet, or 25 sections in total. The layout may require shorter sections or compatible custom components.",
+  "Count posts from the layout",
+  "In this simplified straight-line example, a 13-section run has 14 post locations and a 12-section run has 13. Together they have 27 distinct locations, including the two gate-side locations. Corner designs, shared posts, gate hardware and particular fence systems can change the actual quantities. Follow the selected manufacturer's layout and obtain an appropriate design rather than treating this arithmetic as an installation specification.",
+  "Compare fence material options",
+  "Wood, vinyl, metal and composite systems have different components and maintenance needs. Compare quotes with the same fence height, length, gate count, finish and installation scope. A panel price alone does not represent the completed cost if posts, hardware, finish, delivery or installation are excluded. Ask suppliers whether their quoted section length is nominal or effective installed coverage.",
+  "Price materials with an itemized example",
+  "Suppose a supplier quotes 25 fence sections at $95 each, 27 compatible posts at $32 each, one gate kit at $240, and $320 for specified installation consumables and hardware. The material subtotal is $2,375 + $864 + $240 + $320 = $3,799. These are hypothetical input prices for demonstrating the calculation, not current market prices or a recommended system.",
+  "Include labor, preparation and delivery",
+  "Assume separate example quotes of $2,600 for installation, $300 for site preparation and $180 for delivery. Together with the $3,799 material subtotal, the project subtotal is $6,879 before excluded taxes. Confirm whether clearing, removal of an old fence, disposal, access constraints and ground conditions are included before accepting an installation quote.",
+  "Calculate a budget reserve and cost per linear foot",
+  "An illustrative 10% reserve adds $687.90 to the $6,879 subtotal, producing a planning budget of $7,566.90. Dividing the subtotal by the full 200-foot project length gives $34.395, or approximately $34.40 per linear foot. Including the reserve gives approximately $37.83 per linear foot. Use the same convention for every competing quote and keep excluded taxes visible.",
+  "Understand why gate and corner counts matter",
+  "A gate adds a separately specified opening and hardware rather than another standard fence panel. Additional corners split the length into independent runs and can increase the number of locations or specialized components. If you change the plan from a straight fence to an enclosure, recalculate each run individually instead of reusing the example panel and post counts.",
+  "Check boundaries and project requirements",
+  "Before ordering, confirm the proposed boundary, any applicable easements, utility locations and local requirements with the appropriate professionals and authorities. Ask installers to identify their responsibility for these checks and any additional costs in writing. Record the quantities and verified quotations in the free fence cost calculator and Project Studio.",
+  "FAQ: How many 8-foot sections fit in 200 feet?",
+  "With no gate and one straight run, 200 divided by 8 equals 25 sections. Gate openings and multiple runs can change the number of sections and their lengths. Calculate from the actual layout.",
+  "FAQ: Do I need 25 or 27 posts?",
+  "Neither figure is universal. The worked example has 25 fence sections across two independent runs separated by one gate, producing 27 post locations. Use the selected system and site layout to determine actual component counts.",
+  "FAQ: Is $7,566.90 a typical current fence price?",
+  "No. It is a hypothetical complete-budget example using stated unit prices, installation costs and an illustrative reserve. Request current local quotations for your chosen material and project."
+];
