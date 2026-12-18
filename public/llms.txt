@@ -1,0 +1,25 @@
+# BuildCostMeter
+
+> Free construction and renovation calculators for homeowners and contractors, covering material quantities, project budgets and US regional cost estimates. No sign-up or subscription is required for the calculator library.
+
+Estimates are for planning, not structural design or binding quotes. Verify product specifications, local prices and supplier quotes before purchasing.
+
+## Core resources
+- [Calculator directory](https://buildcostmeter.com/): Browse calculators by project and material.
+- [About](https://buildcostmeter.com/about/): Platform information.
+- [Material costs](https://buildcostmeter.com/material-costs/): Material cost reference.
+- [Regional costs](https://buildcostmeter.com/regional-costs/): US regional estimates.
+- [Project Studio](https://buildcostmeter.com/project-studio/): Project planning tools.
+- [Blog](https://buildcostmeter.com/blog/): Practical estimating guides.
+
+## Example calculators
+- [Drywall](https://buildcostmeter.com/drywall-calculator/)
+- [Concrete slab cost](https://buildcostmeter.com/tools/concrete-slab-cost-calculator/)
+- [Tile](https://buildcostmeter.com/tools/tile-calculator/)
+- [Roofing cost](https://buildcostmeter.com/exterior/roofing-cost-calculator/)
+- [Fence cost](https://buildcostmeter.com/garden/fence-cost-calculator/)
+- [Home construction](https://buildcostmeter.com/projects/home-construction-calculator/)
+
+## Optional
+- [XML sitemap](https://buildcostmeter.com/sitemap.xml): Full URL inventory.
+- [Contact](https://buildcostmeter.com/contact/)
