@@ -26,7 +26,7 @@ jobs:
       - run: npm run build
       - name: Audit SEO metadata and structured data
         run: node scripts/seo-audit.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: seo-audit
           path: seo-audit.json
@@ -70,14 +70,14 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs"; const r=JSON.parse(fs.readFileSync("lighthouse.json","utf8")); for(const c of ["best-practices","performance"]){for(const ref of r.categories[c].auditRefs){const a=r.audits[ref.id]; if(a && a.score!==null && a.score<1) console.log(JSON.stringify({id:a.id,score:a.score,title:a.title,display:a.displayValue,details:a.details?.items?.slice(0,8)}));}}'
       - name: Upload security audit
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dependency-audit
           path: audit.json
       - name: Enforce zero known dependency vulnerabilities
         if: always()
         run: npm audit --audit-level=low
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: lighthouse-report
           path: lighthouse*.json
