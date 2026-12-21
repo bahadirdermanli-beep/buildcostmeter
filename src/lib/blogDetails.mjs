@@ -828,3 +828,25 @@ details["40-sq-ft-kitchen-countertop-cost"] = [
   "FAQ: How do I avoid double-counting labor?",
   "Check the written scope of the material and installation quotations. If fabrication, fitting and a standard sink cutout are already included in a bundled price, remove those duplicate lines from the separate cost estimate. Use the same installed area and exclusions for each comparison."
 ];
+
+
+details["window-replacement-budget-by-size"] = [
+  "Measure each opening before comparing bids",
+  "A window budget starts with a consistent list of openings, not a generic cost per window. Record each unit's width and height, room, floor, operating style and whether the existing frame is staying. A replacement insert that fits an existing frame can involve a different scope from removing the frame and repairing surrounding finishes. Do not assume that two openings with similar glass dimensions require the same work. Note access constraints, trim condition and any known water damage for the estimator to inspect.",
+  "Separate product price from installation scope",
+  "Ask each supplier to identify the window type, frame material, glazing specification, operation, finish, hardware and included warranty. Then itemize removal, disposal, flashing or sealing, interior trim, exterior trim, access equipment and finish repairs. A low product-only quote may omit labor and preparation that another quote includes. Ask whether taxes, delivery and inspection or permit costs are included where applicable. Keep assumptions written beside each figure so the comparison remains meaningful.",
+  "Build an illustrative itemized example",
+  "Consider a hypothetical project with six openings. Assume a material allowance of $650 per window, $300 installation labor per opening, a $450 project setup and protection allowance, and $500 for trim and finish work. The arithmetic is six times $650, or $3,900 for materials; six times $300, or $1,800 for installation; then $450 plus $500. The example subtotal is $6,650. These figures are invented inputs for explaining a worksheet, not current market prices or a quote. Replace them with written local offers and the chosen product specification.",
+  "Show uncertainty without hiding exclusions",
+  "If a planner sets an illustrative 10% reserve on the $6,650 subtotal, the reserve is $665 and the preliminary planning total becomes $7,315 before any excluded charges. Keep that reserve separate from the contractor's price. It is not a guaranteed allowance and does not confirm that hidden damage, structural repairs or code-related work will be covered. Ask contractors to state how unforeseen conditions are documented and approved before extra work begins.",
+  "Compare bids on a shared schedule",
+  "Use one row per opening and keep the same quantities, products and finish expectations for each bidder. Record what each total includes, what is excluded and how changes are priced. Check lead times, installation sequence, cleanup and payment milestones in writing. If you use a whole-project total, do not add individual labor lines again when they are already included. A shared scope makes differences easier to explain than competing headline totals.",
+  "When should frames or surrounding areas be inspected?",
+  "The installer should inspect the opening and surrounding materials as part of defining the actual work. Visible deterioration, water intrusion, uneven openings or damaged trim can change the required scope. Photograph conditions and discuss them before choosing a product or relying on a preliminary estimate. This guide supports planning; it does not assess structural condition or determine code compliance.",
+  "FAQ: Should I estimate by window count or size?",
+  "Start by listing and measuring each opening. Count alone can miss differences in dimensions, style, access and installation conditions. A count-based rough budget may help early planning, but a written quote should reflect the actual openings and scope.",
+  "FAQ: Is the $7,315 example a typical replacement price?",
+  "No. It uses hypothetical inputs solely to show addition and a separate reserve. Actual prices vary by product, location, labor, condition and what the contractor includes. Get current written quotations for the property.",
+  "FAQ: Does a new window automatically fix leaks?",
+  "No estimate can establish the cause of water entry from window selection alone. Have the opening and surrounding envelope inspected, and ask the contractor to specify the sealing and flashing work included. Seek qualified advice for persistent moisture or damage."
+];
