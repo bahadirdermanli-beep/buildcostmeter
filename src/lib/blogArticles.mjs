@@ -228,3 +228,6 @@ articles.push(["40-sq-ft-kitchen-countertop-cost","40 Sq Ft Kitchen Countertop C
 
 
 articles.push(["window-replacement-budget-by-size","Window Replacement Budget: Size, Installation and Quote Checklist","Windows","/project-studio/","Build a window replacement budget from measured openings, specified products, itemized installation scope and written local quotations.","In an illustrative six-window worksheet, hypothetical $3,900 materials plus $1,800 labor and $950 setup and finish allowances total $6,650 before a separately shown reserve.","Measure each opening and confirm product specifications, access, finish work, taxes, local requirements and written exclusions before comparing bids."]);
+
+
+articles.push(["basement-waterproofing-budget-scope","Basement Waterproofing Budget: Scope, Drainage and Quote Checklist","Basements","/project-studio/","Organize basement water control estimates around a documented source, defined remedy, measured scope, restoration and written exclusions.","An illustrative worksheet with hypothetical $2,400 drainage, $3,600 channel, $1,250 pump and $950 restoration lines totals $8,200 before an optional reserve.","Get a qualified site assessment, compare matching written scopes and confirm local requirements, discharge plans and exclusions."]);
