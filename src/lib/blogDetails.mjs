@@ -850,3 +850,25 @@ details["window-replacement-budget-by-size"] = [
   "FAQ: Does a new window automatically fix leaks?",
   "No estimate can establish the cause of water entry from window selection alone. Have the opening and surrounding envelope inspected, and ask the contractor to specify the sealing and flashing work included. Seek qualified advice for persistent moisture or damage."
 ];
+
+
+details["basement-waterproofing-budget-scope"] = [
+  "Identify the source before estimating",
+  "Basement water can come from surface grading, roof runoff, plumbing, groundwater or a combination of conditions. A cost worksheet cannot diagnose the source. Start by documenting where water appears, when it occurs, whether it follows rainfall and any visible changes. Ask a qualified professional to inspect the property and explain the proposed remedy. Comparing bids before agreeing on the problem can lead to estimates for different work that are difficult to evaluate.",
+  "Separate exterior and interior approaches",
+  "Proposals may include adjusting downspouts or grading, sealing a localized crack, exterior excavation and membrane work, interior drainage channels, a sump system or combinations. These approaches do not address every cause in the same way. Have each contractor explain the observed condition, the proposed method, access needs, expected discharge route, finish restoration and what the method does not cover. Avoid assuming a coating alone solves active water entry or that every basement needs a pump.",
+  "Use an itemized scope worksheet",
+  "List inspection and preparation, drainage changes, excavation or interior channel work, materials, pump equipment if specified, electrical work, disposal, restoration and cleanup as separate lines. Record quantities such as wall length or drainage run only when they match the contractor's measured proposal. Ask what happens if hidden conditions are found and how added work will be priced and approved. Permits and local requirements vary, so confirm responsibilities with the contractor and relevant local authority.",
+  "Illustrative budget calculation",
+  "For planning arithmetic only, imagine a written proposal with $2,400 for drainage adjustments, $3,600 for a defined interior channel, $1,250 for a specified pump package and $950 for restoration. The subtotal is $8,200. A separately chosen hypothetical 10% reserve would be $820, giving an illustrative planning total of $9,020 before any excluded tax or additional work. These invented amounts are not market rates, recommended prices or a diagnosis. Replace every line with current, site-specific written quotes.",
+  "Compare proposals on the same basis",
+  "Use the same sketch, measured area, remedy, finish expectations and exclusions when asking contractors for estimates. Confirm whether the proposal includes testing, cleanup, disposal, warranty terms, pump discharge, backup provisions and restoration. Check that the written document describes the work and any maintenance the owner is expected to perform. A lower initial figure may omit restoration or other scope, while an added contingency should remain separate from the agreed contract amount.",
+  "Keep a record after the work",
+  "Save photographs, the inspection notes, contract, product information, receipts and maintenance instructions together. Note where components are installed and who to contact for service. If water returns, document the timing and conditions and refer to the written scope and warranty. For persistent water intrusion or signs of building damage, get qualified professional advice rather than relying on a calculator.",
+  "FAQ: Can I budget from basement square footage alone?",
+  "Area can help describe a project, but it does not identify the source of water, access conditions or suitable repair method. A useful estimate needs a defined diagnosis and a measured written scope.",
+  "FAQ: Is a sump pump always required?",
+  "No universal answer follows from a cost worksheet. The need and design depend on the observed conditions and selected drainage approach. Ask the qualified professional to explain why a pump is or is not part of the proposal.",
+  "FAQ: Is the $9,020 example a typical cost?",
+  "No. It is an arithmetic illustration made from hypothetical line items and a separate reserve. Obtain current written estimates for the specific property and verify what each includes."
+];
