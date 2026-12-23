@@ -1,7 +1,7 @@
 ---
 import {searchIntent} from '../../lib/searchIntent';
 import {estimatingGuides} from "../../lib/estimatingGuides";
-import {gardenTools} from '../../lib/gardenTools.mjs';
+import {gardenTools,gardenEstimate} from '../../lib/gardenTools.mjs';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import EmbedShare from '../../components/EmbedShare.astro';
@@ -10,12 +10,68 @@ const {t}=Astro.props;
 const intent=searchIntent[t.slug];
 const estimatingGuide = estimatingGuides[t.slug];
 const Guide = estimatingGuide?.Content;
+
+// Each source supports the tool's planning context, not its illustrative inputs.
+const planningContext = {
+  "mulch-calculator": [
+    "Area × depth ÷ 324 × (1 + allowance ÷ 100). The divisor converts square feet times inches to cubic yards.",
+    "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health",
+    "University of Minnesota Extension — Mulching for soil and garden health",
+    "Use this guidance to choose an appropriate depth and keep mulch clear of plant stems."
+  ],
+  "topsoil-calculator": [
+    "Area × depth ÷ 324 × (1 + extra volume ÷ 100). The result is cubic yards including the selected allowance.",
+    "https://extension.usu.edu/yardandgarden/research/topsoil-quality-guidelines-for-landscaping",
+    "Utah State University Extension — Topsoil quality guidelines for landscaping",
+    "Check soil texture, salinity and test results before purchasing."
+  ],
+  "raised-bed-soil-calculator": [
+    "Interior length × interior width × fill depth ÷ 12. Dividing inches by 12 gives the depth in feet.",
+    "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/raised-bed-gardens",
+    "University of Minnesota Extension — Raised bed gardens",
+    "Use the soil and compost guidance to select the fill mixture."
+  ],
+  "sod-calculator": [
+    "Area × (1 + cutting allowance ÷ 100) ÷ coverage per roll, rounded up to a whole roll.",
+    "https://extension.umn.edu/garden-and-home/yard-and-garden/lawns-and-landscapes-in-minnesota/seeding-and-sodding-home-lawns",
+    "University of Minnesota Extension — Seeding and sodding home lawns",
+    "See the sod section for site preparation and laying rolls with offset seams."
+  ],
+  "grass-seed-calculator": [
+    "Lawn area × seed rate ÷ 1,000. The selected rate is in pounds per 1,000 square feet.",
+    "https://extension.psu.edu/lawn-establishment",
+    "Penn State Extension — Lawn establishment",
+    "Seed rates vary by species and conditions; use the appropriate label rate."
+  ],
+  "fence-calculator": [
+    "Straight run length ÷ nominal panel span, rounded up to a whole panel. This is a preliminary count, excluding separate gate and post quantities.",
+    "https://www.barretteoutdoorliving.com/wp-content/uploads/2021/12/BOM-34111282_HorizontalPrivacyFencePanel.pdf",
+    "Barrette Outdoor Living — Horizontal privacy fence panel installation (PDF)",
+    "Actual post spacing and gate openings depend on the selected fence system."
+  ],
+  "fence-cost-calculator": [
+    "Fence length × (material cost per foot + labor cost per foot) + gates and other costs. The input prices illustrate the calculation, not a current market quote.",
+    "https://www.homedepot.com/services/c/cost-install-fence/8fa995a0c",
+    "The Home Depot — Fence installation cost guide",
+    "Use the cost factors as a checklist for quotes, including gates, terrain and removal."
+  ],
+  "garden-irrigation-calculator": [
+    "Watered area × target net depth × 144 ÷ 231, converting square feet and inches to US gallons. This excludes losses and is not a watering schedule.",
+    "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-the-vegetable-garden",
+    "University of Minnesota Extension — Watering the vegetable garden",
+    "Adjust the target depth for rainfall, soil moisture and the plants being grown."
+  ]
+};
+const [method, referenceUrl, referenceTitle, referenceNote] = planningContext[t.slug as keyof typeof planningContext];
+const defaults = Object.fromEntries(t.fields.map(([key, , value]) => [key, value]));
+const exampleText = t.fields.map(([, label, value]) => label + ': ' + value).join('; ')
+  + '. Estimated result: ' + gardenEstimate(t.slug, defaults).toLocaleString('en-US', {maximumFractionDigits: 2}) + ' ' + t.unit + '.';
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{intent?.[0] ?? (t.title)} | Free BuildCostMeter Tool</title><meta name="description" content={intent?.[1] ?? (estimatingGuide?.frontmatter.description ?? t.guide)}/><link rel="canonical" href={'https://buildcostmeter.com/garden/'+t.slug+'/'}/><script is:inline>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded')</script></head><body><SiteHeader/><main><h1>{t.title}</h1><p>{t.guide}</p><div class="grid"><form data-slug={t.slug} data-unit={t.unit}><label>Measurement system<select id="metric-system"><option value="us">US customary</option><option value="metric">Metric</option></select></label>{t.fields.map(([key,label,value])=><label><span data-unit-label={key}>{label}</span><input name={key} type="number" min={['waste','price','labor','extra'].includes(key)?0:0.000001} step="any" value={value} required/></label>)}<button>Calculate</button><button type="reset">Reset</button><button type="button" id="print">Print / PDF</button></form><section><h2>Estimated result</h2><svg id="live-preview" viewBox="0 0 320 180" role="img" aria-label="Illustrative garden bed"><rect width="320" height="180" rx="10" fill="#142d43"/><rect x="35" y="35" width="250" height="100" fill="#dbe3e9"/><rect x="45" y="45" width="230" height="80" fill="#f4a43a"/><text id="diagram" x="160" y="145" text-anchor="middle" fill="white" font-size="14">Illustrative elevation</text></svg><output aria-live="polite"></output><p id="detail"></p><p>Planning estimate only. Verify specifications and local requirements.</p></section></div><article>{Guide && <div data-estimating-guide><Guide /></div>}<h2>How to use this calculator</h2><p>{t.guide}</p><h2>Worked example</h2><p id="example"></p><h2>Before ordering</h2><p>Check measured dimensions, manufacturer coverage, package sizes and supplier quotes. Check soil, site conditions and local requirements.</p><p>Technical reference: <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health">University of Minnesota Extension — Mulching for soil and garden health</a>.</p><h2>Related garden calculators</h2>{gardenTools.filter(x=>x.slug!==t.slug).map(x=><p><a href={'/garden/'+x.slug+'/'}>{x.title}</a></p>)}</article><article><h2>Plan the next step of your estimate</h2><p>Use <a href="/material-costs/">building material costs</a> using supplier quotes, review <a href="/regional-costs/">regional cost and labor context</a>, and organize your estimate in <a href="/project-studio/">Project Studio</a>.</p></article>{intent&&<article class="embed-guide"><h2>{intent[2]}</h2><p>{intent[3]}</p><p>Related tool: <a href={intent[4]}>{intent[5]}</a>.</p></article>}<EmbedShare path={'/garden/'+t.slug+'/'} title={t.title}/><p class="credit">Powered by <a href={'/garden/'+t.slug+'/'} target="_blank" rel="noopener nofollow">BuildCostMeter</a></p></main><SiteFooter/><script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{intent?.[0] ?? (t.title)} | Free BuildCostMeter Tool</title><meta name="description" content={intent?.[1] ?? (estimatingGuide?.frontmatter.description ?? t.guide)}/><link rel="canonical" href={'https://buildcostmeter.com/garden/'+t.slug+'/'}/><script is:inline>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embedded')</script></head><body><SiteHeader/><main><h1>{t.title}</h1><p>{t.guide}</p><div class="grid"><form data-slug={t.slug} data-unit={t.unit}><label>Measurement system<select id="metric-system"><option value="us">US customary</option><option value="metric">Metric</option></select></label>{t.fields.map(([key,label,value])=><label><span data-unit-label={key}>{label}</span><input name={key} type="number" min={['waste','price','labor','extra'].includes(key)?0:0.000001} step="any" value={value} required/></label>)}<button>Calculate</button><button type="reset">Reset</button><button type="button" id="print">Print / PDF</button></form><section><h2>Estimated result</h2><svg id="live-preview" viewBox="0 0 320 180" role="img" aria-label="Illustrative garden bed"><rect width="320" height="180" rx="10" fill="#142d43"/><rect x="35" y="35" width="250" height="100" fill="#dbe3e9"/><rect x="45" y="45" width="230" height="80" fill="#f4a43a"/><text id="diagram" x="160" y="145" text-anchor="middle" fill="white" font-size="14">Illustrative elevation</text></svg><output aria-live="polite"></output><p id="detail"></p><p>Planning estimate only. Verify specifications and local requirements.</p></section></div><article>{Guide && <div data-estimating-guide><Guide /></div>}<h2>How to use this calculator</h2><p>{t.guide}</p><h2>Worked example</h2><p>{method}</p><p id="example">{exampleText}</p><h2>Before ordering</h2><p>Check measured dimensions, manufacturer coverage, package sizes and supplier quotes. Check soil, site conditions and local requirements.</p><p>Planning reference: <a href={referenceUrl}>{referenceTitle}</a>. {referenceNote}</p><h2>Related garden calculators</h2>{gardenTools.filter(x=>x.slug!==t.slug).map(x=><p><a href={'/garden/'+x.slug+'/'}>{x.title}</a></p>)}</article><article><h2>Plan the next step of your estimate</h2><p>Use <a href="/material-costs/">building material costs</a> using supplier quotes, review <a href="/regional-costs/">regional cost and labor context</a>, and organize your estimate in <a href="/project-studio/">Project Studio</a>.</p></article>{intent&&<article class="embed-guide"><h2>{intent[2]}</h2><p>{intent[3]}</p><p>Related tool: <a href={intent[4]}>{intent[5]}</a>.</p></article>}<EmbedShare path={'/garden/'+t.slug+'/'} title={t.title}/><p class="credit">Powered by <a href={'/garden/'+t.slug+'/'} target="_blank" rel="noopener nofollow">BuildCostMeter</a></p></main><SiteFooter/><script>
 import {gardenEstimate,gardenTools} from '../../lib/gardenTools.mjs';
 import {fieldUnit,resultUnit} from '../../lib/metricUnits.mjs';
 let metric=false;
-const f=document.querySelector<HTMLFormElement>('form')!,out=document.querySelector('output')!;const slug=f.dataset.slug!,unit=f.dataset.unit!;const fmt=(v:number)=>v.toLocaleString('en-US',{maximumFractionDigits:2});const spec=gardenTools.find(t=>t.slug===slug)!;const defaults=Object.fromEntries(spec.fields.map(([k,l,v])=>[k,v]));document.querySelector('#example')!.textContent=spec.fields.map(([k,l,v])=>l+': '+v).join('; ')+'. Estimated result: '+fmt(gardenEstimate(slug,defaults))+' '+unit+'.';
+const f=document.querySelector<HTMLFormElement>('form')!,out=document.querySelector('output')!;const slug=f.dataset.slug!,unit=f.dataset.unit!;const fmt=(v:number)=>v.toLocaleString('en-US',{maximumFractionDigits:2});const spec=gardenTools.find(t=>t.slug===slug)!;
 function run(){if(!f.checkValidity()){out.textContent='Enter valid values';return}const a=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,Number(v)]));for(const [k,l] of spec.fields)if(metric)a[k]/=fieldUnit(l)[0];const r=gardenEstimate(slug,a);out.textContent=Number.isFinite(r)?fmt(r*(metric?resultUnit(unit)[0]:1))+' '+(metric?resultUnit(unit)[1]:unit):'Check values';document.querySelector('#diagram')!.textContent='Garden estimate';document.querySelector('#detail')!.textContent='Verify supplier coverage and measured dimensions.';}
 const selector=document.querySelector<HTMLSelectElement>('#metric-system')!;selector.addEventListener('change',()=>{const next=selector.value==='metric';if(next===metric)return;for(const [k,l] of spec.fields){const [factor,u]=fieldUnit(l);const el=f.elements.namedItem(k) as HTMLInputElement;const label=f.querySelector('[data-unit-label="'+k+'"]')!;if(el.value!=='')el.value=String(Number(el.value)*(next?factor:1/factor));label.textContent=next&&u?l+' → '+u:l;}metric=next;run();});f.addEventListener('input',run);f.addEventListener('submit',e=>{e.preventDefault();run()});f.addEventListener('reset',()=>{metric=false;for(const [k,l] of spec.fields)f.querySelector('[data-unit-label="'+k+'"]')!.textContent=l;requestAnimationFrame(run)});document.querySelector('#print')?.addEventListener('click',()=>window.print());run();if(window.parent!==window&&document.documentElement.classList.contains('embedded'))new ResizeObserver(()=>parent.postMessage({type:'bcm-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*')).observe(document.body);
 </script></body></html><style is:global>[data-estimating-guide] table{display:block;max-width:100%;overflow-x:auto}[data-estimating-guide] th,[data-estimating-guide] td{padding:6px 8px;text-align:start;border-bottom:1px solid #dbe3e9}*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#142d43;font:16px/1.6 system-ui}main{max-width:1050px;margin:auto;padding:24px 16px}h1{font-size:clamp(28px,5vw,48px)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}form,section,article{background:white;border:1px solid #dbe3e9;border-radius:12px;padding:20px}label{display:block;margin:12px 0;font-weight:650}input{display:block;width:100%;padding:10px;font:inherit;border:1px solid #8799a8;border-radius:6px}button{background:#f4a43a;border:0;border-radius:6px;padding:12px;margin:6px;font-weight:750}output{display:block;background:#142d43;color:white;padding:20px;border-radius:8px;font-size:26px;overflow-wrap:anywhere}svg{max-width:100%}article{margin-top:20px}.credit{display:none}.embedded .credit{display:block;text-align:center}.embedded .bcm-header,.embedded .bcm-footer,.embedded article,.embedded .embed-share{display:none!important}@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}@media print{header,footer,button,.embed-share{display:none}}</style>
