@@ -231,3 +231,6 @@ articles.push(["window-replacement-budget-by-size","Window Replacement Budget: S
 
 
 articles.push(["basement-waterproofing-budget-scope","Basement Waterproofing Budget: Scope, Drainage and Quote Checklist","Basements","/project-studio/","Organize basement water control estimates around a documented source, defined remedy, measured scope, restoration and written exclusions.","An illustrative worksheet with hypothetical $2,400 drainage, $3,600 channel, $1,250 pump and $950 restoration lines totals $8,200 before an optional reserve.","Get a qualified site assessment, compare matching written scopes and confirm local requirements, discharge plans and exclusions."]);
+
+
+articles.push(["interior-door-replacement-budget","Interior Door Replacement Budget: Materials, Labor and Scope","Interior","/project-studio/","Estimate interior door replacement by listing openings, product and hardware specifications, removal, fitting, finish work and written quotations.","A five-door worksheet with hypothetical $1,400 doors, $875 installation, $350 hardware and $300 finishing totals $2,925 before a separate reserve.","Confirm each opening measurement, door specification, hardware, frame condition, local quotation and exclusions before ordering."]);
