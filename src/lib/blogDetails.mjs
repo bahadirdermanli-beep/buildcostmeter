@@ -872,3 +872,25 @@ details["basement-waterproofing-budget-scope"] = [
   "FAQ: Is the $9,020 example a typical cost?",
   "No. It is an arithmetic illustration made from hypothetical line items and a separate reserve. Obtain current written estimates for the specific property and verify what each includes."
 ];
+
+
+details["interior-door-replacement-budget"] = [
+  "Measure each door and frame",
+  "List each opening separately, noting width, height, thickness, handing and whether the frame will be retained. A slab replacement that fits an existing frame may involve different work from replacing the complete prehung unit and repairing adjacent trim. Record closet, bedroom, bathroom and exterior doors separately because the product and hardware requirements may differ. Confirm measurements on site before ordering; nominal labels do not guarantee the exact dimensions of an existing opening.",
+  "Define the product and hardware",
+  "For each opening, note the door material, style, finish, fire or privacy requirements when applicable, hinges, latch, handle and any special hardware. These selections affect both product scope and installation details. Ask the installer to identify which items are supplied and which are owner-provided. If matching existing doors, compare finish, panel profile and hardware measurements rather than relying on a photograph alone.",
+  "Separate removal, fitting and finish work",
+  "Request separate lines for removal and disposal, frame or jamb work, fitting, hardware installation, trim, paint or stain touch-up and cleanup. Uneven floors, out-of-square frames and damaged surrounding finishes may change labor requirements. Have the contractor inspect the openings and describe how concealed conditions will be handled. Get approval for extra work and its price before it begins.",
+  "Build a transparent example",
+  "Suppose a hypothetical project has five doors at $280 each, $175 installation per opening, $350 for hardware and $300 for trim and finish work. The arithmetic is $1,400 for doors, $875 for installation, plus $350 and $300: a $2,925 subtotal. These invented figures illustrate how to organize a worksheet and are not current market prices or a contractor quote. Add actual tax, delivery and written local quotes only after confirming what each includes.",
+  "Keep allowances separate",
+  "An illustrative 10% reserve on the $2,925 subtotal is $292.50, making a planning total of $3,217.50 before excluded charges. Keep this reserve separate from the quoted work; it does not guarantee that unforeseen repairs will fit within that amount. If one quote bundles door, hardware and labor, compare it with the equivalent combined lines in the itemized estimate and avoid adding included work twice.",
+  "Compare bids using one scope",
+  "Give each bidder the same opening list, product description and finish expectations. Compare lead time, removal, disposal, hardware, trim, cleanup, taxes and warranty terms. Write down every exclusion and clarify who is responsible for painting or repairing adjacent surfaces. A shared scope makes it easier to see whether a lower total reflects a real saving or omitted work.",
+  "FAQ: Is replacing a slab cheaper than replacing the frame?",
+  "It can involve less work when the existing frame is suitable and measurements match, but that cannot be assumed for every opening. Ask the installer to inspect fit, condition and hardware compatibility before choosing the scope.",
+  "FAQ: Does the example show a typical current price?",
+  "No. It uses made-up amounts to demonstrate the calculation. Product selection, location, opening condition, finish work and contractor scope all affect actual quotations.",
+  "FAQ: Should hinges and handles be included?",
+  "List them explicitly. If supplied separately, include their quoted cost in the project total and verify compatibility with the selected door and frame."
+];
