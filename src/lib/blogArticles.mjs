@@ -234,3 +234,6 @@ articles.push(["basement-waterproofing-budget-scope","Basement Waterproofing Bud
 
 
 articles.push(["interior-door-replacement-budget","Interior Door Replacement Budget: Materials, Labor and Scope","Interior","/project-studio/","Estimate interior door replacement by listing openings, product and hardware specifications, removal, fitting, finish work and written quotations.","A five-door worksheet with hypothetical $1,400 doors, $875 installation, $350 hardware and $300 finishing totals $2,925 before a separate reserve.","Confirm each opening measurement, door specification, hardware, frame condition, local quotation and exclusions before ordering."]);
+
+
+articles.push(["garage-door-replacement-budget","Garage Door Replacement Budget: Size, Materials and Installation Scope","Exterior","/project-studio/","Build a garage door replacement estimate from measured opening dimensions, selected door specifications, hardware, removal and installation quotations.","A hypothetical worksheet for one 16 ft by 7 ft opening lists a $1,650 door, $420 hardware, $680 installation and $250 removal and disposal: $3,000 before any separately stated reserve. These are illustrative figures, not market prices.","Measure the finished opening and confirm track, opener, insulation, access, disposal, tax and written exclusions with the supplier or installer."]);
