@@ -894,3 +894,29 @@ details["interior-door-replacement-budget"] = [
   "FAQ: Should hinges and handles be included?",
   "List them explicitly. If supplied separately, include their quoted cost in the project total and verify compatibility with the selected door and frame."
 ];
+
+
+details["garage-door-replacement-budget"] = [
+  "Start with the opening and the work area",
+  "Record the width and height of the finished opening, the available headroom and side room, ceiling height, and whether the door is attached to a single or double garage. Note obstacles such as lights, shelving, pipes and low beams. Measurements help identify suitable product sizes, but the installer should verify them before an order is placed.",
+  "Specify the door before comparing totals",
+  "Write down the door type, material, panel design, color, insulation specification and window options. Include the track system, springs, rollers, weather seals, locks and opener compatibility in the specification. If a quote leaves these details open, the price may change when the selections are finalized.",
+  "Separate product, hardware and labor",
+  "Ask for an itemized quote that separates the door, hardware, opener work, installation labor and any required framing or electrical work. List removal and disposal of the existing door as its own line. A bundled quote is still useful if the contractor explains what the bundle includes and what it excludes.",
+  "A simple budget worksheet",
+  "Use this calculation: door and panels + compatible hardware + installation + removal and disposal + documented repair work + applicable taxes = quoted project total. If you want a contingency, show it as a separate planning line so the firm quote and the optional reserve remain distinguishable.",
+  "Illustrative example only",
+  "For one hypothetical 16 ft by 7 ft opening, suppose a selected door is listed at $1,650, hardware at $420, installation at $680, and removal and disposal at $250. The arithmetic is $1,650 + $420 + $680 + $250 = $3,000 before tax or any separately chosen reserve. These made-up amounts demonstrate the worksheet; they do not represent current or typical prices.",
+  "Check the details that can change the scope",
+  "Confirm whether the existing tracks and opener can be reused, whether the opening or jamb needs repair, and whether new electrical work is included. Ask who handles permits if applicable, cleanup, haul-away, weather sealing and final testing. Confirm the warranty terms for both the product and installation.",
+  "Compare bids on matching work",
+  "Give each contractor the same measurements and written product specification. Compare the door model, hardware, removal, repairs, taxes, schedule, payment terms and warranty side by side. Ask each bidder to identify assumptions and exclusions, and request a revised written scope when an item is unclear.",
+  "FAQ: Can the existing opener be reused?",
+  "Possibly. Compatibility depends on the opener, door weight, safety devices, mounting arrangement and manufacturer instructions. Ask the installer to inspect the equipment and state in writing whether reuse is included and appropriate.",
+  "FAQ: Does a larger opening always require a custom door?",
+  "Not necessarily. Available product sizes and the finished opening dimensions determine the options. Have the supplier or installer verify the opening and any framing conditions before selecting a standard or custom product.",
+  "FAQ: Should I include a contingency in the quote comparison?",
+  "Keep contractor quotations and a planning reserve separate. A reserve can help you plan for uncertain repairs, but it is not a substitute for identifying known work or asking bidders to price the same scope.",
+  "FAQ: Are the sample amounts current local prices?",
+  "No. The example uses hypothetical values only to show how the line items add up. Obtain current written quotations for the actual location, product and installation conditions."
+];
