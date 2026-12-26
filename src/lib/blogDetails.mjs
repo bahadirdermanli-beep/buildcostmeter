@@ -920,3 +920,31 @@ details["garage-door-replacement-budget"] = [
   "FAQ: Are the sample amounts current local prices?",
   "No. The example uses hypothetical values only to show how the line items add up. Obtain current written quotations for the actual location, product and installation conditions."
 ];
+
+
+details["attic-ladder-installation-budget"] = [
+  "Measure the space and the access route",
+  "Record the ceiling height, the proposed opening dimensions and the clear floor area needed to lower and use the ladder. Check joists, wiring, ductwork, pipes, lights and stored items around the proposed location. Photographing the area and noting obstructions can help an installer define the work, but the installer should confirm the opening and structural conditions before cutting.",
+  "Select a ladder that fits the actual conditions",
+  "Compare the rough-opening dimensions, ceiling-height range, material, rated load, tread design and opening mechanism. Note whether the unit is insulated or includes a cover. A kit that appears close in size may still need a different opening or additional framing, so verify the manufacturer's requirements for the exact model.",
+  "List the installation scope",
+  "Ask whether the quote includes layout, cutting, framing, ladder assembly, anchoring, trim, air sealing, cleanup and disposal. Identify any painting, drywall repair, electrical relocation or structural work separately. Clarify who is responsible for protecting the room and removing stored items before the appointment.",
+  "Build an itemized worksheet",
+  "Use: ladder kit + framing and fastening materials + installation labor + trim and sealing + repair or relocation work + disposal + applicable taxes = project total. Keep optional upgrades and any planning reserve on separate lines so they do not obscure the quoted scope.",
+  "Illustrative example only",
+  "For demonstration, suppose a hypothetical ladder kit is $380, installation labor is $220, trim and sealing are $140, and disposal is $90. The arithmetic is $380 + $220 + $140 + $90 = $830 before tax or an optional reserve. These made-up values are not current market prices or a typical project cost.",
+  "Check insulation and air sealing",
+  "An attic opening can affect heat transfer and air leakage. Confirm whether the selected assembly includes an insulated cover and whether the installer will seal the perimeter. Ask what insulation or air-sealing materials are included and whether surrounding insulation will be disturbed or restored.",
+  "Review safety and building requirements",
+  "Confirm the ladder's rated load, installation instructions and required clearances. Ask a qualified installer to assess joists and framing before any structural alteration. Local building, fire or energy requirements can vary; clarify which requirements apply and whether permits or inspections are part of the quoted work.",
+  "Compare written quotes fairly",
+  "Provide the same ladder model and site details to each bidder. Compare preparation, framing, installation, finishing, cleanup, taxes, scheduling and warranty terms. Ask each installer to state assumptions and exclusions, especially for hidden wiring, damaged framing, paint and drywall repairs.",
+  "FAQ: Can I install an attic ladder in any ceiling?",
+  "No. The opening, framing, ceiling height, obstructions and selected ladder requirements all matter. Have a qualified installer verify that the location and structure are suitable before cutting or ordering.",
+  "FAQ: Does a ladder kit price include installation?",
+  "Not necessarily. Confirm whether labor, framing, trim, sealing, cleanup and disposal are included. Request an itemized quote or a clear description of every bundled service.",
+  "FAQ: Should insulation work be included?",
+  "Ask how the opening will be sealed and insulated, whether the cover is insulated, and whether nearby attic insulation needs to be moved or restored. State these items in the project scope.",
+  "FAQ: Are the example amounts current local prices?",
+  "No. They are hypothetical numbers used to demonstrate the calculation. Request current written quotes for the chosen product, site conditions and location."
+];
