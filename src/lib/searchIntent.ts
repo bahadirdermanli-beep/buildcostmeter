@@ -1,6 +1,6 @@
 export const searchIntent: Record<string, [string,string,string,string,string,string]> = {
   "garage-construction-calculator": [
-    "Garage Construction Cost Calculator – Itemized Estimate",
+    "Garage Construction Cost Calculator",
     "Estimate garage construction costs by foundation, framing, roofing, labor and contingency using your own quantities and local quotes.",
     "Estimate a detached or attached garage",
     "Compare identical scopes for a 20 × 24 ft garage (480 sq ft). A hypothetical $24,000 itemized subtotal plus 10% contingency is $26,400, or $55 per reference square foot. Include site access, doors, electrical work and permits in the quoted scope; do not treat this example as a market rate.",
@@ -8,7 +8,7 @@ export const searchIntent: Record<string, [string,string,string,string,string,st
     "Roofing cost calculator"
   ],
   "bathroom-remodel-calculator": [
-    "Bathroom Remodel Cost Calculator – Renovation Estimate",
+    "Bathroom Remodel Cost Calculator",
     "Build an itemized bathroom remodel estimate for demolition, tile, waterproofing, fixtures, labor and contingency using your own quotes.",
     "Compare bathroom renovation estimates",
     "For an 80 sq ft bathroom, an illustrative $8,000 subtotal plus 15% contingency is $9,200. Compare quotes for the same waterproofing, fixture specifications and disposal scope; plumbing relocation may require separate work.",
@@ -16,7 +16,7 @@ export const searchIntent: Record<string, [string,string,string,string,string,st
     "Plumbing installation cost calculator"
   ],
   "window-cost-calculator": [
-    "Window Replacement Cost Calculator – Materials & Installation",
+    "Window Cost Calculator",
     "Estimate new or replacement window costs from window count, unit prices and installation rates. Compare supplier and installer quotes.",
     "Estimate replacement window installation",
     "Six windows at an illustrative $350 each plus $200 installation per window total $3,300. Compare frame type, glazing, opening repairs, removal and disposal separately. Use a separate quote for each window type when prices differ.",
@@ -48,7 +48,7 @@ export const searchIntent: Record<string, [string,string,string,string,string,st
     "Insulation cost calculator"
   ],
   "roofing-material-calculator": [
-    "Roofing Calculator – Roof Area & Material Waste",
+    "Roofing Material Calculator",
     "Calculate sloped roof material area from horizontal footprint, roof pitch and waste allowance. Plan roofing quantities before ordering.",
     "Estimate roofing material from roof pitch",
     "A 1,200 sq ft horizontal footprint at 6:12 pitch has about 1,342 sq ft of sloped area. With 10% waste, allow about 1,476 sq ft. Measure distinct slopes separately and use product-specific package coverage.",
@@ -56,7 +56,7 @@ export const searchIntent: Record<string, [string,string,string,string,string,st
     "Roofing cost calculator"
   ],
   "plumbing-cost-calculator": [
-    "Plumbing Installation Cost Calculator – Labor & Materials",
+    "Plumbing Cost Calculator",
     "Estimate plumbing installation costs from labor hours, hourly rate and quoted materials and fees. Compare itemized contractor estimates.",
     "Compare hourly and fixed-price plumbing estimates",
     "For five hours at an illustrative $100 per hour plus $250 in materials and fees, the subtotal is $750. Compare the same fixture count, access conditions and testing scope before choosing a quote.",
