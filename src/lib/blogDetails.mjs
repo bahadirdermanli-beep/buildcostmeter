@@ -948,3 +948,31 @@ details["attic-ladder-installation-budget"] = [
   "FAQ: Are the example amounts current local prices?",
   "No. They are hypothetical numbers used to demonstrate the calculation. Request current written quotes for the chosen product, site conditions and location."
 ];
+
+
+details["compare-construction-estimates"] = [
+  "Start with a written scope",
+  "Before comparing prices, describe the work in a shared scope sheet. List the rooms or areas, measured quantities, product specifications, finish expectations and work sequence. Note what must be protected, removed, repaired or left in place. Give every bidder the same version so a lower total does not simply reflect a smaller job.",
+  "Separate the estimate into comparable lines",
+  "Group each quote into materials, labor, equipment, delivery, site preparation, removal and disposal, finish work, permits or inspections where applicable, and taxes. A contractor may bundle several items; ask what the bundle includes and record it beside the matching lines in the other estimate. Do not count a bundled item twice.",
+  "Read allowances and assumptions carefully",
+  "An allowance is a budget placeholder rather than a final selected product or fully priced task. Record its amount, what it covers and how a change will be handled. Also mark assumptions such as easy access, reusable existing components, no concealed damage, or owner-supplied materials. Ask the bidder to explain any assumption that changes the total.",
+  "A worked comparison with hypothetical numbers",
+  "Suppose Quote A totals $16,200 for the written scope. Quote B totals $15,850, but its exclusions list $900 for disposal and $600 for finish work that Quote A includes. Adding those stated items produces a $17,350 comparison for Quote B. The $1,150 adjustment is arithmetic from this made-up example, not a current price or an estimate for a typical project. If taxes, specifications or other scope items still differ, resolve those before treating either total as comparable.",
+  "Compare products and quantities, not just labels",
+  "Check brand or performance requirements, dimensions, grade, coverage, package size and quantity assumptions. Terms such as standard, premium or contractor grade may describe different products. When a quote uses an allowance per square foot or a lump sum, ask for the underlying quantity and product basis so you can compare it with the other bidder's calculation.",
+  "Check timing, payment and change terms",
+  "Record the proposed start window, duration, delivery coordination and any schedule dependencies. Compare deposit and progress-payment milestones, quote expiration, change-order process, warranty language and cleanup responsibilities. These terms do not make one offer automatically better, but they affect how the project will be managed and what is included in the agreement.",
+  "Ask focused questions and get revisions in writing",
+  "Send each bidder a short list of differences: an omitted task, unclear allowance, mismatched product or inconsistent quantity. Request a revised estimate that names the agreed scope and states remaining exclusions. Keep the original and revised versions together. Verbal explanations can help, but the final written estimate or contract should capture the decision.",
+  "Build a decision sheet",
+  "For each line, record Quote A, Quote B, whether the scope matches, the adjustment needed and the contractor's written clarification. Add confirmed totals only after matching the work. Keep optional upgrades and a planning reserve separate from the quoted contract amount. The Project Studio can help organize line items once quantities and quote details are confirmed.",
+  "FAQ: Should I always choose the lowest adjusted total?",
+  "No. First confirm that specifications, workmanship, schedule, warranty, payment terms and exclusions are acceptable. A comparable total is one input to a decision, not a guarantee of quality or project fit.",
+  "FAQ: What if a contractor will not itemize a bundled price?",
+  "Ask for a clear description of the tasks, products and exclusions inside the bundle. A quote can remain bundled while still giving enough written scope to compare it fairly.",
+  "FAQ: Are the example amounts local or current prices?",
+  "No. The numbers are hypothetical and only demonstrate how omitted scope changes a comparison. Request current written quotations for your location, measurements and selected specifications.",
+  "FAQ: Should I add contingency to each contractor quote?",
+  "Keep any planning reserve separate from contractor totals. Define known work first, then document uncertain risks and the reason for any reserve. Do not use a contingency to hide an unresolved exclusion or allowance."
+];
