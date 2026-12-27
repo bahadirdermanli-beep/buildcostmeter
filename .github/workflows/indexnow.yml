@@ -40,7 +40,7 @@ jobs:
           git worktree add --detach /tmp/bcm-previous "$BASELINE"
           cd /tmp/bcm-previous
           npm ci
-          npm run build
+          npx astro build
       - name: Verify published key and notify changed URLs
         env:
           INDEXNOW_KEY: b8e3c7a4f29146d5a9c083ef672bd140
