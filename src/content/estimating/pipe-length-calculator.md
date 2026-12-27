@@ -1,5 +1,5 @@
 ---
-description: "Calculate how many stock pipe lengths a measured route may require. See the formula, a 10-piece example, cut-planning limits, and the assumptions to verify before ordering."
+description: "Estimate stock pipe lengths from a measured run, stock size and allowance. See the formula, cut limits and checks before ordering."
 ---
 
 ## What this calculator answers
