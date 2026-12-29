@@ -1013,3 +1013,33 @@ details["construction-quantity-takeoff-checklist"] = [
   "References",
   "The U.S. Army Corps of Engineers, UFC 3-740-05, Construction Cost Estimating, discusses scope, quantity takeoff, units and estimate documentation: https://www.wbdg.org/FFC/DOD/UFC/ufs_3_740_05_2026.pdf. The U.S. Government Accountability Office's Cost Estimating and Assessment Guide explains ground rules, assumptions and estimate data: https://www.gao.gov/assets/gao-09-3sp.pdf."
 ];
+
+
+details["contractor-bid-leveling-checklist"] = [
+  "Why a low bid may not be the lowest comparable price",
+  "A proposal total only means something when the work included is clear. One contractor may include demolition, disposal, protection, finish materials and cleanup while another lists a lower base price and leaves several of those items out. Bid leveling is a structured comparison: restate each offer against the same scope, specifications, quantities and assumptions, then flag unresolved differences instead of treating them as included.",
+  "Start with one written scope baseline",
+  "Create a short scope sheet before comparing proposals. Identify the rooms or work areas, drawing or field-measurement basis, product grade, finish level, quantities, access conditions, work hours, protection, demolition and closeout expectations. Give every bidder the same revision and record any later clarification. A quote based on an older plan or a different finish is not directly comparable until the difference is resolved.",
+  "Build a line-by-line comparison table",
+  "Use columns for work item, shared requirement, Bid A, Bid B, included quantity, unit, allowance, exclusion, clarification and normalized amount. Separate materials, labor, delivery, equipment, disposal, preparation, permits or fees when they apply. Keep each bidder's original total visible, then list additions or deductions needed to match the baseline. Do not silently turn an uncertain item into a fixed price.",
+  "Normalize allowances and owner-supplied items",
+  "An allowance is a budget placeholder with conditions, not proof that the final selection will cost that amount. Record the allowance value, what it covers, taxes or delivery treatment, selection deadline and how a difference is reconciled. Mark owner-purchased items separately and check whether installation, handling, warranty coordination or schedule impacts remain in the contractor's scope.",
+  "Compare quantities, units and specifications",
+  "Check that proposals use compatible units and the same measured area, length, count or volume. Compare product model or performance requirements, not just a generic label such as standard material. When a quote uses a lump sum, ask for enough detail to understand the included work and major quantities. Keep the source and date of measurements and quotes so updates can be traced.",
+  "Read exclusions and assumptions carefully",
+  "Make a separate list of exclusions, provisional sums and assumptions. Common items to clarify include concealed damage, substrate repair, electrical or plumbing changes, disposal, protection, access equipment, patching, painting, delivery, taxes and final cleanup. These are examples to review against the actual project, not a universal checklist. Assign each open item an owner and a written answer before relying on a comparison total.",
+  "Check schedule, payment and change-order terms",
+  "Compare proposed start and completion windows, dependencies, lead times, site access and how delays are handled. Review deposit and progress-payment milestones against measurable work, and understand the written change-order process. Requirements vary by location and contract; confirm applicable consumer, licensing and permitting rules with the relevant local authorities or qualified professionals.",
+  "Worked example: make two totals comparable",
+  "Suppose Bid A is an illustrative $18,400 and excludes a fixture represented by a $1,250 planning allowance. Its comparable planning total is $19,650 if that same fixture must be added. Bid B is an illustrative $19,100 and includes the fixture. The arithmetic makes Bid B lower for this one normalized scope, but it does not establish quality, suitability, schedule, contractor qualifications or final cost. Verify the fixture specification, installation, tax and delivery treatment before drawing a conclusion.",
+  "Use a decision log, not just a ranking",
+  "Record the normalized amount, scope gaps, unresolved questions, schedule, references or qualification checks, and the reason for the decision. Keep clarifications and revised proposals with their dates. If a material scope difference cannot be priced reliably, show it as an open risk rather than manufacturing a precise comparison. BuildCostMeter Project Studio can help organize estimate line items, but it does not review contracts or verify contractor credentials.",
+  "Frequently asked questions: Should I always choose the lowest normalized bid?",
+  "No. A normalized total helps reveal scope differences, but selection also depends on the specified work, qualifications, availability, schedule, contract terms and your project requirements. Verify these factors independently.",
+  "Frequently asked questions: What if a contractor will not itemize a lump-sum quote?",
+  "Ask for a clear written description of included and excluded work, material specifications, allowances, schedule and change-order terms. If important differences remain unclear, the bids may not be comparable enough to rank by price alone.",
+  "Frequently asked questions: Are the sample amounts current market prices?",
+  "No. The amounts are hypothetical arithmetic examples only. Obtain current written quotations for the actual location, product selections and scope.",
+  "References",
+  "The U.S. Government Accountability Office's Cost Estimating and Assessment Guide describes documenting scope, assumptions, data sources and estimate uncertainty: https://www.gao.gov/assets/gao-09-3sp.pdf. Use this guide as a general estimating reference; it is not a consumer contract or local legal guide."
+];
