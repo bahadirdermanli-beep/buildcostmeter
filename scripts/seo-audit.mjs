@@ -26,6 +26,24 @@ for(const url of urls){
   try{JSON.parse(m[1]);}catch{issues.push({url,issue:'Invalid JSON-LD'});}
  }
 }
+// Report blog URLs omitted from the sitemap without blocking publication.
+try {
+ const {articles}=await import('../src/lib/blogArticles.mjs');
+ const registered=articles.map(([slug])=>origin+'/blog/'+slug+'/');
+ const index=await fs.readFile('dist/blog/index.html','utf8');
+ const linked=[...index.matchAll(/<a\b[^>]*>/gi)].map(m=>attr(m[0],'href')).filter(Boolean).flatMap(href=>{
+  const u=new URL(href,origin+'/blog/');
+  return u.origin===origin&&/^\/blog\/[^/]+\/$/.test(u.pathname)?[origin+u.pathname]:[];
+ });
+ const expected=new Set([...registered,...linked]);
+ const included=new Set(urls);
+ for(const url of expected)if(!included.has(url))issues.push({url,issue:'Blog URL missing from sitemap'});
+ for(const url of new Set(registered.filter((url,i)=>registered.indexOf(url)!==i)))issues.push({url,issue:'Duplicate blog registry URL'});
+ for(const url of new Set(urls.filter((url,i)=>urls.indexOf(url)!==i)))issues.push({url,issue:'Duplicate sitemap URL'});
+ console.log('Blog sitemap coverage: '+[...expected].filter(url=>included.has(url)).length+'/'+expected.size);
+} catch(error) {
+ issues.push({url:origin+'/blog/',issue:'Blog sitemap coverage check unavailable',detail: String(error.message)});
+}
 console.log(JSON.stringify({pages:urls.length,uniqueTitles:titles.size,uniqueDescriptions:descriptions.size,issues},null,2));
 await fs.writeFile('seo-audit.json',JSON.stringify({pages:urls.length,issues},null,2));
 if(issues.length)console.log('::warning::SEO audit identified '+issues.length+' items for review');
