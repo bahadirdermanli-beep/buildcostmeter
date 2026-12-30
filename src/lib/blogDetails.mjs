@@ -1043,3 +1043,33 @@ details["contractor-bid-leveling-checklist"] = [
   "References",
   "The U.S. Government Accountability Office's Cost Estimating and Assessment Guide describes documenting scope, assumptions, data sources and estimate uncertainty: https://www.gao.gov/assets/gao-09-3sp.pdf. Use this guide as a general estimating reference; it is not a consumer contract or local legal guide."
 ];
+
+
+details["construction-change-order-estimate"] = [
+  "What a change order should make clear",
+  "A change order records a proposed or approved adjustment to an existing project agreement. It should explain what is changing, why the change is needed, how the price was calculated, and whether the completion date or milestones move. A revised total without a defined scope can hide omissions or double-count work. Follow the project contract and applicable local requirements; this guide is an estimating worksheet, not legal advice.",
+  "Freeze the baseline before pricing the change",
+  "Record the contract or estimate revision, drawing date, affected locations, original quantities, product selections and included work. Keep a copy of the baseline that both sides are using. Identify whether the request adds work, deletes work, substitutes one specification for another, or corrects an existing scope gap. A clear baseline helps distinguish a true change from work that was already included.",
+  "Describe the changed scope in observable terms",
+  "State the location, dimensions, quality or model, finish, installation method and acceptance condition where relevant. Note what must be removed, protected, relocated, repaired or restored. Attach a marked-up drawing or schedule if it clarifies the boundary. Avoid vague labels such as upgrade or extra work unless they are followed by a specific description and quantity basis.",
+  "Separate added work from credits",
+  "List added quantities and deleted quantities on separate lines. A substitution can have both: the original item may be credited while the replacement, labor difference and disposal are added. Show the credit calculation and its basis instead of listing only the net amount. Confirm whether previously purchased or custom materials can actually be returned or reused before assuming a full credit.",
+  "Build a traceable price worksheet",
+  "For each line, record quantity, unit, unit price or labor hours, rate basis, extension, quote source and date. Add delivery, equipment, disposal, protection, mobilization or other fees only when they apply and are not already included elsewhere. State whether taxes are included, excluded or calculated separately. Mark allowances and provisional quantities as such, and avoid presenting an unverified rate as a current market price.",
+  "Worked example: show the arithmetic",
+  "Assume a hypothetical change adds 120 sq ft of flooring at an illustrative $6 per sq ft, removes 2 hours of labor at an illustrative $45 per hour, and has a separately quoted $85 delivery fee. Added material is 120 × $6 = $720. The labor credit is 2 × $45 = $90. The net change is $720 − $90 + $85 = $715 before any applicable tax. These sample inputs demonstrate arithmetic only; use actual measurements and written project quotations.",
+  "Record schedule and coordination effects",
+  "State the estimated added or saved working time and identify any dependencies, procurement lead time, access restriction or inspection that could affect the schedule. Check whether the change affects other trades, completed work, long-lead materials or a milestone. If the time effect is not yet known, write that it is pending and identify who will confirm it and by when instead of implying that the original completion date is unchanged.",
+  "Use a written approval and revision trail",
+  "Give the change a unique number and date. Keep the request, pricing backup, drawings, clarifications, approval status and resulting contract total together. Record who is authorized to approve the change under the agreement. Do not treat an estimate worksheet as approval. Confirm the contract's required signatures, notices and timing before performing changed work.",
+  "Common estimate mistakes to check",
+  "Review for duplicate labor, delivery counted in both a unit price and a separate fee, credits omitted from substitutions, quantities measured from an outdated drawing, and tax handled inconsistently. Verify whether overhead, markup, warranty, cleanup and protection are covered by the contract or priced in the change. Ask a qualified professional to resolve technical, structural or code questions outside the estimator's scope.",
+  "Frequently asked questions: Is an email enough to approve a change order?",
+  "That depends on the contract, authorization rules and local requirements. Check the agreement and obtain the form of written approval it requires. Keep the approval and supporting scope and price together.",
+  "Frequently asked questions: Should a change order include a contingency?",
+  "Show known work and specific uncertainties separately. If an allowance or provisional amount is used, state what it covers and how it will be reconciled. Do not bury an unexplained reserve in a fixed price line.",
+  "Frequently asked questions: Are the sample prices current?",
+  "No. The rates and fee in the worked example are hypothetical arithmetic inputs, not market data. Obtain current written prices for the actual project and location.",
+  "References",
+  "The U.S. Government Accountability Office's Cost Estimating and Assessment Guide discusses documenting scope, assumptions, data sources and estimate uncertainty: https://www.gao.gov/assets/gao-09-3sp.pdf. Refer to the governing contract and relevant local authorities for change approval and notice requirements."
+];
