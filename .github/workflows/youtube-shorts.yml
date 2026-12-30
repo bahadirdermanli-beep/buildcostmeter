@@ -42,7 +42,7 @@ jobs:
             fi
           done
           echo "skip=false" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.daily.outputs.skip != 'true'
       - uses: actions/setup-python@v5
         if: steps.daily.outputs.skip != 'true'
