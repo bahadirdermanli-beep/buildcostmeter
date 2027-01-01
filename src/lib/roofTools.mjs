@@ -251,7 +251,12 @@ case "roof-pitch-calculator":return Math.atan(a.rise/a.run)*180/Math.PI;
 case "roof-area-calculator":return a.area*Math.hypot(1,a.pitch/12);
 case "roof-shingle-calculator":return Math.ceil(a.area*(1+a.waste/100)/a.coverage);
 case "roofing-underlayment-calculator":return Math.ceil(a.area*(1+a.waste/100)/a.coverage);
-case "siding-calculator":return Math.ceil(a.area*(1+a.waste/100)/a.coverage);
+case "siding-calculator":{
+  const packages=a.area*(1+a.waste/100)/a.coverage;
+  const nearest=Math.round(packages);
+  // Ignore floating-point noise at an integer purchasing boundary (e.g. unit conversion).
+  return Number.isFinite(packages)&&nearest>0&&Math.abs(packages-nearest)<=4*Number.EPSILON*Math.abs(packages)?nearest:Math.ceil(packages);
+}
 case "siding-cost-calculator":return a.area*((1+a.waste/100)*a.price+a.labor)+a.extra;
 case "gutter-calculator":return Math.ceil(a.length*(1+a.waste/100)/a.stock);
 case "exterior-painting-calculator":return a.area*a.coats*(1+a.waste/100)/a.coverage;default:return NaN;}}

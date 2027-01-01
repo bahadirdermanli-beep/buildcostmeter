@@ -86,3 +86,29 @@ assert.ok(Math.abs(drywallProject('cost',room).total-1650)<1e-8);
 assert.equal(drywallProject('cost',{...room,surface:1,openings:0,layers:1}).quantity,4);
 assert.equal(drywallProject('sheets',{...room,openings:400}),null);
 console.log('24 alternate legacy reference cases and 7 drywall room cases passed');
+
+// Siding purchases must not gain a package solely through a unit conversion.
+const sidingSpec=roofTools.find(t=>t.slug==='siding-calculator');
+const sidingBoundaryCases=[
+ [{area:1500,waste:0,coverage:100},15],
+ [{area:1500.001,waste:0,coverage:100},16],
+ [{area:1499.999,waste:0,coverage:100},15],
+ [{area:1000,waste:10,coverage:100},11],
+ [{area:1200,waste:10,coverage:200},7],
+ [{area:2000,waste:10,coverage:100},22],
+ [{area:1000,waste:10,coverage:200},6],
+ [{area:0.01,waste:0,coverage:100},1],
+ [{area:0.000001,waste:0,coverage:1e12},1],
+ [{area:0,waste:0,coverage:100},0]
+];
+for(const [inputs,expected] of sidingBoundaryCases){
+ const asUS=Object.fromEntries(sidingSpec.fields.map(([k,l])=>[k,inputs[k]]));
+ const metric=Object.fromEntries(sidingSpec.fields.map(([k,l])=>[k,asUS[k]*fieldUnit(l)[0]]));
+ const back=Object.fromEntries(sidingSpec.fields.map(([k,l])=>[k,metric[k]/fieldUnit(l)[0]]));
+ const toggled=Object.fromEntries(sidingSpec.fields.map(([k,l])=>[k,metric[k]*(1/fieldUnit(l)[0])]));
+ const metricAgain=Object.fromEntries(sidingSpec.fields.map(([k,l])=>[k,toggled[k]*fieldUnit(l)[0]/fieldUnit(l)[0]]));
+ for(const [name,values] of [['US',asUS],['metric',back],['round trip',metricAgain]]){
+  assert.equal(roofEstimate('siding-calculator',values),expected,name+' siding: '+JSON.stringify(inputs));
+ }
+}
+console.log('10 siding package boundaries passed in US, metric and repeat conversion');
